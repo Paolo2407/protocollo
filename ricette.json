@@ -1,0 +1,2449 @@
+{
+  "versione": 15,
+  "ricette": [
+    {
+      "id": "yogurt-frutta-miele",
+      "titolo": "Yogurt greco, frutta e miele",
+      "categoria": "colazioni",
+      "tempo": 2,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di yogurt greco",
+        "1 frutto",
+        "1 cucchiaino di miele"
+      ],
+      "procedimento": [
+        "Versare lo yogurt in una ciotola o in un vasetto, aggiungere il frutto a pezzi e il miele."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "yogurt",
+        "frutta"
+      ]
+    },
+    {
+      "id": "yogurt-cereali",
+      "titolo": "Yogurt greco e cereali",
+      "categoria": "colazioni",
+      "tempo": 1,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di yogurt greco",
+        "25 g di cereali o muesli"
+      ],
+      "procedimento": [
+        "Unire yogurt e cereali. Fuori casa, portare i cereali a parte perché restino croccanti."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "yogurt",
+        "cereali"
+      ]
+    },
+    {
+      "id": "avena-yogurt-sera-prima",
+      "titolo": "Avena e yogurt greco preparati la sera prima",
+      "categoria": "colazioni",
+      "tempo": 3,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "30 g di fiocchi d'avena",
+        "150 g di yogurt greco",
+        "1 cucchiaino di miele"
+      ],
+      "procedimento": [
+        "La sera prima mescolare tutto in un barattolo con il coperchio e metterlo in frigo.",
+        "Al mattino è pronta, anche da portare via."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "avena",
+        "yogurt"
+      ],
+      "perche": "Tre minuti la sera prima, zero minuti al mattino."
+    },
+    {
+      "id": "frullato-yogurt-banana",
+      "titolo": "Frullato di yogurt greco e banana",
+      "categoria": "colazioni",
+      "tempo": 2,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "125 g di yogurt greco",
+        "1 banana piccola",
+        "50 ml di acqua fredda"
+      ],
+      "procedimento": [
+        "Frullare tutto per qualche secondo. Si porta via in una bottiglietta."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "yogurt",
+        "frutta"
+      ],
+      "perche": "Da bere: utile quando la fame del mattino è poca."
+    },
+    {
+      "id": "fette-marmellata-yogurt",
+      "titolo": "Fette biscottate con marmellata e yogurt greco",
+      "categoria": "colazioni",
+      "tempo": 2,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 fette biscottate",
+        "1 cucchiaino di marmellata",
+        "125 g di yogurt greco"
+      ],
+      "procedimento": [
+        "Spalmare la marmellata sulle fette e accompagnarle con lo yogurt."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "fette",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "fette-ricotta-miele",
+      "titolo": "Fette biscottate con ricotta e miele",
+      "categoria": "colazioni",
+      "tempo": 2,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 fette biscottate",
+        "60 g di ricotta",
+        "1 cucchiaino di miele"
+      ],
+      "procedimento": [
+        "Spalmare la ricotta sulle fette e completare con il miele."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "fette",
+        "ricotta"
+      ]
+    },
+    {
+      "id": "te-biscotti",
+      "titolo": "Tè con biscotti secchi",
+      "categoria": "colazioni",
+      "tempo": 1,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "Una tazza di tè",
+        "4 biscotti secchi"
+      ],
+      "procedimento": [
+        "Preparare il tè e accompagnarlo con i biscotti."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": []
+    },
+    {
+      "id": "spremuta-fette-miele",
+      "titolo": "Spremuta e fette biscottate con miele",
+      "categoria": "colazioni",
+      "tempo": 3,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 arancia o una spremuta",
+        "2 fette biscottate",
+        "1 cucchiaino di miele"
+      ],
+      "procedimento": [
+        "Spremere l'arancia.",
+        "Spalmare il miele sulle fette."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [
+        "arance",
+        "fette"
+      ]
+    },
+    {
+      "id": "colazione-bar",
+      "titolo": "Colazione al bar",
+      "categoria": "colazioni",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "Caffè o tè e cornetto",
+        "oppure spremuta e cornetto"
+      ],
+      "procedimento": [
+        "Scegliere una delle due."
+      ],
+      "pasto": [
+        "È già una colazione completa."
+      ],
+      "base": [],
+      "perche": "Anche la colazione al bar va benissimo: è una colazione, non uno sgarro."
+    },
+    {
+      "id": "pasta-zucchine-pollo",
+      "titolo": "Pasta con zucchine e straccetti di pollo",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "1 zucchina piccola (circa 120 g)",
+        "20 g di olio extravergine (2 cucchiai)",
+        "1 spicchio d'aglio (facoltativo)",
+        "Qualche foglia di basilico",
+        "15 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Mettere a bollire l'acqua salata per la pasta.",
+        "Tagliare la zucchina a cubetti e il pollo a straccetti.",
+        "In padella scaldare un cucchiaio d'olio con l'aglio, aggiungere il pollo e cuocere 5 minuti a fuoco vivace.",
+        "Aggiungere le zucchine e cuocere altri 7–8 minuti, poi salare.",
+        "Scolare la pasta al dente e saltarla in padella con un cucchiaio d'acqua di cottura. Completare con basilico, parmigiano e l'olio rimasto a crudo."
+      ],
+      "perche": "Piatto unico: carboidrati, proteine e verdure cotte nello stesso piatto, facile da digerire.",
+      "variante": "Al posto del pollo, 130 g di fesa di tacchino o di vitello a straccetti.",
+      "conservazione": "In frigo, in un contenitore chiuso, fino al giorno dopo.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "pollo",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "riso-zucchine-pollo-limone",
+      "titolo": "Riso con zucchine e pollo al limone",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "80 g di riso (100 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "1 zucchina piccola",
+        "Succo e scorza grattugiata di mezzo limone",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Prezzemolo",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il riso in acqua salata per il tempo indicato sulla confezione.",
+        "Intanto tagliare pollo e zucchina a cubetti.",
+        "In padella cuocere il pollo con un cucchiaio d'olio per 5 minuti, poi aggiungere le zucchine e cuocere altri 7 minuti. Salare.",
+        "Spegnere il fuoco e aggiungere succo e scorza di limone.",
+        "Scolare il riso, unirlo in padella e completare con prezzemolo e l'olio rimasto a crudo."
+      ],
+      "perche": "Il riso è tra i carboidrati più digeribili; il limone dà sapore senza bisogno di condimenti pesanti.",
+      "variante": "Friggitrice ad aria: pollo e zucchine a cubetti con un cucchiaino d'olio, 12 minuti a 190 °C, mescolando a metà.",
+      "conservazione": "In frigo fino al giorno dopo. Il riso cotto va raffreddato in fretta e messo subito in frigo.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "riso",
+        "pollo",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "pasta-ragu-cavallo",
+      "titolo": "Pasta al ragù veloce di cavallo",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "130 g di macinato di cavallo",
+        "200 g di passata di pomodoro",
+        "Mezza cipolla piccola (facoltativa)",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Qualche foglia di basilico",
+        "15 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tritare la cipolla e farla appassire nell'olio per 3 minuti.",
+        "Aggiungere il macinato, sgranarlo con un cucchiaio di legno e rosolarlo per 5 minuti.",
+        "Aggiungere la passata e il sale, coprire e cuocere a fuoco basso per 15 minuti.",
+        "Intanto cuocere la pasta e scolarla al dente.",
+        "Condire con il ragù, il basilico e il parmigiano."
+      ],
+      "perche": "Piatto unico ricco di proteine. La carne di cavallo è tra le più ricche di ferro.",
+      "variante": "Con macinato di vitello al posto del cavallo.",
+      "conservazione": "Il ragù si conserva in frigo 2 giorni o in freezer per un mese: conviene prepararne una dose doppia.",
+      "pasto": [
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pasta",
+        "cavallo",
+        "passata"
+      ]
+    },
+    {
+      "id": "pasta-ragu-bianco-vitello",
+      "titolo": "Pasta con ragù bianco di vitello e zucchine",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "130 g di macinato di vitello",
+        "1 zucchina piccola",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 rametto di rosmarino",
+        "Mezzo bicchiere d'acqua calda",
+        "15 g di parmigiano grattugiato",
+        "Sale e pepe"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a cubetti piccoli.",
+        "Rosolare il macinato nell'olio con il rosmarino per 5 minuti, sgranandolo con un cucchiaio.",
+        "Aggiungere le zucchine e l'acqua calda e cuocere 10 minuti a fuoco medio. Salare e pepare.",
+        "Scolare la pasta al dente e mantecarla nel sugo con un po' d'acqua di cottura e il parmigiano."
+      ],
+      "perche": "Un ragù senza pomodoro, delicato e veloce, con proteine e verdure già nel piatto.",
+      "conservazione": "In frigo fino al giorno dopo.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "vitello",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "pasta-melanzane-pomodoro",
+      "titolo": "Pasta con melanzane e pomodoro",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "Mezza melanzana (circa 150 g)",
+        "100 g di pomodorini",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Basilico",
+        "20 g di ricotta salata o parmigiano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la melanzana a cubetti e condirla con un cucchiaio d'olio e un pizzico di sale.",
+        "Cuocerla in friggitrice ad aria per 15 minuti a 200 °C, mescolando a metà. In alternativa, in padella coperta per 10 minuti.",
+        "Intanto cuocere i pomodorini tagliati a metà in padella con l'olio rimasto per 8 minuti.",
+        "Scolare la pasta al dente e unirla ai pomodorini con le melanzane.",
+        "Completare con basilico e ricotta salata grattugiata."
+      ],
+      "perche": "La pasta alla Norma senza frittura.",
+      "pasto": [
+        "Un secondo leggero: 120 g di pollo o vitello alla piastra.",
+        "La verdura è già nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "melanzane",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "pasta-pesto-trapanese",
+      "titolo": "Pasta con pesto alla trapanese",
+      "categoria": "primi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "150 g di pomodorini maturi",
+        "15 g di mandorle pelate",
+        "Una manciata di basilico",
+        "Mezzo spicchio d'aglio (facoltativo)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "15 g di parmigiano o pecorino",
+        "Sale"
+      ],
+      "procedimento": [
+        "Mettere a cuocere la pasta.",
+        "Intanto frullare pomodorini, mandorle, basilico, aglio, olio, formaggio e un pizzico di sale.",
+        "Scolare la pasta al dente e condirla con il pesto a crudo."
+      ],
+      "perche": "Tutto a crudo: si prepara mentre cuoce la pasta.",
+      "conservazione": "Il pesto si conserva in frigo 2 giorni, coperto da un velo d'olio.",
+      "pasto": [
+        "Un secondo leggero: 120 g di pollo o vitello alla piastra.",
+        "Un contorno di verdure cotte, circa 100 g."
+      ],
+      "base": [
+        "pasta",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "gnocchi-pomodoro",
+      "titolo": "Gnocchi al pomodoro e basilico",
+      "categoria": "primi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "200 g di gnocchi di patate già pronti (300 g nei giorni di pallavolo)",
+        "200 g di passata di pomodoro",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Basilico",
+        "15 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere la passata con l'olio e il sale per 10 minuti.",
+        "Intanto portare a bollore l'acqua salata.",
+        "Cuocere gli gnocchi finché salgono a galla, 2–3 minuti, e scolarli con una schiumarola.",
+        "Condirli con il sugo, il basilico e il parmigiano."
+      ],
+      "perche": "Semplici e digeribili.",
+      "pasto": [
+        "Un secondo leggero: 120 g di pollo o vitello alla piastra.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "gnocchi",
+        "passata"
+      ]
+    },
+    {
+      "id": "pasta-lenticchie-rosse",
+      "titolo": "Pasta e lenticchie rosse",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "60 g di lenticchie rosse decorticate",
+        "70 g di ditalini (90 g nei giorni di pallavolo)",
+        "2 cucchiai di passata di pomodoro",
+        "1 spicchio d'aglio",
+        "20 g di olio extravergine (2 cucchiai)",
+        "1 rametto di rosmarino",
+        "30 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Sciacquare le lenticchie sotto l'acqua corrente.",
+        "In una pentola scaldare un cucchiaio d'olio con l'aglio e il rosmarino, aggiungere la passata, le lenticchie e mezzo litro d'acqua. Salare.",
+        "Cuocere 10 minuti a fuoco medio.",
+        "Aggiungere la pasta e cuocerla per il tempo della confezione, aggiungendo acqua calda se si asciuga troppo.",
+        "Completare con l'olio rimasto a crudo e il parmigiano."
+      ],
+      "perche": "Le lenticchie rosse decorticate cuociono in fretta senza ammollo e gonfiano meno di quelle intere.",
+      "conservazione": "In frigo 2 giorni. Si addensa: per riscaldarla aggiungere un po' d'acqua.",
+      "pasto": [
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pasta",
+        "lenticchie"
+      ]
+    },
+    {
+      "id": "pasta-ceci",
+      "titolo": "Pasta e ceci al rosmarino",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "200 g di ceci in scatola, sgocciolati",
+        "1 spicchio d'aglio",
+        "1 rametto di rosmarino",
+        "2 cucchiai di passata di pomodoro (facoltativa)",
+        "20 g di olio extravergine (2 cucchiai)",
+        "30 g di parmigiano grattugiato",
+        "Sale e pepe"
+      ],
+      "procedimento": [
+        "Sciacquare bene i ceci sotto l'acqua corrente.",
+        "In una pentola scaldare un cucchiaio d'olio con aglio e rosmarino per 2 minuti, poi aggiungere ceci, passata e 300 ml d'acqua. Cuocere 5 minuti.",
+        "Schiacciare metà dei ceci con una forchetta per rendere il piatto cremoso.",
+        "Aggiungere la pasta e cuocerla nel sugo, aggiungendo acqua calda poco alla volta.",
+        "Completare con l'olio rimasto a crudo, il parmigiano e il pepe."
+      ],
+      "perche": "Sciacquare i ceci in scatola riduce il sale e le sostanze che fanno gonfiare.",
+      "conservazione": "In frigo 2 giorni.",
+      "pasto": [
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pasta",
+        "ceci"
+      ]
+    },
+    {
+      "id": "pasta-piselli",
+      "titolo": "Pasta con i piselli",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "150 g di piselli surgelati",
+        "80 g di prosciutto cotto a dadini",
+        "1 cipollotto o mezza cipolla piccola",
+        "2 cucchiai di passata di pomodoro",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "20 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Affettare il cipollotto e farlo appassire nell'olio per 3 minuti.",
+        "Aggiungere i piselli, il prosciutto cotto, la passata e mezzo bicchiere d'acqua. Salare poco e cuocere 10 minuti.",
+        "Scolare la pasta al dente e unirla ai piselli con un po' d'acqua di cottura.",
+        "Completare con il parmigiano."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "piselli",
+        "prosciutto"
+      ]
+    },
+    {
+      "id": "insalata-farro-pollo",
+      "titolo": "Insalata di farro con pollo e pomodorini",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "80 g di farro perlato (100 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "100 g di pomodorini",
+        "1 zucchina piccola",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Succo di mezzo limone",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il farro in acqua salata per il tempo della confezione, poi scolarlo e raffreddarlo sotto l'acqua fredda.",
+        "Cuocere il pollo su una piastra ben calda, 4–5 minuti per lato, e tagliarlo a cubetti.",
+        "Tagliare la zucchina a rondelle e grigliarla sulla piastra, oppure cuocerla in friggitrice ad aria per 10 minuti a 200 °C.",
+        "Unire farro, pollo, zucchina e pomodorini tagliati a metà. Condire con olio, limone, sale e basilico."
+      ],
+      "perche": "Si prepara in anticipo ed è buona fredda: comoda da portare fuori casa.",
+      "conservazione": "In frigo 2 giorni. Meglio condire con olio e limone al momento.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "farro",
+        "pollo",
+        "pomodori",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "pasta-fredda-pollo",
+      "titolo": "Pasta fredda con pollo, pomodorini e basilico",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "portare"
+      ],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "100 g di pomodorini",
+        "8–10 olive",
+        "Basilico e origano",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere la pasta, scolarla al dente e passarla sotto l'acqua fredda.",
+        "Cuocere il pollo sulla piastra, 4–5 minuti per lato, e tagliarlo a cubetti.",
+        "Unire pasta, pollo, pomodorini tagliati a metà e olive.",
+        "Condire con olio, sale, basilico e origano."
+      ],
+      "conservazione": "In frigo fino al giorno dopo, in un contenitore chiuso.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "pollo",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "couscous-zucchine-pollo",
+      "titolo": "Couscous con zucchine e pollo",
+      "categoria": "primi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "70 g di couscous (90 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "1 zucchina piccola",
+        "100 g di pomodorini",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Succo di mezzo limone",
+        "Menta o prezzemolo",
+        "Sale"
+      ],
+      "procedimento": [
+        "Mettere il couscous in una ciotola con lo stesso volume di acqua bollente salata e un filo d'olio. Coprire e lasciare riposare 5 minuti.",
+        "Intanto cuocere pollo e zucchina a cubetti in padella con l'olio per 8–10 minuti. Salare.",
+        "Sgranare il couscous con una forchetta.",
+        "Unire pollo, zucchina e pomodorini, condire con limone ed erbe."
+      ],
+      "perche": "Il couscous non va cotto: basta l'acqua bollente. Buono anche tiepido o freddo.",
+      "conservazione": "In frigo fino al giorno dopo.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "couscous",
+        "pollo",
+        "zucchine",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "pollo-limone-rosmarino",
+      "titolo": "Petto di pollo al limone e rosmarino",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo a fette",
+        "Succo di mezzo limone",
+        "1 rametto di rosmarino",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Battere leggermente le fette di pollo perché abbiano lo stesso spessore.",
+        "Scaldare l'olio in padella con il rosmarino.",
+        "Cuocere il pollo 3–4 minuti per lato e salare.",
+        "Aggiungere il succo di limone e lasciarlo restringere per un minuto."
+      ],
+      "variante": "Friggitrice ad aria: 12 minuti a 190 °C, girando a metà. Il limone si aggiunge alla fine.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pollo"
+      ]
+    },
+    {
+      "id": "straccetti-pollo-pomodorini",
+      "titolo": "Straccetti di pollo con pomodorini e basilico",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo",
+        "100 g di pomodorini",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 spicchio d'aglio (facoltativo)",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare il pollo a straccetti e i pomodorini a metà.",
+        "Scaldare l'olio con l'aglio e cuocere il pollo a fuoco vivace per 4–5 minuti.",
+        "Aggiungere i pomodorini e cuocere altri 5 minuti. Salare.",
+        "Completare con il basilico."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "I pomodorini fanno da verdura; se si vuole, un contorno in più."
+      ],
+      "base": [
+        "pollo",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "pollo-pizzaiola",
+      "titolo": "Pollo alla pizzaiola",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "150 g di petto di pollo a fette",
+        "150 g di passata di pomodoro",
+        "Origano",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 spicchio d'aglio (facoltativo)",
+        "30 g di mozzarella (facoltativa)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Rosolare le fette di pollo nell'olio con l'aglio, 2 minuti per lato.",
+        "Aggiungere la passata, l'origano e il sale.",
+        "Coprire e cuocere 10 minuti a fuoco basso.",
+        "Negli ultimi 2 minuti aggiungere la mozzarella a pezzetti e lasciarla sciogliere con il coperchio."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pollo",
+        "passata"
+      ]
+    },
+    {
+      "id": "pollo-piastra-verdure",
+      "titolo": "Pollo alla piastra con zucchine e melanzane grigliate",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo",
+        "1 zucchina piccola",
+        "Mezza melanzana",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Succo di limone",
+        "Menta o origano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare zucchina e melanzana a fette di mezzo centimetro.",
+        "Grigliarle sulla piastra ben calda, 3–4 minuti per lato. In alternativa, in friggitrice ad aria per 12–15 minuti a 200 °C.",
+        "Cuocere il pollo sulla piastra, 4 minuti per lato.",
+        "Condire verdure e pollo con olio a crudo, limone, sale e menta o origano."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pollo",
+        "zucchine",
+        "melanzane"
+      ]
+    },
+    {
+      "id": "scaloppine-limone",
+      "titolo": "Scaloppine di vitello al limone",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di fettine di vitello",
+        "1 cucchiaio di farina",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Succo di 1 limone",
+        "Prezzemolo",
+        "Sale"
+      ],
+      "procedimento": [
+        "Infarinare leggermente le fettine.",
+        "Cuocerle nell'olio ben caldo, 1–2 minuti per lato. Salare.",
+        "Aggiungere il succo di limone e due cucchiai d'acqua e lasciar addensare per un minuto.",
+        "Completare con il prezzemolo."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "vitello"
+      ]
+    },
+    {
+      "id": "saltimbocca",
+      "titolo": "Saltimbocca di vitello",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "130 g di fettine sottili di vitello (3 fettine)",
+        "3 fette sottili di prosciutto crudo (circa 30 g)",
+        "3 foglie di salvia",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Un po' di farina",
+        "Mezzo bicchiere d'acqua"
+      ],
+      "procedimento": [
+        "Appoggiare una fetta di prosciutto e una foglia di salvia su ogni fettina e fermarle con uno stuzzicadenti.",
+        "Infarinare leggermente il lato della carne.",
+        "Cuocere nell'olio 2 minuti dal lato della carne e 1 minuto dal lato del prosciutto.",
+        "Aggiungere l'acqua e lasciar addensare per un minuto."
+      ],
+      "perche": "Il prosciutto è già salato: non serve aggiungere sale.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "vitello",
+        "prosciutto"
+      ]
+    },
+    {
+      "id": "vitello-pizzaiola",
+      "titolo": "Fettine di vitello alla pizzaiola",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "150 g di fettine di vitello",
+        "200 g di passata di pomodoro o pomodorini",
+        "Origano",
+        "1 spicchio d'aglio",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Qualche cappero (facoltativo)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Scaldare l'olio con l'aglio e rosolare le fettine 1 minuto per lato.",
+        "Aggiungere il pomodoro, i capperi, l'origano e il sale.",
+        "Coprire e cuocere 10–12 minuti a fuoco basso.",
+        "Servire con il sugo, ottimo con il pane."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "vitello",
+        "passata"
+      ]
+    },
+    {
+      "id": "bocconcini-vitello-zucchine",
+      "titolo": "Bocconcini di vitello con zucchine",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "150 g di fesa di vitello a bocconcini",
+        "1 zucchina piccola",
+        "1 cucchiaio di farina",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 rametto di rosmarino",
+        "Mezzo bicchiere d'acqua",
+        "Sale"
+      ],
+      "procedimento": [
+        "Infarinare leggermente i bocconcini.",
+        "Rosolarli nell'olio a fuoco vivace per 4 minuti.",
+        "Aggiungere la zucchina a cubetti, il rosmarino e l'acqua.",
+        "Coprire e cuocere 10 minuti a fuoco medio. Salare."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "vitello",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "cavallo-piastra-limone",
+      "titolo": "Fettine di cavallo alla piastra con limone",
+      "categoria": "secondi",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di fettine sottili di cavallo",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Succo di mezzo limone",
+        "Prezzemolo o origano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Scaldare bene una piastra o una padella antiaderente.",
+        "Cuocere le fettine 1–2 minuti per lato: la carne di cavallo sottile cuoce in fretta e diventa dura se cotta troppo.",
+        "Salare e condire con olio a crudo, limone e prezzemolo."
+      ],
+      "perche": "Il secondo più veloce del ricettario. La carne di cavallo è ricca di ferro.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "cavallo"
+      ]
+    },
+    {
+      "id": "straccetti-cavallo-rucola",
+      "titolo": "Straccetti di cavallo con rucola e pomodorini",
+      "categoria": "secondi",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di cavallo a straccetti",
+        "50 g di rucola",
+        "100 g di pomodorini",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Aceto balsamico (facoltativo)",
+        "15 g di parmigiano a scaglie",
+        "Sale"
+      ],
+      "procedimento": [
+        "Preparare un piatto con la rucola e i pomodorini tagliati a metà.",
+        "Scaldare un cucchiaio d'olio in padella a fuoco vivace e cuocere gli straccetti per 2–3 minuti. Salare.",
+        "Adagiarli sulla rucola e completare con l'olio rimasto, l'aceto balsamico e il parmigiano."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "cavallo",
+        "rucola",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "hamburger-cavallo-melanzane",
+      "titolo": "Hamburger di cavallo con melanzane grigliate",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "150 g di hamburger di cavallo",
+        "Mezza melanzana",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Origano",
+        "Sale",
+        "50 g di pane (80 g nei giorni di pallavolo)"
+      ],
+      "procedimento": [
+        "Tagliare la melanzana a fette e grigliarla sulla piastra, 3 minuti per lato. In alternativa, in friggitrice ad aria per 12 minuti a 200 °C.",
+        "Cuocere l'hamburger sulla piastra ben calda, 3–4 minuti per lato.",
+        "Condire le melanzane con olio, sale e origano.",
+        "Servire con il pane."
+      ],
+      "variante": "Friggitrice ad aria anche per l'hamburger: 10 minuti a 190 °C, girandolo a metà.",
+      "pasto": [
+        "È già un pasto completo: il pane è tra gli ingredienti."
+      ],
+      "base": [
+        "cavallo",
+        "melanzane",
+        "pane"
+      ]
+    },
+    {
+      "id": "frittata-zucchine",
+      "titolo": "Frittata di zucchine",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "3 uova",
+        "100 g di albume (in brick)",
+        "1 zucchina piccola",
+        "20 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Basilico o menta",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a rondelle sottili e cuocerla in padella con l'olio per 5–6 minuti.",
+        "Sbattere uova e albume con il parmigiano, il sale e il basilico.",
+        "Versarle sulle zucchine, coprire e cuocere 5–6 minuti a fuoco basso.",
+        "Girare la frittata aiutandosi con un piatto e cuocere altri 2 minuti."
+      ],
+      "variante": "Friggitrice ad aria: in una teglia adatta, 10 minuti a 170 °C.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "uova",
+        "zucchine"
+      ]
+    },
+    {
+      "id": "uova-pomodoro",
+      "titolo": "Uova al pomodoro",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "3 uova",
+        "30 g di parmigiano grattugiato",
+        "200 g di passata di pomodoro",
+        "1 spicchio d'aglio",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Basilico",
+        "Sale",
+        "Pane per accompagnare"
+      ],
+      "procedimento": [
+        "Scaldare l'olio con l'aglio, aggiungere la passata e il sale e cuocere 6–7 minuti.",
+        "Fare tre incavi nel sugo con un cucchiaio e rompere un uovo in ciascuno.",
+        "Spolverare con il parmigiano, coprire e cuocere 5–6 minuti a fuoco basso, finché l'albume è rappreso.",
+        "Completare con il basilico e servire con il pane."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "uova",
+        "passata"
+      ]
+    },
+    {
+      "id": "zucchine-trifolate",
+      "titolo": "Zucchine trifolate",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 zucchina (circa 150 g)",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 spicchio d'aglio",
+        "Prezzemolo",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a rondelle sottili.",
+        "Scaldare l'olio con l'aglio e aggiungere la zucchina.",
+        "Cuocere 10 minuti a fuoco medio, mescolando ogni tanto. Salare.",
+        "Togliere l'aglio e completare con il prezzemolo."
+      ],
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "zucchine"
+      ]
+    },
+    {
+      "id": "zucchine-friggitrice",
+      "titolo": "Zucchine croccanti in friggitrice",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 zucchina (circa 150 g)",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Origano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a bastoncini o a rondelle spesse.",
+        "Condirla con olio, sale e origano.",
+        "Cuocerla in friggitrice ad aria per 12 minuti a 200 °C, mescolando a metà."
+      ],
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "zucchine"
+      ]
+    },
+    {
+      "id": "melanzane-friggitrice",
+      "titolo": "Melanzane a cubetti in friggitrice",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 melanzana piccola (circa 150 g)",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Origano o menta",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la melanzana a cubetti.",
+        "Condirla con olio, sale e origano.",
+        "Cuocerla in friggitrice ad aria per 15 minuti a 200 °C, mescolando a metà."
+      ],
+      "perche": "Il sapore delle melanzane fritte con un cucchiaio d'olio.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "melanzane"
+      ]
+    },
+    {
+      "id": "caponata-veloce",
+      "titolo": "Caponata veloce",
+      "categoria": "contorni",
+      "tempo": 25,
+      "porzioni": 2,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "1 melanzana (circa 250 g)",
+        "1 costa di sedano",
+        "100 g di passata di pomodoro",
+        "8 olive verdi",
+        "1 cucchiaio di capperi",
+        "1 cucchiaio di aceto di vino",
+        "1 cucchiaino di zucchero",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la melanzana a cubetti, condirla con un cucchiaio d'olio e cuocerla in friggitrice ad aria per 15 minuti a 200 °C.",
+        "Intanto in padella cuocere il sedano a pezzetti con l'olio rimasto per 5 minuti.",
+        "Aggiungere passata, olive e capperi e cuocere 5 minuti.",
+        "Unire la melanzana, l'aceto e lo zucchero, mescolare e cuocere 2 minuti. Salare."
+      ],
+      "perche": "La caponata siciliana senza frittura. Più buona il giorno dopo.",
+      "conservazione": "In frigo 3 giorni. Si mangia anche fredda.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "melanzane",
+        "passata"
+      ]
+    },
+    {
+      "id": "insalata-pomodori",
+      "titolo": "Insalata di pomodori e origano",
+      "categoria": "contorni",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di pomodori maturi",
+        "Origano",
+        "Basilico",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare i pomodori a spicchi.",
+        "Condirli con olio, sale, origano e basilico.",
+        "Lasciarli riposare qualche minuto prima di servirli."
+      ],
+      "perche": "Il sugo che resta sul fondo si raccoglie con il pane.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori"
+      ]
+    },
+    {
+      "id": "patate-rosmarino",
+      "titolo": "Patate al rosmarino in friggitrice",
+      "categoria": "contorni",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "200 g di patate (300 g nei giorni di pallavolo)",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 rametto di rosmarino",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare le patate a spicchi o a cubetti, con o senza buccia.",
+        "Condirle con olio, sale e rosmarino.",
+        "Cuocerle in friggitrice ad aria per 20–22 minuti a 200 °C, mescolando due volte."
+      ],
+      "perche": "Croccanti fuori e morbide dentro, con un solo cucchiaio d'olio.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Le patate prendono il posto del pane; si aggiunge una verdura, circa 150 g."
+      ],
+      "base": [
+        "patate"
+      ]
+    },
+    {
+      "id": "verdure-grigliate",
+      "titolo": "Zucchine e melanzane grigliate",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "1 zucchina piccola",
+        "Mezza melanzana",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Menta o origano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare le verdure a fette di mezzo centimetro.",
+        "Grigliarle sulla piastra ben calda, 3–4 minuti per lato. In alternativa, in friggitrice ad aria per 12–15 minuti a 200 °C.",
+        "Condirle con olio a crudo, sale ed erbe."
+      ],
+      "conservazione": "In frigo 2 giorni, coperte d'olio.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "zucchine",
+        "melanzane"
+      ]
+    },
+    {
+      "id": "spinaci-padella",
+      "titolo": "Spinaci o bietole in padella",
+      "categoria": "contorni",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di spinaci o bietole surgelati",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "1 spicchio d'aglio",
+        "Sale"
+      ],
+      "procedimento": [
+        "Scaldare l'olio con l'aglio.",
+        "Aggiungere le verdure ancora surgelate e cuocere 8 minuti, mescolando.",
+        "Salare e togliere l'aglio."
+      ],
+      "variante": "Con una spruzzata di limone a crudo.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "spinaci"
+      ]
+    },
+    {
+      "id": "fagiolini-limone",
+      "titolo": "Fagiolini con olio e limone",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di fagiolini, freschi o surgelati",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Succo di mezzo limone",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere i fagiolini in acqua bollente salata per 8–10 minuti.",
+        "Scolarli e condirli con olio, limone e sale."
+      ],
+      "perche": "Buoni anche freddi.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "fagiolini"
+      ]
+    },
+    {
+      "id": "pomodori-gratinati",
+      "titolo": "Pomodori gratinati",
+      "categoria": "contorni",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "2 pomodori piccoli",
+        "2 cucchiai di pangrattato",
+        "10 g di parmigiano grattugiato",
+        "Origano e prezzemolo",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare i pomodori a metà.",
+        "Mescolare pangrattato, parmigiano, erbe, sale e olio.",
+        "Coprire i pomodori con il composto.",
+        "Cuocere in friggitrice ad aria per 10–12 minuti a 180 °C, oppure in forno a 200 °C per 15 minuti."
+      ],
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori"
+      ]
+    },
+    {
+      "id": "insalata-finocchi-arance",
+      "titolo": "Insalata di finocchi e arance",
+      "categoria": "contorni",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "Mezzo finocchio",
+        "1 arancia",
+        "Qualche oliva nera",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale e pepe"
+      ],
+      "procedimento": [
+        "Affettare sottilmente il finocchio.",
+        "Pelare l'arancia a vivo e tagliarla a fette.",
+        "Unire con le olive e condire con olio, sale e pepe."
+      ],
+      "perche": "Un'insalata siciliana fresca, perfetta con il pesce.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "finocchi",
+        "arance"
+      ]
+    },
+    {
+      "id": "pasta-ricotta-spinaci",
+      "titolo": "Pasta con ricotta e spinaci",
+      "categoria": "primi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "100 g di spinaci surgelati",
+        "150 g di ricotta",
+        "20 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Noce moscata (facoltativa)",
+        "Sale e pepe"
+      ],
+      "procedimento": [
+        "Cuocere gli spinaci in padella con l'olio per 6–7 minuti e salare.",
+        "In una ciotola lavorare la ricotta con il parmigiano, il pepe e un mestolino d'acqua di cottura.",
+        "Scolare la pasta, unirla agli spinaci e poi alla crema di ricotta, a fuoco spento."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "ricotta",
+        "spinaci"
+      ]
+    },
+    {
+      "id": "pasta-cavallo-pomodorini",
+      "titolo": "Pasta con straccetti di cavallo e pomodorini",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "130 g di cavallo a straccetti",
+        "100 g di pomodorini",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere i pomodorini tagliati a metà in padella con un cucchiaio d'olio per 6–7 minuti.",
+        "Aggiungere gli straccetti di cavallo e cuocere 2 minuti a fuoco vivace. Salare.",
+        "Scolare la pasta al dente, saltarla nel sugo e completare con basilico e l'olio rimasto."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "cavallo",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "riso-piselli-prosciutto",
+      "titolo": "Riso con piselli e prosciutto cotto",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di riso (100 g nei giorni di pallavolo)",
+        "100 g di piselli surgelati",
+        "80 g di prosciutto cotto a dadini",
+        "20 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il riso in acqua salata insieme ai piselli, per il tempo della confezione.",
+        "Intanto rosolare il prosciutto in padella con l'olio per 2 minuti.",
+        "Scolare riso e piselli, unirli al prosciutto e completare con il parmigiano."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "riso",
+        "piselli",
+        "prosciutto"
+      ]
+    },
+    {
+      "id": "carbonara-zucchine",
+      "titolo": "Carbonara di zucchine",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "1 zucchina piccola",
+        "2 uova",
+        "30 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Pepe",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a cubetti e cuocerla in padella con l'olio per 8 minuti. Salare.",
+        "In una ciotola sbattere le uova con il parmigiano e il pepe.",
+        "Scolare la pasta e unirla alle zucchine a fuoco spento.",
+        "Aggiungere le uova e mescolare velocemente con un cucchiaio d'acqua di cottura, finché diventa una crema."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "uova",
+        "zucchine"
+      ],
+      "perche": "Le uova vanno aggiunte a fuoco spento: diventano una crema senza rapprendersi."
+    },
+    {
+      "id": "gnocchi-ragu-vitello",
+      "titolo": "Gnocchi al ragù veloce di vitello",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "200 g di gnocchi di patate già pronti (300 g nei giorni di pallavolo)",
+        "120 g di macinato di vitello",
+        "200 g di passata di pomodoro",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Basilico",
+        "15 g di parmigiano grattugiato",
+        "Sale"
+      ],
+      "procedimento": [
+        "Rosolare il macinato nell'olio per 5 minuti, sgranandolo con un cucchiaio.",
+        "Aggiungere la passata e il sale e cuocere 15 minuti a fuoco basso.",
+        "Cuocere gli gnocchi finché salgono a galla e condirli con il ragù, il basilico e il parmigiano."
+      ],
+      "pasto": [
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "gnocchi",
+        "vitello",
+        "passata"
+      ]
+    },
+    {
+      "id": "couscous-cavallo-melanzane",
+      "titolo": "Couscous con cavallo, melanzane e pomodorini",
+      "categoria": "primi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "70 g di couscous (90 g nei giorni di pallavolo)",
+        "130 g di cavallo a dadini",
+        "Mezza melanzana",
+        "100 g di pomodorini",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Menta o basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Mettere il couscous in una ciotola con lo stesso volume di acqua bollente salata, coprire e lasciare 5 minuti.",
+        "Cuocere la melanzana a cubetti in friggitrice ad aria per 12 minuti a 200 °C, oppure in padella con l'olio.",
+        "Rosolare il cavallo in padella per 2–3 minuti e salare.",
+        "Sgranare il couscous e unire tutto con i pomodorini, l'olio rimasto e le erbe."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "couscous",
+        "cavallo",
+        "melanzane",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "riso-freddo-pollo-verdure",
+      "titolo": "Riso freddo con pollo, zucchine e pomodorini",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "portare"
+      ],
+      "ingredienti": [
+        "80 g di riso (100 g nei giorni di pallavolo)",
+        "130 g di petto di pollo",
+        "1 zucchina piccola",
+        "100 g di pomodorini",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il riso, scolarlo e raffreddarlo sotto l'acqua fredda.",
+        "Cuocere il pollo sulla piastra, 4–5 minuti per lato, e tagliarlo a cubetti.",
+        "Cuocere la zucchina a cubetti in padella con un cucchiaio d'olio per 8 minuti.",
+        "Unire tutto con i pomodorini tagliati a metà e condire con l'olio rimasto, sale e basilico."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "riso",
+        "pollo",
+        "zucchine",
+        "pomodori"
+      ],
+      "conservazione": "In frigo fino al giorno dopo. Il riso cotto va raffreddato in fretta e messo subito in frigo."
+    },
+    {
+      "id": "insalata-farro-ceci-uova",
+      "titolo": "Insalata di farro, ceci e pomodorini con uova sode",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "portare"
+      ],
+      "ingredienti": [
+        "70 g di farro perlato (90 g nei giorni di pallavolo)",
+        "150 g di ceci in scatola, sciacquati",
+        "100 g di pomodorini",
+        "2 uova sode",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Origano o basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il farro in acqua salata per il tempo della confezione e raffreddarlo sotto l'acqua fredda.",
+        "Intanto rassodare le uova: 9 minuti in acqua bollente.",
+        "Unire farro, ceci e pomodorini tagliati a metà.",
+        "Condire con olio, sale ed erbe e aggiungere le uova a spicchi."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "farro",
+        "ceci",
+        "pomodori",
+        "uova"
+      ],
+      "conservazione": "In frigo 2 giorni. Le uova si aggiungono al momento."
+    },
+    {
+      "id": "pasta-melanzane-vitello",
+      "titolo": "Pasta con melanzane e straccetti di vitello",
+      "categoria": "primi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "130 g di vitello a straccetti",
+        "Mezza melanzana",
+        "100 g di passata di pomodoro",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere la melanzana a cubetti in friggitrice ad aria per 15 minuti a 200 °C con un cucchiaio d'olio.",
+        "In padella cuocere la passata con l'olio rimasto per 5 minuti, poi aggiungere il vitello e cuocere 3 minuti. Salare.",
+        "Unire la melanzana, scolare la pasta e saltarla nel sugo con il basilico."
+      ],
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pasta",
+        "vitello",
+        "melanzane",
+        "passata"
+      ]
+    },
+    {
+      "id": "spiedini-pollo-zucchine",
+      "titolo": "Spiedini di pollo e zucchine in friggitrice",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo a cubetti",
+        "1 zucchina piccola",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Rosmarino",
+        "Sale"
+      ],
+      "procedimento": [
+        "Infilare su 3–4 stecchi cubetti di pollo e rondelle spesse di zucchina, alternandoli.",
+        "Condire con olio, sale e rosmarino.",
+        "Cuocere in friggitrice ad aria per 12–14 minuti a 190 °C, girandoli a metà."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pollo",
+        "zucchine"
+      ],
+      "variante": "Sulla piastra: 10–12 minuti, girandoli spesso."
+    },
+    {
+      "id": "cotoletta-pollo-friggitrice",
+      "titolo": "Cotoletta di pollo in friggitrice",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo a fette",
+        "4 cucchiai di pangrattato",
+        "10 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Mescolare pangrattato, parmigiano e sale.",
+        "Spennellare le fette di pollo con l'olio e passarle nel pangrattato, premendo bene.",
+        "Cuocere in friggitrice ad aria per 12 minuti a 190 °C, girandole a metà."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pollo"
+      ],
+      "perche": "Croccante come una cotoletta fritta, senza frittura e senza uovo."
+    },
+    {
+      "id": "pollo-patate-friggitrice",
+      "titolo": "Pollo e patate in friggitrice",
+      "categoria": "secondi",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo a cubetti",
+        "200 g di patate (300 g nei giorni di pallavolo)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Rosmarino e paprika dolce",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare le patate a cubetti e condirle con metà dell'olio, sale e rosmarino.",
+        "Cuocerle in friggitrice ad aria per 10 minuti a 200 °C.",
+        "Aggiungere il pollo condito con l'olio rimasto, paprika e sale, e cuocere altri 12 minuti, mescolando a metà."
+      ],
+      "pasto": [
+        "Le patate prendono il posto del pane.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pollo",
+        "patate"
+      ]
+    },
+    {
+      "id": "hamburger-pollo",
+      "titolo": "Hamburger di pollo in friggitrice",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice",
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di macinato di pollo",
+        "10 g di parmigiano grattugiato",
+        "Prezzemolo",
+        "5 g di olio extravergine",
+        "Sale"
+      ],
+      "procedimento": [
+        "Impastare il macinato con parmigiano, prezzemolo e sale.",
+        "Formare un hamburger schiacciandolo con le mani.",
+        "Spennellarlo con l'olio e cuocerlo in friggitrice ad aria per 12 minuti a 190 °C, girandolo a metà."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "pollo"
+      ],
+      "variante": "Sulla piastra: 5–6 minuti per lato."
+    },
+    {
+      "id": "uova-spinaci",
+      "titolo": "Uova al tegamino con spinaci",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "3 uova",
+        "150 g di spinaci surgelati",
+        "20 g di parmigiano grattugiato",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere gli spinaci in padella con l'olio per 6–7 minuti e salare.",
+        "Fare tre spazi tra gli spinaci e rompere un uovo in ciascuno.",
+        "Spolverare con il parmigiano, coprire e cuocere 4–5 minuti, finché l'albume è rappreso."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "uova",
+        "spinaci"
+      ]
+    },
+    {
+      "id": "omelette-prosciutto-formaggio",
+      "titolo": "Omelette con prosciutto e formaggio",
+      "categoria": "secondi",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "3 uova",
+        "30 g di prosciutto cotto",
+        "20 g di formaggio a fette",
+        "5 g di olio extravergine",
+        "Sale"
+      ],
+      "procedimento": [
+        "Sbattere le uova con un pizzico di sale.",
+        "Versarle in una padella antiaderente unta con l'olio e cuocere a fuoco medio per 2–3 minuti.",
+        "Mettere prosciutto e formaggio su metà omelette, chiuderla a libro e cuocere ancora un minuto."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "uova",
+        "prosciutto",
+        "formaggio"
+      ]
+    },
+    {
+      "id": "cavallo-pizzaiola",
+      "titolo": "Fettine di cavallo alla pizzaiola",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di fettine di cavallo",
+        "200 g di passata di pomodoro",
+        "1 spicchio d'aglio",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Origano",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere la passata con l'olio, l'aglio, l'origano e il sale per 8 minuti.",
+        "Aggiungere le fettine e cuocerle nel sugo 2–3 minuti, girandole una volta.",
+        "Servire subito: la carne di cavallo cotta troppo diventa dura."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
+        "Un contorno di verdure, circa 150 g: per esempio dalla sezione Contorni."
+      ],
+      "base": [
+        "cavallo",
+        "passata"
+      ]
+    },
+    {
+      "id": "vitello-piselli",
+      "titolo": "Bocconcini di vitello con piselli",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [],
+      "ingredienti": [
+        "150 g di fesa di vitello a bocconcini",
+        "150 g di piselli surgelati",
+        "1 cipollotto",
+        "10 g di olio extravergine (1 cucchiaio)",
+        "Mezzo bicchiere d'acqua",
+        "Sale"
+      ],
+      "procedimento": [
+        "Affettare il cipollotto e farlo appassire nell'olio per 2 minuti.",
+        "Aggiungere il vitello e rosolarlo per 3 minuti.",
+        "Unire i piselli e l'acqua, coprire e cuocere 10 minuti. Salare."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "vitello",
+        "piselli"
+      ]
+    },
+    {
+      "id": "cavallo-melanzane-pomodorini",
+      "titolo": "Cavallo con melanzane e pomodorini",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "150 g di cavallo a straccetti",
+        "Mezza melanzana",
+        "100 g di pomodorini",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Basilico",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere la melanzana a cubetti in padella con un cucchiaio d'olio per 8 minuti, oppure in friggitrice ad aria per 12 minuti a 200 °C.",
+        "Aggiungere i pomodorini e cuocere 4 minuti.",
+        "Unire il cavallo e cuocere 2 minuti a fuoco vivace. Salare e completare con basilico e l'olio rimasto."
+      ],
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "cavallo",
+        "melanzane",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "mela-cannella",
+      "titolo": "Mela alla cannella con yogurt greco",
+      "categoria": "dolci",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 mela",
+        "1 cucchiaino di miele",
+        "Cannella",
+        "80 g di yogurt greco",
+        "10 g di noci (facoltative)"
+      ],
+      "procedimento": [
+        "Tagliare la mela a metà ed eliminare il torsolo.",
+        "Spolverare con cannella e un filo di miele.",
+        "Cuocere in friggitrice ad aria per 15 minuti a 180 °C.",
+        "Servire tiepida con lo yogurt greco e le noci spezzettate."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "pera-miele-noci",
+      "titolo": "Pera con miele e noci",
+      "categoria": "dolci",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 pera",
+        "1 cucchiaino di miele",
+        "10 g di noci",
+        "Cannella"
+      ],
+      "procedimento": [
+        "Tagliare la pera a metà ed eliminare il torsolo.",
+        "Riempire l'incavo con le noci spezzettate e un filo di miele, poi spolverare di cannella.",
+        "Cuocere in friggitrice ad aria per 15 minuti a 180 °C."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta"
+      ]
+    },
+    {
+      "id": "crumble-mele",
+      "titolo": "Crumble di mela e avena",
+      "categoria": "dolci",
+      "tempo": 25,
+      "porzioni": 1,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 mela",
+        "20 g di fiocchi d'avena",
+        "1 cucchiaino di zucchero di canna",
+        "5 g di olio extravergine",
+        "Cannella",
+        "2 cucchiai di yogurt greco"
+      ],
+      "procedimento": [
+        "Tagliare la mela a cubetti e metterla in una piccola pirofila adatta alla friggitrice, con la cannella.",
+        "Mescolare avena, zucchero e olio con le dita fino a ottenere briciole e distribuirle sopra la mela.",
+        "Cuocere in friggitrice ad aria per 15 minuti a 180 °C, finché la superficie è dorata.",
+        "Servire tiepido con lo yogurt greco."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "avena",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "biscotti-avena-banana",
+      "titolo": "Biscotti di avena e banana",
+      "categoria": "dolci",
+      "tempo": 15,
+      "porzioni": 2,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 banana matura",
+        "80 g di fiocchi d'avena",
+        "15 g di gocce di cioccolato fondente"
+      ],
+      "procedimento": [
+        "Schiacciare la banana con una forchetta e mescolarla con l'avena e il cioccolato.",
+        "Formare 8 dischetti e appoggiarli su carta forno nel cestello della friggitrice.",
+        "Cuocere 10–12 minuti a 180 °C."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "avena"
+      ],
+      "perche": "Tre ingredienti e niente zucchero aggiunto: la dolcezza viene dalla banana.",
+      "conservazione": "In un barattolo chiuso 3 giorni."
+    },
+    {
+      "id": "muffin-yogurt-banana",
+      "titolo": "Muffin allo yogurt greco e banana",
+      "categoria": "dolci",
+      "tempo": 20,
+      "porzioni": 2,
+      "etichette": [
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 banana",
+        "1 uovo",
+        "100 g di yogurt greco",
+        "60 g di fiocchi d'avena frullati",
+        "1 cucchiaino di lievito per dolci",
+        "Cannella"
+      ],
+      "procedimento": [
+        "Schiacciare la banana e mescolarla con uovo e yogurt.",
+        "Aggiungere avena, lievito e cannella e mescolare.",
+        "Versare in 4 pirottini di silicone, riempiti per due terzi.",
+        "Cuocere in friggitrice ad aria 12–15 minuti a 170 °C. Sono pronti quando uno stecchino esce asciutto."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "uova",
+        "yogurt",
+        "avena"
+      ],
+      "conservazione": "In frigo 2 giorni."
+    },
+    {
+      "id": "mug-cake-cacao",
+      "titolo": "Tortina al cacao in tazza",
+      "categoria": "dolci",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "40 g di yogurt greco",
+        "1 cucchiaio di cacao amaro",
+        "20 g di farina",
+        "1 cucchiaino di miele o zucchero",
+        "Mezzo cucchiaino di lievito per dolci",
+        "5 g di olio extravergine"
+      ],
+      "procedimento": [
+        "Mescolare tutti gli ingredienti con una forchetta direttamente in una tazza o in un pirottino adatto alla friggitrice.",
+        "Cuocere in friggitrice ad aria 8–10 minuti a 170 °C.",
+        "Lasciar intiepidire un minuto prima di mangiarla."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "uova",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "banana-caramellata",
+      "titolo": "Banana caramellata con yogurt greco",
+      "categoria": "dolci",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 banana",
+        "1 cucchiaino di miele",
+        "Cannella",
+        "100 g di yogurt greco"
+      ],
+      "procedimento": [
+        "Tagliare la banana a rondelle spesse.",
+        "Scaldare una padella antiaderente e cuocerla con il miele 1–2 minuti per lato, finché è dorata.",
+        "Spolverare di cannella e servirla calda sullo yogurt greco."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "pancake-banana",
+      "titolo": "Pancake di banana con yogurt greco",
+      "categoria": "dolci",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 banana matura",
+        "2 uova",
+        "1 cucchiaino di cacao amaro (facoltativo)",
+        "80 g di yogurt greco",
+        "1 cucchiaino di miele"
+      ],
+      "procedimento": [
+        "Schiacciare la banana e sbatterla con le uova e il cacao.",
+        "Scaldare una padella antiaderente appena unta e versare la pastella a cucchiaiate.",
+        "Cuocere 1–2 minuti per lato.",
+        "Servire con lo yogurt greco e il miele."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "uova",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "crema-ricotta-cacao",
+      "titolo": "Crema di ricotta al cacao",
+      "categoria": "dolci",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "100 g di ricotta",
+        "1 cucchiaino di cacao amaro",
+        "1 cucchiaino di miele",
+        "Qualche scaglia di cioccolato fondente (facoltativa)"
+      ],
+      "procedimento": [
+        "Lavorare la ricotta con cacao e miele fino a renderla cremosa.",
+        "Completare con le scaglie di cioccolato."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "ricotta"
+      ]
+    },
+    {
+      "id": "yogurt-cacao-frutta",
+      "titolo": "Yogurt greco al cacao con frutta",
+      "categoria": "dolci",
+      "tempo": 3,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di yogurt greco",
+        "1 cucchiaino di cacao amaro",
+        "1 cucchiaino di miele",
+        "Fragole o banana a pezzi"
+      ],
+      "procedimento": [
+        "Mescolare lo yogurt con cacao e miele.",
+        "Completare con la frutta."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "yogurt",
+        "frutta"
+      ]
+    },
+    {
+      "id": "crema-ricotta-limone",
+      "titolo": "Crema di ricotta e limone con fette biscottate",
+      "categoria": "dolci",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "80 g di ricotta",
+        "50 g di yogurt greco",
+        "Scorza grattugiata di mezzo limone",
+        "1 cucchiaino di miele",
+        "2 fette biscottate"
+      ],
+      "procedimento": [
+        "Lavorare ricotta, yogurt, scorza di limone e miele fino a ottenere una crema.",
+        "Sbriciolare le fette biscottate sul fondo di una coppetta e coprirle con la crema."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "ricotta",
+        "yogurt",
+        "fette"
+      ]
+    },
+    {
+      "id": "cheesecake-bicchiere",
+      "titolo": "Cheesecake in bicchiere",
+      "categoria": "dolci",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "3 biscotti secchi",
+        "80 g di ricotta",
+        "80 g di yogurt greco",
+        "1 cucchiaino di miele",
+        "Scorza di limone",
+        "Fragole o frutti di bosco"
+      ],
+      "procedimento": [
+        "Sbriciolare i biscotti sul fondo di un bicchiere.",
+        "Mescolare ricotta, yogurt, miele e scorza di limone e versare la crema sui biscotti.",
+        "Completare con la frutta e lasciare in frigo almeno 30 minuti."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "ricotta",
+        "yogurt",
+        "frutta"
+      ],
+      "perche": "Il gusto della cheesecake, senza forno e senza panna."
+    },
+    {
+      "id": "gelato-banana",
+      "titolo": "Gelato di banana",
+      "categoria": "dolci",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 banana a rondelle, congelata da almeno 3 ore",
+        "2 cucchiai di yogurt greco",
+        "1 cucchiaino di cacao amaro (facoltativo)"
+      ],
+      "procedimento": [
+        "Frullare la banana congelata con lo yogurt finché diventa cremosa come un gelato.",
+        "Aggiungere il cacao, se piace, e servire subito."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta",
+        "yogurt"
+      ],
+      "perche": "Basta tenere in congelatore qualche banana matura a rondelle."
+    },
+    {
+      "id": "frozen-yogurt",
+      "titolo": "Frozen yogurt a pezzi",
+      "categoria": "dolci",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "170 g di yogurt greco",
+        "1 cucchiaino di miele",
+        "Frutta a pezzetti (fragole, mirtilli, banana)",
+        "10 g di cioccolato fondente a scaglie"
+      ],
+      "procedimento": [
+        "Mescolare yogurt e miele e stenderlo su carta forno in uno strato di mezzo centimetro.",
+        "Distribuire sopra la frutta e il cioccolato.",
+        "Congelare almeno 2 ore, poi spezzarlo a pezzi."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "yogurt",
+        "frutta"
+      ],
+      "perche": "Dieci minuti di preparazione; il congelatore fa il resto.",
+      "conservazione": "In congelatore, in un sacchetto chiuso, fino a 2 settimane."
+    },
+    {
+      "id": "macedonia",
+      "titolo": "Macedonia con miele, limone e menta",
+      "categoria": "dolci",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 frutti di stagione",
+        "Succo di mezzo limone",
+        "1 cucchiaino di miele",
+        "Qualche foglia di menta"
+      ],
+      "procedimento": [
+        "Tagliare la frutta a pezzi.",
+        "Condirla con limone, miele e menta tritata e lasciarla riposare qualche minuto."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "frutta"
+      ]
+    }
+  ]
+}

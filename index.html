@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocollo SOFIA 2.0</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SOFIA 2.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F2F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1210" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app per iPhone. Titolo grande in alto per ogni scheda, contenuto a scorrimento, barra di 5 schede fissa in basso. Colori: verde acqua (salute), giallo e blu del pallone da pallavolo. */
+:root{
+  --bg:#F2F6F4; --surface:#FFFFFF; --surface-2:#E5EDEA; --fg:#14201C; --muted:#56655F; --line:#D4DEDA;
+  --teal:#0D6B5B; --teal-soft:#D5ECE5; --amber:#A86C00; --amber-soft:#F7E8C6; --blue:#2A5AA5; --blue-soft:#DCE6F6;
+  --on-accent:#FFFFFF; --bar:rgba(255,255,255,.92);
+  --f-display:"Bricolage Grotesque","SF Pro Display",system-ui,sans-serif;
+  --f-body:"Inter",-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1210; --surface:#151E1B; --surface-2:#1E2A26; --fg:#E3ECE8; --muted:#9BACA6; --line:#283630;
+  --teal:#5DC5AF; --teal-soft:#173A32; --amber:#EDB54E; --amber-soft:#3A2D13; --blue:#88AAE8; --blue-soft:#1B2943;
+  --on-accent:#0C1210; --bar:rgba(21,30,27,.92); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0C1210; --surface:#151E1B; --surface-2:#1E2A26; --fg:#E3ECE8; --muted:#9BACA6; --line:#283630;
+  --teal:#5DC5AF; --teal-soft:#173A32; --amber:#EDB54E; --amber-soft:#3A2D13; --blue:#88AAE8; --blue-soft:#1B2943;
+  --on-accent:#0C1210; --bar:rgba(21,30,27,.92); color-scheme:dark;}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* Header di scheda */
+.tabhead{padding-block:22px 6px;display:grid;gap:4px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+
+/* Viste */
+.view{display:grid;gap:22px;padding-block:8px 28px}
+.block{display:grid;gap:10px}
+.block > .lead{color:var(--muted);font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;min-width:0}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:baseline}
+.row:first-child{border-top:0}
+.row .r{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row small{display:block;color:var(--muted);font-size:.8rem}
+.row.hl .r{color:var(--teal)}
+
+/* Segmented */
+.seg{display:flex;background:var(--surface-2);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 8px;border-radius:9px;font:600 .88rem var(--f-body);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.sticky-seg{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+
+/* Pasti */
+.meal{display:grid;gap:4px;padding:14px 16px;border-top:1px solid var(--line)}
+.meal:first-child{border-top:0}
+.meal .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.meal .when{font-size:.75rem;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 8px;border-radius:6px}
+.meal.opt .when{color:var(--amber);background:var(--amber-soft)}
+.meal p{font-size:.93rem}
+
+/* Logiche */
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .t{font-family:var(--f-display);font-weight:800;font-size:1rem;color:var(--teal);line-height:1.2}
+.step p{font-size:.93rem}
+.step p.why{color:var(--muted);font-size:.83rem;margin-top:3px}
+
+/* Pills / tips */
+.tips{display:grid;gap:10px}
+.tip{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.tip .n{width:28px;height:28px;border-radius:8px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.82rem}
+.tip p{font-size:.93rem}
+.tip .src{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.card.tips h3{font-size:1rem;color:var(--teal)}
+#v-cibo .card.tips + .card.tips{margin-top:2px}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+
+details.src-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+details.src-list summary{cursor:pointer;font-weight:600}
+details.src-list ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.86rem}
+
+/* Ricettario */
+.search{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;font:500 .85rem var(--f-body);cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.cat b{font-family:var(--f-display);font-size:1rem}
+.cat span{font-size:.78rem;color:var(--muted)}
+.cat .bar{height:5px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.cat .bar i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.cat:last-child:nth-child(odd){grid-column:1/-1}
+.cat[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.recipe{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.recipe summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:4px}
+.recipe summary::-webkit-details-marker{display:none}
+.recipe .meta{font-size:.8rem;color:var(--muted)}
+.recipe .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.tag.t{background:var(--blue-soft);color:var(--blue)}
+.recipe .body{padding:0 16px 16px;display:grid;gap:12px;font-size:.93rem}
+.recipe .body ul,.recipe .body ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.menu{display:grid;gap:10px}
+.slot{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px}
+.slot .lab{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.slot .dish{background:none;border:0;padding:0;color:var(--fg);font:700 1.05rem/1.3 var(--f-display);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.slot .plus{font-size:.92rem}
+.slot .dish-free{font:700 1.05rem/1.3 var(--f-display);color:var(--amber)}
+.slot .plus .dish{font:600 .95rem var(--f-body)}
+.slot .meta{font-size:.82rem;color:var(--muted)}
+.slot .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn.small{min-height:38px;padding:8px 12px;font-size:.85rem}
+.pantry{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.pantry summary{cursor:pointer;font-weight:600}
+.pantry[open]{display:grid;gap:10px}
+.pgroup h3{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.pgroup .chips{flex-wrap:wrap;overflow:visible}
+.recipe .pasto{background:var(--teal-soft);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.recipe .pasto h3{color:var(--teal);font-size:.95rem}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:22px 18px;display:grid;gap:6px;text-align:center}
+.empty b{font-family:var(--f-display);font-size:1.05rem}
+
+/* Allenamento */
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 2px;display:grid;gap:3px;justify-items:center;text-align:center;min-width:0}
+.wd b{font-size:.78rem}
+.wd span{font-size:.62rem;font-weight:700;line-height:1.15;color:var(--muted)}
+.wd.v{background:var(--blue-soft);border-color:transparent}.wd.v span{color:var(--blue)}
+.wd.s{background:var(--teal-soft);border-color:transparent}.wd.s span{color:var(--teal)}
+.f-label{font-size:.8rem;font-weight:600;color:var(--muted);margin-top:4px}
+.part h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.part h3 small{font-family:var(--f-body);font-size:.8rem;font-weight:600;color:var(--muted)}
+.part .sub{font-size:.88rem;color:var(--muted);margin:-2px 0 8px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px 11px 16px;border-top:1px solid var(--line)}
+.ex:first-child{border-top:0}
+.ex .nm{font-weight:600;font-size:.95rem}
+.ex .nm small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1.6px solid var(--teal);color:var(--teal);background:var(--surface);font:italic 700 1.05rem Georgia,"Times New Roman",serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.ibtn.inline{display:inline-grid;width:22px;height:22px;font-size:.8rem;vertical-align:-4px;border-width:1.3px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:20px 20px 0 0;max-height:86vh;overflow-y:auto;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet .in{max-width:600px;margin:0 auto;display:grid;gap:14px}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);justify-self:center}
+.sheet .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.sheet .close{border:0;background:var(--surface-2);color:var(--fg);width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
+.sheet ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.sheet .box{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:.93rem}
+.sheet .box b{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.sheet .box.warn b{color:var(--amber)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:700 .95rem var(--f-body);cursor:pointer;background:var(--teal);color:var(--on-accent);min-height:46px}
+.btn.ghost{background:var(--surface-2);color:var(--fg)}
+.timer{justify-items:center;text-align:center;gap:6px}
+.tphase{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.timer.work .tphase{color:var(--teal)}.timer.rest .tphase{color:var(--amber)}
+.clock{font-family:var(--f-display);font-size:4.2rem;font-weight:800;line-height:1}
+.tex{font-family:var(--f-display);font-size:1.25rem;font-weight:800;min-height:1.5em}
+.tbar{width:100%;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+.tbar i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px}
+.tbtns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.routine .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.routine .rh small{font-size:.8rem;font-weight:600;color:var(--muted)}
+.routine .where{font-size:.85rem;color:var(--muted);margin:-2px 0 8px}
+.routine .go{margin-top:8px;width:100%}
+#routines{gap:28px}
+.wd.today{box-shadow:inset 0 0 0 2px var(--fg)}
+.linkbtn{display:block;text-align:center;text-decoration:none}
+.omove{display:grid;gap:8px}
+.omove .k{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.omove .k.s{color:var(--teal)}.omove .k.v{color:var(--blue)}.omove .k.r{color:var(--muted)}
+.omove .tm{font-size:.88rem;color:var(--muted)}
+.quote{margin:0;padding:18px 18px 16px 20px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line);display:grid;gap:10px;position:relative}
+.quote::before{content:"“";position:absolute;top:-6px;left:12px;font:800 3.2rem/1 var(--f-display);color:var(--teal);opacity:.35}
+.quote blockquote{margin:0;font-family:var(--f-display);font-weight:600;font-size:1.12rem;line-height:1.4;text-wrap:pretty;padding-top:8px}
+.quote figcaption{font-size:.82rem;color:var(--muted)}
+.callout{border-radius:12px;padding:12px 14px;font-size:.93rem;background:var(--amber-soft)}
+.callout b{display:block}
+
+/* Placeholder schede */
+.soon{display:grid;gap:12px}
+.soon ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.93rem}
+.badge{display:inline-block;justify-self:start;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--amber-soft);color:var(--amber)}
+
+/* Tab bar */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 2px 6px;text-decoration:none;color:var(--muted);font-size:.68rem;font-weight:600;min-height:56px}
+nav.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabbar a[aria-current="page"]{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- ========== OGGI ========== -->
+<main id="v-oggi" class="wrap" hidden>
+  <div class="tabhead"><span class="eyebrow" id="oDate">Oggi</span><h1 id="oTitle">La tua giornata</h1><p class="lead" id="oLead"></p></div>
+  <div class="view">
+    <figure class="quote" aria-label="La frase di oggi">
+      <blockquote id="oQuote"></blockquote>
+      <figcaption id="oQuoteSrc"></figcaption>
+    </figure>
+
+    <div class="weekgrid" id="oWeek" aria-label="La settimana"></div>
+
+    <section class="block" aria-labelledby="h-otav">
+      <h2 id="h-otav">A tavola</h2>
+      <div class="list" id="oMeals"></div>
+      <a class="btn linkbtn" href="#ricette">Il menù di oggi: colazione, pranzo e cena</a>
+      <a class="btn ghost linkbtn" href="#cibo" id="oToCibo">Tutte le regole sul cibo</a>
+    </section>
+
+    <section class="block" aria-labelledby="h-omov">
+      <h2 id="h-omov">Movimento</h2>
+      <div class="card" id="oMove"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-opau">
+      <h2 id="h-opau">La pausa di mobilità di oggi</h2>
+      <div class="card" id="oPause"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-otip">
+      <h2 id="h-otip">Consiglio del giorno</h2>
+      <div class="card"><p id="oTip"></p></div>
+    </section>
+  </div>
+</main>
+
+<!-- ========== CIBO ========== -->
+<main id="v-cibo" class="wrap" hidden>
+  <div class="tabhead"><span class="eyebrow">Alimentazione</span><h1>Come mangiare</h1></div>
+  <div class="view">
+    <div class="block">
+      <p class="lead">Il corpo lavora meglio quando riceve abbastanza. Mangiare con regolarità e a sufficienza tiene attivi metabolismo e intestino; restringere li rallenta. Qui non si contano calorie e non si parla di peso.</p>
+    </div>
+
+    <div class="sticky-seg">
+      <div class="seg" role="group" aria-label="Tipo di giornata">
+        <button type="button" data-day="volley" aria-pressed="true">Giorno di pallavolo</button>
+        <button type="button" data-day="other" aria-pressed="false">Altro giorno</button>
+      </div>
+    </div>
+
+    <section class="block" aria-labelledby="h-struttura">
+      <h2 id="h-struttura">La struttura della giornata</h2>
+      <p class="lead" id="dayLead"></p>
+      <div class="list" id="meals"></div>
+      <p class="note">Nessun orario fisso. Gli unici riferimenti sono la fame e, nei giorni di pallavolo, la distanza dall'allenamento.</p>
+    </section>
+
+    <section class="block" aria-labelledby="h-proteine">
+      <h2 id="h-proteine">Proteine: 35–45 g a pranzo e a cena</h2>
+      <p class="lead">Le proteine si concentrano nei due pasti principali; la colazione resta leggera. Le porzioni sono le stesse in tutti i giorni, con un margine: dentro la forbice decide la fame.</p>
+      <div class="list">
+        <div class="row"><div>Petto di pollo o tacchino<small>peso a crudo</small></div><div class="r">150–180 g · ~35–40 g</div></div>
+        <div class="row"><div>Vitello o cavallo<small>peso a crudo</small></div><div class="r">150–180 g · ~32–38 g</div></div>
+        <div class="row"><div>Pesce già cotto</div><div class="r">200–240 g · ~40–45 g</div></div>
+        <div class="row"><div>Uova<small>con 100–120 g di albume si arriva a circa 30 g</small></div><div class="r">3 · ~20 g</div></div>
+        <div class="row"><div>Bresaola o prosciutto crudo</div><div class="r">70–90 g · ~20–28 g</div></div>
+        <div class="row"><div>Ricotta<small>da abbinare a un'altra fonte</small></div><div class="r">150–180 g · ~14–17 g</div></div>
+        <div class="row"><div>Legumi lessati o in scatola<small>da abbinare a un'altra fonte</small></div><div class="r">150–180 g · ~10–13 g</div></div>
+        <div class="row"><div>Parmigiano o grana</div><div class="r">20–30 g · ~7–10 g</div></div>
+        <div class="row"><div>Yogurt greco<small>a colazione o a merenda</small></div><div class="r">150–180 g · ~14–17 g</div></div>
+      </div>
+      <p class="note">Spesso un pasto unisce due fonti: per esempio 3 uova e 20–30 g di parmigiano, oppure pasta e legumi con prosciutto o parmigiano.</p>
+    </section>
+
+    <section class="block" aria-labelledby="h-carbo">
+      <h2 id="h-carbo">Carboidrati: in base alla giornata</h2>
+      <p class="lead" id="carboLead"></p>
+      <div class="list" id="carbo"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-altri">
+      <h2 id="h-altri">Grassi, verdura e frutta</h2>
+      <div class="list">
+        <div class="row hl"><div>Olio extravergine d'oliva<small>il grasso principale, a crudo e in cottura</small></div><div class="r">40–50 g al giorno</div></div>
+        <div class="row"><div>Frutta secca o semi<small>quando capita, non tutti i giorni</small></div><div class="r">20–30 g</div></div>
+        <div class="row"><div>Verdura<small id="vegNote"></small></div><div class="r">100–150 g a pasto</div></div>
+        <div class="row"><div>Frutta<small>per esempio una a colazione e una a merenda</small></div><div class="r">1–2 frutti al giorno</div></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-animali">
+      <h2 id="h-animali">Prodotti animali</h2>
+      <div class="card">
+        <div class="tips">
+          <div class="tip"><span class="n">✓</span><p><strong>Uova anche tutti i giorni.</strong> Uno o più uova al giorno non aumentano il rischio cardiovascolare.</p></div>
+          <div class="tip"><span class="n">✓</span><p><strong>Yogurt e formaggi liberi</strong>, nelle porzioni indicate.</p></div>
+          <div class="tip"><span class="n">✓</span><p><strong>Carne e pesce liberi</strong>, alternando pollo, vitello, cavallo e pesce nella settimana.</p></div>
+          <div class="tip"><span class="n">–</span><p><strong>Salumi con moderazione.</strong> Bresaola e prosciutto vanno bene, ma non tutti i giorni.</p></div>
+          <div class="tip"><span class="n">–</span><p><strong>Burro non come grasso principale:</strong> quello è l'olio extravergine.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-liberi">
+      <h2 id="h-liberi">Pasti liberi: almeno 2 a settimana</h2>
+      <p class="lead">Pizza, panino con l'hamburger, una cena fuori con gli amici o con la squadra: fanno parte della settimana normale, non sono uno sgarro.</p>
+      <div class="card tips">
+        <div class="tip"><span class="n">1</span><p><strong>Il momento migliore è la sera:</strong> per esempio il venerdì dopo la pallavolo, quando il corpo ha bisogno di carboidrati per recuperare, e un giorno del weekend.</p></div>
+        <div class="tip"><span class="n">2</span><p><strong>Non il pranzo prima di giocare:</strong> fritti e piatti ricchi di grassi si digeriscono lentamente e si sentono in campo.</p></div>
+        <div class="tip"><span class="n">3</span><p><strong>Niente da compensare.</strong> Il giorno dopo si torna semplicemente ai pasti normali, senza saltare nulla e senza ridurre le porzioni.</p></div>
+        <div class="tip"><span class="n">4</span><p><strong>Si sceglie quello che si desidera davvero,</strong> e si mangia con calma, godendoselo.</p></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-logiche">
+      <h2 id="h-logiche">Mangiare intorno alla pallavolo</h2>
+      <p class="lead">Tutto è calcolato rispetto all'inizio dell'allenamento o della partita.</p>
+      <div class="seg" role="group" aria-label="Momento">
+        <button type="button" data-ph="prima" aria-pressed="true">Prima</button>
+        <button type="button" data-ph="durante" aria-pressed="false">Durante</button>
+        <button type="button" data-ph="dopo" aria-pressed="false">Dopo</button>
+      </div>
+      <div class="list steps" id="steps"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-tip">
+      <h2 id="h-tip">Pro tip</h2>
+      <p class="lead">Trucchi pratici per mangiare bene senza complicarsi la vita.</p>
+      <div class="card tips">
+        <h3>In cucina</h3>
+        <div class="tip"><span class="n">1</span><p><strong>Cuocere una volta, mangiare due.</strong> Pollo alla piastra, riso o farro e verdure grigliate durano 2 giorni in frigo e diventano pranzi già pronti.</p></div>
+        <div class="tip"><span class="n">2</span><p><strong>Il ragù si congela.</strong> Una pentola di ragù di cavallo o di vitello, divisa in porzioni, copre tre o quattro pasti.</p></div>
+        <div class="tip"><span class="n">3</span><p><strong>Le verdure surgelate valgono quanto le fresche.</strong> Spinaci, fagiolini e zucchine sono pronti in pochi minuti, senza lavare né tagliare.</p></div>
+        <div class="tip"><span class="n">4</span><p><strong>La friggitrice ad aria sostituisce la frittura.</strong> Patate, melanzane e cotolette restano croccanti con un solo cucchiaio d'olio.</p></div>
+        <div class="tip"><span class="n">5</span><p><strong>Alcuni ingredienti sono già salati.</strong> Con olive, capperi, parmigiano o prosciutto nel piatto serve poco o niente sale.</p></div>
+        <div class="tip"><span class="n">6</span><p><strong>L'olio a crudo dà più sapore.</strong> Aggiunto alla fine, a parità di quantità, si sente di più che in cottura.</p></div>
+        <div class="tip"><span class="n">7</span><p><strong>Le porzioni si pesano solo i primi giorni,</strong> per prendere l'occhio. Poi si va a vista e si ascolta la fame.</p></div>
+      </div>
+      <div class="card tips">
+        <h3>Nei giorni di pallavolo</h3>
+        <div class="tip"><span class="n">8</span><p><strong>Il pranzo prima di giocare funziona meglio se è semplice:</strong> pasta o riso, una carne magra, verdure cotte. Le ricette nuove si provano nei giorni liberi.</p></div>
+        <div class="tip"><span class="n">9</span><p><strong>Una banana o un pacchetto di crackers in borsa</strong> risolvono la fame del pomeriggio prima dell'allenamento.</p></div>
+        <div class="tip"><span class="n">10</span><p><strong>Una bottiglia d'acqua sempre con sé:</strong> si beve di più senza pensarci.</p></div>
+        <div class="tip"><span class="n">11</span><p><strong>Una cena da 10–15 minuti</strong> evita la tentazione di saltarla quando si torna tardi dall'allenamento. Nel ricettario il filtro "Pronta in 15 min" le trova subito.</p></div>
+      </div>
+      <div class="card tips">
+        <h3>Fuori casa</h3>
+        <div class="tip"><span class="n">12</span><p><strong>Contenitore ermetico e piccola borsa termica</strong> permettono di portare pranzi completi; la categoria "Da portare" raccoglie quelli adatti.</p></div>
+        <div class="tip"><span class="n">13</span><p><strong>Il pesce comprato già cotto</strong>, con un contorno e il pane, è un pasto completo in 10 minuti.</p></div>
+        <div class="tip"><span class="n">14</span><p><strong>Al bar o in mensa</strong> un primo semplice, oppure un secondo con contorno e pane, vanno benissimo.</p></div>
+      </div>
+      <div class="card tips">
+        <h3>Per la pancia</h3>
+        <div class="tip"><span class="n">15</span><p><strong>Dieci minuti a piedi dopo mangiato</strong> aiutano l'intestino a liberarsi del gas.</p></div>
+        <div class="tip"><span class="n">16</span><p><strong>Verdure cotte prima di giocare:</strong> quelle crude in quantità fermentano di più e si sentono in campo.</p></div>
+        <div class="tip"><span class="n">17</span><p><strong>Mangiare seduti, con calma e senza telefono</strong> fa ingoiare meno aria e aiuta a sentire quando si è sazi.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ========== RICETTE ========== -->
+<main id="v-ricette" class="wrap" hidden>
+  <div class="tabhead"><span class="eyebrow">Ricettario</span><h1>Cosa mangio</h1></div>
+  <div class="view">
+    <section class="block" aria-labelledby="h-menu">
+      <h2 id="h-menu">Il menù di oggi</h2>
+      <p class="lead">Colazione, pranzo e cena scelti a caso tra le ricette. Se un piatto non convince, si cambia con un tocco.</p>
+      <div class="seg" role="group" aria-label="Tipo di giornata">
+        <button type="button" data-mday="volley" aria-pressed="false">Giorno di pallavolo</button>
+        <button type="button" data-mday="other" aria-pressed="false">Altro giorno</button>
+      </div>
+      <div class="menu" id="menu"></div>
+      <button type="button" class="btn" id="newMenu">Nuovo menù</button>
+      <details class="pantry">
+        <summary>Cosa c'è in casa? <span class="muted small" id="pantryCount">facoltativo</span></summary>
+        <p class="muted small">Tocca gli ingredienti che hai: il menù userà solo ricette che si possono fare con quelli. Olio, sale, aglio, cipolla, erbe, limone, parmigiano, miele, marmellata e frutta secca si danno per scontati.</p>
+        <div id="pantry" class="block"></div>
+        <button type="button" class="btn ghost small" id="pantryClear">Togli la selezione</button>
+      </details>
+    </section>
+    <h2>Tutte le ricette</h2>
+    <input type="search" id="q" class="search" placeholder="Cerca una ricetta o un ingrediente" aria-label="Cerca nel ricettario">
+    <div class="cats" id="cats"></div>
+    <div class="chips" id="tagChips" role="group" aria-label="Filtra per etichetta"></div>
+    <p class="muted small num" id="rCount"></p>
+    <div class="block" id="rList"></div>
+  </div>
+</main>
+
+<!-- ========== ALLENAMENTO ========== -->
+<main id="v-allenamento" class="wrap" hidden>
+  <div class="tabhead"><span class="eyebrow">Allenamento</span><h1>Mobilità e fiato</h1></div>
+  <div class="view">
+    <div class="block">
+      <p class="lead">Una seduta completa il lunedì e brevi pause di mobilità tra una sessione di studio e l'altra. Senza attrezzi, al massimo un tappetino. Tocca <span class="ibtn inline" aria-hidden="true">i</span> accanto a ogni esercizio per vedere come si fa.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Sezione">
+      <button type="button" data-sub="lun" aria-pressed="true">Seduta del lunedì</button>
+      <button type="button" data-sub="pause" aria-pressed="false">Pause di mobilità</button>
+    </div>
+
+    <div id="subPause" class="block" hidden>
+      <p class="lead">Tra un blocco di studio e l'altro, ogni 45–60 minuti: 4–5 minuti, senza sudare, anche in jeans. A ogni pausa ne scegli una e le alterni nella giornata. Con <strong>Fai la pausa guidata</strong> il timer ti accompagna esercizio per esercizio.</p>
+      <div id="routines" class="block"></div>
+      <div id="timerSlotPause"></div>
+      <p class="note">Pause brevi, fino a 10 minuti, aumentano l'energia e riducono la stanchezza: lo dice una meta-analisi di 22 studi. Sulla concentrazione l'effetto è meno chiaro; per lo studio più impegnativo servono anche pause più lunghe.</p>
+    </div>
+
+    <div id="subLun" class="block">
+    <section class="block" aria-labelledby="h-sett">
+      <h2 id="h-sett">La settimana</h2>
+      <div class="weekgrid" id="weekgrid"></div>
+      <p class="note">Le pause di mobilità si fanno nei giorni di studio, anche più volte al giorno, e non contano come allenamento.</p>
+    </section>
+
+    <section class="block" aria-labelledby="h-seduta">
+      <h2 id="h-seduta">La seduta del lunedì</h2>
+      <label class="f-label" for="weekSel">Settimana del programma</label>
+      <div class="seg" role="group" aria-label="Settimana del programma" id="weekSel"></div>
+      <p class="lead" id="sessLead"></p>
+      <div id="parts" class="block"></div>
+    </section>
+
+    <div id="timerSlotLun">
+    <section class="block" aria-labelledby="h-timer" id="timerSec">
+      <h2 id="h-timer">Timer del fiato</h2>
+      <div class="card timer" id="timer">
+        <div class="tphase" id="tPhase">Pronta</div>
+        <div class="clock num" id="tClock">0:00</div>
+        <div class="tex" id="tEx"></div>
+        <div class="tnext muted small" id="tNext"></div>
+        <div class="tbar"><i id="tBar"></i></div>
+        <div class="tbtns">
+          <button type="button" class="btn" id="tStart">Avvia</button>
+          <button type="button" class="btn ghost" id="tSkip">Salta</button>
+          <button type="button" class="btn ghost" id="tReset">Ricomincia</button>
+        </div>
+        <p class="muted small">Segnale acustico negli ultimi 3 secondi e a ogni cambio. Tieni il telefono con il volume alzato.</p>
+      </div>
+    </section>
+    </div>
+
+    <section class="block" aria-labelledby="h-sforzo">
+      <h2 id="h-sforzo">Quanto spingere</h2>
+      <p class="lead">Lo sforzo si misura a sensazione, da 0 a 10, con la prova del parlare. Non serve il cardiofrequenzimetro.</p>
+      <div class="list">
+        <div class="row"><div>Leggerissimo<small>riesci a cantare</small></div><div class="r">2</div></div>
+        <div class="row"><div>Leggero<small>parli senza fatica</small></div><div class="r">4</div></div>
+        <div class="row hl"><div>Sostenuto · seduta B<small>parli a frasi brevi</small></div><div class="r">6</div></div>
+        <div class="row hl"><div>Duro · seduta A<small>riesci a dire solo poche parole</small></div><div class="r">8</div></div>
+        <div class="row"><div>Massimo<small>non riesci a parlare: non serve arrivarci</small></div><div class="r">10</div></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-regole">
+      <h2 id="h-regole">Regole</h2>
+      <div class="card tips">
+        <div class="tip"><span class="n">1</span><p><strong>Fatica sì, dolore no.</strong> Se un esercizio fa male a un'articolazione, usa la versione più facile indicata nella spiegazione, oppure saltalo.</p></div>
+        <div class="tip"><span class="n">2</span><p><strong>Pochi salti.</strong> In campo salti già moltissimo: ogni esercizio con salto ha la sua versione senza, da usare se le ginocchia sono affaticate.</p></div>
+        <div class="tip"><span class="n">3</span><p><strong>Allungamenti fermi solo alla fine.</strong> Prima di uno sforzo esplosivo riducono un po' la forza; all'inizio si fa mobilità in movimento.</p></div>
+        <div class="tip"><span class="n">4</span><p><strong>Dopo l'ottava settimana</strong> fai una settimana più leggera, poi riparti dalla prima con le versioni più difficili.</p></div>
+      </div>
+    </section>
+    </div>
+
+    <details class="src-list">
+      <summary>Da dove vengono queste indicazioni</summary>
+      <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/22994393/" target="_blank" rel="noopener">McRae et al. 2012: 4 minuti di intervalli a corpo libero migliorano il fiato quanto 30 minuti di corsa</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8136567" target="_blank" rel="noopener">Archila et al. 2021: allenamento a corpo libero e capacità aerobica</a></li>
+        <li><a href="https://sponet.de/sponet/Record/4013075?lng=en" target="_blank" rel="noopener">Malliaras et al. 2006: caviglia rigida e dolore al tendine del ginocchio nella pallavolo</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/22316148/" target="_blank" rel="noopener">Simic et al. 2013: allungamenti fermi prima dello sforzo</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10463540" target="_blank" rel="noopener">Li et al. 2023: mobilità in movimento e prestazione esplosiva</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9432722/" target="_blank" rel="noopener">Albulescu et al. 2022: pause brevi, energia e stanchezza (PLOS ONE)</a></li>
+      </ul>
+    </details>
+  </div>
+</main>
+
+
+<nav class="tabbar" aria-label="Schede">
+  <div class="in">
+    <a href="#oggi" data-tab="oggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Oggi</a>
+    <a href="#cibo" data-tab="cibo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/></svg>Cibo</a>
+    <a href="#ricette" data-tab="ricette"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Ricette</a>
+    <a href="#allenamento" data-tab="allenamento"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2 3-2 6 0 9s2 6 0 9M3.5 9c4 1 8 0 11-3M20.5 15c-4-1-8 0-11 3"/></svg>Allenamento</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+
+/* ---------- Navigazione a schede ---------- */
+const TABS=['oggi','cibo','ricette','allenamento'];
+const START='oggi';
+function show(){
+  const h=(location.hash||'').slice(1);
+  const t=TABS.includes(h)?h:START;
+  TABS.forEach(x=>{$('v-'+x).hidden=x!==t;});
+  document.querySelectorAll('nav.tabbar a').forEach(a=>{a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+
+/* ---------- Cibo: tipo di giornata ---------- */
+const DAY={
+  volley:{
+    lead:'Martedì, giovedì e venerdì. Tre pasti fissi e una merenda facoltativa: il pranzo prepara all\'allenamento, la cena serve a recuperare.',
+    meals:[
+      ['Colazione','Quando hai fame','Leggera e veloce. Per esempio yogurt greco con frutta e miele, oppure fette biscottate con marmellata e yogurt greco.',false],
+      ['Pranzo','3–4 ore prima','Il pasto che prepara all\'allenamento: carboidrati maggiorati, proteine, verdure cotte. Per esempio 100–120 g di pasta con 130–150 g di pollo e zucchine cotte, olio.',false],
+      ['Merenda facoltativa','1 ora e 30 – 1 ora prima','Solo se hai fame. Carboidrati semplici, poche fibre e pochi grassi: una banana, pane e marmellata, fette biscottate con miele.',true],
+      ['Cena','Entro 1–2 ore dopo','Il pasto di recupero: carboidrati e proteine, da non saltare né ridurre. Per esempio 300–350 g di patate o 100–120 g di riso, 150–180 g di carne o 200–240 g di pesce già cotto, 100–150 g di verdure cotte, olio.',false]
+    ],
+    carboLead:'Nei giorni di gioco i carboidrati salgono: sono il carburante di salti e scatti e servono a ricostituire le riserve muscolari.',
+    carbo:[['Pasta o riso','peso a crudo','100–120 g'],['Pane','','80–100 g'],['Patate','','300–350 g'],['Gnocchi','','300–350 g'],['Fette biscottate','','3–4']],
+    veg:'meglio cotta, soprattutto nel pasto prima dell\'allenamento'
+  },
+  other:{
+    lead:'Lunedì, mercoledì e weekend. Tre pasti fissi; la merenda la fai solo se arriva la fame.',
+    meals:[
+      ['Colazione','Quando hai fame','Leggera e veloce. Per esempio yogurt greco con frutta e miele, oppure tè con biscotti secchi.',false],
+      ['Pranzo','Quando hai fame','Per esempio 80–100 g di pasta con 130–150 g di pollo e verdure cotte, oppure pasta e legumi con parmigiano, olio.',false],
+      ['Merenda facoltativa','Se arriva la fame','Proteine e frutta: yogurt greco e kiwi, ricotta e miele, parmigiano e una mela.',true],
+      ['Cena','Quando hai fame','150–180 g di carne o 200–240 g di pesce già cotto, 100–150 g di verdure, 50–60 g di pane o 200–240 g di patate, olio.',false]
+    ],
+    carboLead:'Negli altri giorni le porzioni sono quelle standard. Più basse non vuol dire assenti: i carboidrati restano in ogni pasto.',
+    carbo:[['Pasta o riso','peso a crudo','80–100 g'],['Pane','','50–60 g'],['Patate','','200–240 g'],['Gnocchi','','200–240 g'],['Fette biscottate','','2–3']],
+    veg:'meglio cotta; cruda in piccole quantità, se la pancia la tollera'
+  }
+};
+function renderDay(k){
+  const d=DAY[k];
+  $('dayLead').textContent=d.lead;
+  $('meals').innerHTML=d.meals.map(([n,w,t,o])=>`<div class="meal${o?' opt':''}"><div class="h"><h3>${n}</h3><span class="when">${w}</span></div><p>${t}</p></div>`).join('');
+  $('carboLead').textContent=d.carboLead;
+  $('carbo').innerHTML=d.carbo.map(([n,s,v])=>`<div class="row"><div>${n}${s?`<small>${s}</small>`:''}</div><div class="r">${v}</div></div>`).join('');
+  $('vegNote').textContent=d.veg;
+  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===k));
+}
+document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>renderDay(b.dataset.day)));
+
+/* ---------- Cibo: logiche intorno all'allenamento ---------- */
+const PH={
+  prima:[
+    ['3–4 ore','Pasto completo: carboidrati maggiorati, proteine, verdure cotte, olio con moderazione.','Il tempo per digerire senza sentirsi pesante in campo.'],
+    ['Da 3 ore','Niente legumi, verdure crude in quantità, fritti o pasti molto grassi.','Fibre e grassi rallentano lo stomaco e fermentano: sono la prima causa di pancia gonfia durante lo sport.'],
+    ['2–3 ore','Circa mezzo litro d\'acqua, poi a sorsi.','Arrivare idratata senza dover correre in bagno.'],
+    ['1 h 30 – 1 h','Merenda facoltativa: banana, pane e marmellata, fette biscottate con miele.','Energia pronta, poco da digerire.'],
+    ['Meno di 1 h','Solo se hai fame: mezza banana o un cucchiaio di miele.','Lo stomaco pieno dà fastidio nei salti.']
+  ],
+  durante:[
+    ['Sempre','Acqua a sorsi nelle pause.','Anche una piccola disidratazione riduce la lucidità e la potenza.'],
+    ['Oltre 90 min','Se l\'allenamento è intenso o c\'è partita: bevanda con carboidrati, oppure acqua con spicchi d\'arancia o pezzi di banana.','Nelle sedute lunghe le riserve di carboidrati si esauriscono.']
+  ],
+  dopo:[
+    ['Entro 1–2 ore','Pasto completo con carboidrati e proteine.','Ricostituisce le riserve muscolari e avvia il recupero.'],
+    ['Giovedì → venerdì','La cena del giovedì è la più importante della settimana: carboidrati pieni, da non ridurre né rimandare.','Con meno di 24 ore tra due sedute, i carboidrati presi subito dopo fanno la differenza.'],
+    ['Prima di dormire','Se la cena è stata leggera e hai ancora fame: yogurt greco o ricotta.','Proteine disponibili anche durante la notte.']
+  ]
+};
+function renderPh(k){
+  $('steps').innerHTML=PH[k].map(([t,a,w])=>`<div class="step"><div class="t">${t}</div><div><p>${a}</p><p class="why">${w}</p></div></div>`).join('');
+  document.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ph===k));
+}
+document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>renderPh(b.dataset.ph)));
+
+/* ---------- Ricettario ----------
+   Le ricette stanno in ricette.json: { "versione": 1, "ricette": [ ... ] }
+   Ogni ricetta: { id, titolo, categoria (id di CATS), tempo (minuti), porzioni,
+     quando (es. "3–4 ore prima"), etichette: [id di TAGS], ingredienti: ["100 g pasta", ...],
+     procedimento: ["...", ...], perche, variante, conservazione } */
+const CATS=[
+  {id:'colazioni',n:'Colazioni',nota:'Leggere e veloci. Se al mattino la fame è poca, basta poco: il resto si recupera a metà mattina.'},
+  {id:'primi',n:'Primi'},
+  {id:'secondi',n:'Secondi'},
+  {id:'contorni',n:'Contorni',nota:'Per completare un secondo già pronto, anche il pesce comprato già cotto.'},
+  {id:'dolci',n:'Dolci',nota:'Leggeri, senza forno e senza latte. Un dolce non è uno sgarro.'},
+  {id:'portare',n:'Da portare',tag:'portare',nota:'Ricette che si mangiano bene fuori casa, anche fredde o tiepide: colazioni comprese.'}
+];
+const inCat=(r,id)=>{const c=CATS.find(x=>x.id===id);return c&&c.tag?(r.etichette||[]).includes(c.tag):r.categoria===id;};
+const TAGS=[
+  {id:'veloce',n:'Pronta in 15 min'},
+  {id:'friggitrice',n:'Friggitrice ad aria'}
+];
+let RICETTE=[], cat=null, tags=new Set(), q='';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderCats(){
+  $('cats').innerHTML=CATS.map(c=>{const n=RICETTE.filter(r=>inCat(r,c.id)).length;
+    return `<button type="button" class="cat" data-c="${c.id}" aria-pressed="${cat===c.id}"><b>${c.n}</b><span class="num">${n} ricette</span></button>`;}).join('');
+  $('cats').querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{cat=cat===b.dataset.c?null:b.dataset.c;renderCats();renderList();}));
+  $('tagChips').innerHTML=TAGS.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="${tags.has(t.id)}">${t.n}</button>`).join('');
+  $('tagChips').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{tags.has(b.dataset.t)?tags.delete(b.dataset.t):tags.add(b.dataset.t);renderCats();renderList();}));
+}
+function renderList(){
+  const ql=q.trim().toLowerCase();
+  const res=RICETTE.filter(r=>(!cat||inCat(r,cat))&&[...tags].every(t=>(r.etichette||[]).includes(t))&&
+    (!ql||(r.titolo+' '+(r.ingredienti||[]).join(' ')).toLowerCase().includes(ql)));
+  const cn0=cat?CATS.find(c=>c.id===cat):null;
+  $('rCount').textContent=(cn0&&cn0.nota?cn0.nota+' ':'')+(RICETTE.length?(res.length===RICETTE.length?`${res.length} ricette`:`${res.length} ricette su ${RICETTE.length}`):'Il ricettario si sta riempiendo.');
+  if(!res.length){
+    const cn=cat?CATS.find(c=>c.id===cat).n:'';
+    $('rList').innerHTML=`<div class="empty"><b>${RICETTE.length?'Nessuna ricetta con questi filtri':'Le ricette stanno arrivando'}</b><p class="muted small">${RICETTE.length?'Prova a togliere un filtro o a cercare un altro ingrediente.':(cat?`Qui troverai le ricette della categoria «${esc(cn)}».`:'Ogni categoria si riempirà con ricette semplici: ingredienti in grammi e pochi passaggi.')}</p></div>`;
+    return;
+  }
+  $('rList').innerHTML=res.map(r=>{
+    const tl=(r.etichette||[]).map(t=>{const x=TAGS.find(y=>y.id===t);return x?`<span class="tag">${esc(x.n)}</span>`:'';}).join('');
+    return `<details class="recipe" data-id="${esc(r.id)}"><summary><h3>${esc(r.titolo)}</h3><span class="meta num">${r.tempo?esc(r.tempo)+' min':''}${r.porzioni?' · '+esc(r.porzioni)+(r.porzioni==1?' porzione':' porzioni'):''}</span><span class="tags">${tl}</span></summary>
+      <div class="body">
+        <div><h3>Ingredienti</h3><ul>${(r.ingredienti||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+        ${r.pasto&&r.pasto.length?`<div class="pasto"><h3>Per un pasto completo</h3><ul>${r.pasto.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
+        <div><h3>Procedimento</h3><ol>${(r.procedimento||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
+        ${r.perche?`<p><strong>Perché funziona.</strong> ${esc(r.perche)}</p>`:''}
+        ${r.variante?`<p><strong>Variante.</strong> ${esc(r.variante)}</p>`:''}
+        ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
+      </div></details>`;}).join('');
+}
+$('q').addEventListener('input',e=>{q=e.target.value;renderList();});
+
+/* ---------- Menù del giorno: colazione, pranzo e cena a caso ---------- */
+const PANTRY=[
+  ['Carne, uova e latticini',[['pollo','Pollo'],['vitello','Vitello'],['cavallo','Cavallo'],['uova','Uova'],['prosciutto','Prosciutto'],['yogurt','Yogurt greco'],['ricotta','Ricotta'],['formaggio','Formaggio a fette']]],
+  ['Cereali, pane e patate',[['pasta','Pasta'],['riso','Riso'],['farro','Farro'],['couscous','Couscous'],['gnocchi','Gnocchi'],['pane','Pane'],['fette','Fette biscottate'],['avena','Fiocchi d\'avena'],['cereali','Cereali'],['patate','Patate']]],
+  ['Legumi',[['lenticchie','Lenticchie'],['ceci','Ceci'],['piselli','Piselli']]],
+  ['Verdure e frutta',[['zucchine','Zucchine'],['melanzane','Melanzane'],['pomodori','Pomodori'],['passata','Passata'],['spinaci','Spinaci o bietole'],['fagiolini','Fagiolini'],['rucola','Rucola'],['finocchi','Finocchi'],['arance','Arance'],['frutta','Frutta']]]
+];
+const LEG=['lenticchie','ceci','piselli'], PROT=['pollo','vitello','cavallo','uova','lenticchie','ceci','piselli'];
+const MKEY='pancia-leggera-menu-v1';
+let pantry=new Set(), mday='other', menu={};
+const RR=id=>RICETTE.find(r=>r.id===id);
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const okR=r=>!pantry.size||(r.base||[]).every(k=>pantry.has(k));
+const protOf=r=>(r.base||[]).find(k=>PROT.includes(k));
+const needsCont=r=>(r.pasto||[]).some(s=>s.indexOf('Un contorno di verdure')===0);
+const contPool=main=>RICETTE.filter(r=>r.categoria==='contorni'&&okR(r)&&!(main&&main.categoria==='primi'&&(r.base||[]).includes('patate')));
+function poolFor(slot){
+  if(slot==='colazione')return RICETTE.filter(r=>r.categoria==='colazioni'&&okR(r));
+  let p=RICETTE.filter(r=>(r.categoria==='primi'||r.categoria==='secondi')&&okR(r));
+  if(slot==='pranzo'&&mday==='volley')p=p.filter(r=>!(r.base||[]).some(k=>LEG.includes(k)));
+  return p;
+}
+function pick(arr,avoid){const a=arr.filter(r=>!avoid.includes(r.id));const s=a.length?a:arr;return s.length?s[Math.floor(Math.random()*s.length)]:null;}
+function roll(slot){
+  const prev=menu[slot]||{};
+  if(slot==='colazione'){const r=pick(poolFor('colazione'),[prev.id]);menu.colazione={id:r?r.id:null};return;}
+  const other=menu[slot==='pranzo'?'cena':'pranzo']||{};
+  if(prev.gia){const c=pick(contPool(),[prev.cont,other.cont]);menu[slot]={gia:true,cont:c?c.id:null};return;}
+  let pool=poolFor(slot);const oR=other.id?RR(other.id):null, op=oR?protOf(oR):null;
+  const diff=pool.filter(r=>protOf(r)!==op);if(op&&diff.length)pool=diff;
+  const r=pick(pool,[prev.id,other.id]);
+  const c=r&&needsCont(r)?pick(contPool(r),[other.cont]):null;
+  menu[slot]={id:r?r.id:null,cont:c?c.id:null,gia:false};
+}
+function saveMenu(){try{localStorage.setItem(MKEY,JSON.stringify({date:todayKey(),mday,menu,pantry:[...pantry]}));}catch(e){}}
+function newMenu(){menu={};['colazione','pranzo','cena'].forEach(roll);saveMenu();renderMenu();}
+function fixMenu(){
+  ['colazione','pranzo','cena'].forEach(s=>{const m=menu[s]||{};const r=m.id?RR(m.id):null,c=m.cont?RR(m.cont):null;
+    const bad=m.libero?false:m.gia?(!c||!okR(c)):(!r||!okR(r)||(s==='pranzo'&&mday==='volley'&&(r.base||[]).some(k=>LEG.includes(k)))||(c&&!okR(c)));
+    if(bad)roll(s);
+    else if(!m.gia&&r&&needsCont(r)&&!c){const o=menu[s==='pranzo'?'cena':'pranzo']||{};const nc=pick(contPool(r),[o.cont]);if(nc)menu[s].cont=nc.id;}});
+  if(menu.pranzo&&menu.cena&&menu.pranzo.id&&menu.pranzo.id===menu.cena.id)roll('cena');
+  saveMenu();renderMenu();
+}
+function dishBtn(r){return `<button type="button" class="dish" data-open="${esc(r.id)}">${esc(r.titolo)}</button>`;}
+function renderMenu(){
+  const L={colazione:'Colazione',pranzo:'Pranzo',cena:'Cena'};
+  $('menu').innerHTML=['colazione','pranzo','cena'].map(s=>{
+    const m=menu[s]||{};const r=m.id?RR(m.id):null,c=m.cont?RR(m.cont):null;let body;
+    if(m.libero){
+      body=`<div class="dish-free">Pasto libero</div><div class="meta">Pizza, panino con l'hamburger o quello che si desidera. Il giorno dopo si torna ai pasti normali, senza compensare.</div>`;
+    }else if(m.gia){
+      body=c?`<div class="meta">Secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.</div><div class="plus">Contorno: ${dishBtn(c)}</div><div class="meta">${c.tempo} min · con pane o patate secondo la giornata</div>`
+            :`<div class="meta">Nessun contorno con gli ingredienti selezionati.</div>`;
+    }else if(r){
+      const extra=(r.pasto||[]).filter(x=>x.indexOf('Un contorno di verdure')!==0&&x.indexOf('È già')!==0);
+      body=`${dishBtn(r)}<div class="meta">${r.tempo} min</div>${c?`<div class="plus">Con: ${dishBtn(c)}</div>`:(needsCont(r)?`<div class="meta">Con un contorno di verdure a scelta, circa 150 g.</div>`:'')}${extra.map(x=>`<div class="meta">${esc(x)}</div>`).join('')}`;
+    }else body=`<div class="meta">Nessuna ricetta con gli ingredienti selezionati. Aggiungi qualcosa in "Cosa c'è in casa?".</div>`;
+    const acts=m.libero?`<button type="button" class="btn ghost small" data-lib="${s}">Proponi un piatto</button>`
+      :`<button type="button" class="btn ghost small" data-roll="${s}">Cambia</button>`+(s==='colazione'?'':`<button type="button" class="btn ghost small" data-gia="${s}">${m.gia?'Proponi un piatto':'Ho già il secondo'}</button><button type="button" class="btn ghost small" data-lib="${s}">Pasto libero</button>`);
+    return `<div class="slot"><span class="lab">${L[s]}</span>${body}<div class="acts">${acts}</div></div>`;}).join('');
+  $('menu').querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>{roll(b.dataset.roll);saveMenu();renderMenu();});
+  $('menu').querySelectorAll('[data-gia]').forEach(b=>b.onclick=()=>{const s=b.dataset.gia;menu[s]={gia:!(menu[s]||{}).gia};roll(s);saveMenu();renderMenu();});
+  $('menu').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRecipe(b.dataset.open));
+  $('menu').querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>{const s=b.dataset.lib;if((menu[s]||{}).libero){menu[s]={};roll(s);}else menu[s]={libero:true};saveMenu();renderMenu();});
+  document.querySelectorAll('[data-mday]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mday===mday));
+}
+function renderPantry(){
+  $('pantry').innerHTML=PANTRY.map(([g,items])=>`<div class="pgroup"><h3>${g}</h3><div class="chips">${items.map(([id,n])=>`<button type="button" class="chip" data-p="${id}" aria-pressed="${pantry.has(id)}">${n}</button>`).join('')}</div></div>`).join('');
+  $('pantry').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;pantry.has(k)?pantry.delete(k):pantry.add(k);renderPantry();fixMenu();});
+  $('pantryCount').textContent=pantry.size?`${pantry.size} selezionati`:'facoltativo';
+}
+function openRecipe(id){
+  cat=null;tags.clear();q='';$('q').value='';renderCats();renderList();
+  const el=document.querySelector(`#rList details[data-id="${id}"]`);
+  if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function initMenu(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(MKEY)||'null');}catch(e){}
+  mday=DTYPE[new Date().getDay()]==='volley'?'volley':'other';
+  if(s&&Array.isArray(s.pantry))pantry=new Set(s.pantry);
+  renderPantry();
+  if(s&&s.date===todayKey()&&s.menu){mday=s.mday||mday;menu=s.menu;fixMenu();}else newMenu();
+}
+$('newMenu').addEventListener('click',newMenu);
+$('pantryClear').addEventListener('click',()=>{pantry.clear();renderPantry();fixMenu();});
+document.querySelectorAll('[data-mday]').forEach(b=>b.addEventListener('click',()=>{mday=b.dataset.mday;fixMenu();}));
+const inlineR=document.getElementById('ricette-inline');
+const loadR=inlineR?Promise.resolve(JSON.parse(inlineR.textContent)):fetch('ricette.json').then(r=>r.ok?r.json():{ricette:[]});
+loadR.then(d=>{RICETTE=Array.isArray(d.ricette)?d.ricette:[];renderCats();renderList();initMenu();}).catch(()=>{renderCats();renderList();});
+
+/* ---------- Allenamento: esercizi ---------- */
+const EX={
+  'marcia':{n:'Marcia sul posto',come:['In piedi, marcia sul posto sollevando le ginocchia poco sotto l\'altezza dei fianchi.','Muovi le braccia in modo alternato alle gambe, come quando cammini.','Nell\'ultimo minuto aumenta il ritmo.'],senti:'Il corpo che si scalda e il respiro che accelera.',att:'Appoggia i piedi in modo morbido, sulla parte anteriore.'},
+  'braccia':{n:'Cerchi con le braccia',come:['In piedi, braccia tese ai lati all\'altezza delle spalle.','Disegna cerchi piccoli che diventano sempre più grandi, prima in avanti poi all\'indietro.'],senti:'Le spalle che si scaldano.',att:'Tieni le spalle basse, lontane dalle orecchie.'},
+  'bacino':{n:'Cerchi con il bacino',come:['In piedi, piedi alla larghezza delle spalle, mani sui fianchi.','Disegna con il bacino cerchi ampi e lenti, come con l\'hula hoop.','Fai metà dei cerchi in un verso e metà nell\'altro.'],senti:'Anche e zona lombare che si sciolgono.',att:'Ginocchia morbide, busto fermo il più possibile.'},
+  'schiena':{n:'Schiena su e giù a quattro zampe',come:['A quattro zampe sul tappetino: mani sotto le spalle, ginocchia sotto le anche.','Espirando, arrotonda la schiena verso il soffitto spingendo il pavimento con le mani e porta il mento verso il petto.','Inspirando, inarca la schiena verso il basso, porta il petto in avanti e lo sguardo davanti a te.','Muoviti lentamente, una vertebra alla volta.'],senti:'Tutta la colonna che si muove, dal collo al bacino.',att:'Braccia tese, il movimento parte dalla schiena e non dalle braccia.'},
+  'squat-lento':{n:'Piegamento lento sulle gambe',come:['In piedi, piedi poco più larghi delle spalle, punte leggermente verso l\'esterno.','Scendi in 3 secondi spingendo il sedere indietro e in basso, come per sederti su una sedia bassa.','Scendi fin dove riesci tenendo la schiena dritta e i talloni a terra.','Risali spingendo sui talloni.'],senti:'Cosce e glutei.',att:'Le ginocchia seguono la direzione delle punte dei piedi e non vanno verso l\'interno.',facile:'Scendi meno, oppure tieni le braccia tese davanti per equilibrio.'},
+  'affondo-rot':{n:'Passo indietro con rotazione del busto',come:['In piedi, fai un passo lungo all\'indietro con la gamba sinistra.','Piega entrambe le ginocchia fino a che il ginocchio dietro è vicino al pavimento.','In basso, ruota il busto verso destra (verso la gamba avanti), con le braccia che accompagnano il movimento.','Torna al centro, risali e ripeti dall\'altra parte.'],senti:'La parte davanti dell\'anca della gamba dietro, e la schiena che ruota.',att:'Il ginocchio della gamba avanti resta sopra il piede.',facile:'Fai un passo più corto e scendi meno.'},
+  'muro':{n:'Ginocchio verso il muro',come:['In piedi davanti a un muro, in posizione di passo: piede destro a circa 10 cm dal muro, sinistro più indietro.','Appoggia le mani al muro per equilibrio.','Piega il ginocchio destro e spingilo in avanti fino a toccare il muro, senza staccare il tallone da terra.','Torna indietro e ripeti. Se tocchi il muro con facilità, allontana il piede di un centimetro.'],senti:'Polpaccio e tendine d\'Achille, oppure la parte davanti della caviglia.',att:'Il tallone resta sempre a terra e il ginocchio punta verso il secondo dito del piede.',perche:'Una caviglia più mobile rende gli atterraggi dai salti più morbidi. Nelle pallavoliste una caviglia rigida è associata al dolore al tendine sotto la rotula.'},
+  'anche90':{n:'Rotazione delle anche da seduta',come:['Seduta a terra. Gamba destra davanti a te piegata ad angolo retto: coscia in avanti, stinco orizzontale davanti al corpo.','Gamba sinistra di lato, anch\'essa piegata ad angolo retto: coscia di lato, stinco all\'indietro.','Con il busto dritto, ruota entrambe le ginocchia verso l\'altro lato come un tergicristallo, lasciando i piedi a terra.','Arrivi nella posizione speculare. Ripeti avanti e indietro.'],senti:'La rotazione nelle anche e i glutei.',att:'Muoviti lentamente, senza forzare con le mani le ginocchia verso terra.',facile:'Appoggia le mani a terra dietro di te e tieni i piedi più larghi.'},
+  'affondo-gomito':{n:'Affondo con gomito a terra e rotazione',come:['Dalla posizione in piedi fai un passo lungo in avanti con la gamba destra, piegando il ginocchio.','Appoggia la mano sinistra a terra, all\'interno del piede destro.','Porta il gomito destro verso il basso, vicino all\'interno del piede destro.','Poi ruota il busto aprendo il braccio destro verso il soffitto e seguilo con lo sguardo.','Torna giù, rientra in piedi e ripeti dall\'altra parte.'],senti:'La parte davanti dell\'anca della gamba dietro, l\'interno coscia e la schiena alta.',att:'La gamba dietro resta attiva, con il ginocchio sollevato da terra.',facile:'Appoggia il ginocchio dietro sul tappetino.'},
+  'affondo-lat':{n:'Affondo laterale da una parte all\'altra',come:['In piedi a gambe molto divaricate, punte leggermente verso l\'esterno.','Sposta il peso sulla gamba destra piegando il ginocchio e scendi più che puoi. La gamba sinistra resta tesa.','Il tallone della gamba piegata resta a terra; la punta del piede della gamba tesa può alzarsi verso il soffitto.','Passa dall\'altra parte, restando bassa se riesci.'],senti:'L\'interno coscia della gamba tesa e il gluteo di quella piegata.',att:'Schiena dritta, petto in fuori.',facile:'Scendi meno e tieni le braccia tese davanti per equilibrio.'},
+  'mani':{n:'Camminata con le mani',come:['In piedi, piegati in avanti e appoggia le mani a terra davanti ai piedi. Piega le ginocchia quanto serve.','Cammina con le mani in avanti fino alla posizione di plank: corpo dritto dalla testa ai talloni, mani sotto le spalle.','Ora cammina con i piedi verso le mani, a piccoli passi, tenendo le gambe il più tese possibile.','Risali in piedi e ripeti.'],senti:'Dietro le cosce, i polpacci, le spalle e la pancia.',att:'Nella posizione di plank il bacino non scende verso il pavimento.',facile:'Fermati prima del plank completo.'},
+  'libro':{n:'Il libro che si apre',come:['Sdraiata sul fianco sinistro, ginocchia piegate ad angolo retto davanti a te, testa appoggiata.','Braccia tese davanti al petto, mani unite.','Espirando, apri il braccio destro descrivendo un arco sopra di te fino all\'altro lato, seguendo la mano con lo sguardo. Il petto ruota verso il soffitto.','Torna lentamente. Finite le ripetizioni, cambia fianco.'],senti:'La schiena alta che ruota e il petto che si apre.',att:'Le ginocchia restano appoggiate una sull\'altra e non si staccano da terra.'},
+  'sotto':{n:'Braccio sotto il corpo a quattro zampe',come:['A quattro zampe: mani sotto le spalle, ginocchia sotto le anche.','Passa il braccio destro sotto il corpo verso sinistra, con il palmo verso l\'alto, fino ad appoggiare la spalla destra e la tempia a terra.','Torna su e apri lo stesso braccio verso il soffitto, ruotando il petto e seguendo la mano con lo sguardo.','Finite le ripetizioni, cambia braccio.'],senti:'Tra le scapole e nella schiena alta.',att:'Il bacino resta fermo sopra le ginocchia.'},
+  'ytw':{n:'Braccia a Y, T e W a pancia in giù',come:['Sdraiata a pancia in giù, fronte appoggiata sul tappetino.','Y: braccia tese in alto in diagonale, a formare una Y, pollici verso l\'alto. Solleva le braccia di pochi centimetri, tieni 2 secondi, abbassa.','T: braccia aperte ai lati, a formare una T, pollici verso l\'alto. Stesso movimento.','W: gomiti piegati e vicini ai fianchi, mani all\'altezza delle spalle. Stringi le scapole e solleva gomiti e mani.'],senti:'I muscoli tra le scapole e dietro le spalle.',att:'Il collo resta lungo: la testa non si alza. Il movimento è piccolo, conta il controllo.',perche:'Rinforza i muscoli che stabilizzano la spalla che schiaccia e batte.'},
+  'cerchi-anca':{n:'Cerchi con il ginocchio a quattro zampe',come:['A quattro zampe: mani sotto le spalle, ginocchia sotto le anche.','Solleva il ginocchio destro, sempre piegato, e disegna un cerchio ampio: in avanti verso il petto, poi di lato, poi indietro.','Fai i cerchi in un verso, poi nell\'altro. Cambia gamba.'],senti:'L\'articolazione dell\'anca e il gluteo.',att:'La schiena resta ferma e piatta come un tavolo: si muove solo la gamba.'},
+  'accosciata':{n:'Accosciata profonda',come:['In piedi, piedi poco più larghi delle spalle, punte verso l\'esterno.','Scendi più in basso possibile, come per sederti sui talloni, tenendo i talloni a terra.','Unisci le mani davanti al petto e usa i gomiti per spingere le ginocchia verso l\'esterno.','Resta in basso respirando lentamente.'],senti:'Caviglie, anche, interno coscia e schiena bassa.',att:'Se i talloni si alzano, non forzare.',facile:'Metti un asciugamano arrotolato sotto i talloni, oppure tieniti allo stipite di una porta.'},
+  'jack':{n:'Saltelli a gambe divaricate',come:['In piedi, piedi uniti e braccia lungo i fianchi.','Con un saltello apri i piedi più larghi delle spalle e porta le braccia sopra la testa.','Con un altro saltello torna alla posizione di partenza.','Continua a ritmo sostenuto.'],senti:'Il respiro che accelera, polpacci e spalle.',att:'Atterra in modo morbido sulla parte anteriore del piede, ginocchia leggermente piegate.',facile:'Senza salto: apri una gamba di lato alla volta mentre alzi le braccia, alternando.'},
+  'ginocchia':{n:'Corsa sul posto a ginocchia alte',come:['Corri sul posto portando le ginocchia all\'altezza del bacino.','Le braccia spingono in modo alternato, gomiti piegati.','Appoggi rapidi sulla parte anteriore del piede, busto dritto.'],senti:'Il respiro, le cosce e la pancia.',att:'Non piegarti all\'indietro per alzare di più le ginocchia.',facile:'Senza salto: marcia veloce portando le ginocchia in alto.'},
+  'scalatore':{n:'Scalatore',come:['Mettiti in plank sulle mani: mani sotto le spalle, corpo dritto dalla testa ai talloni.','Porta un ginocchio verso il petto, poi riportalo indietro e porta l\'altro, come se corressi.','Aumenta il ritmo mantenendo il bacino basso e fermo.'],senti:'Pancia, spalle e respiro.',att:'Il bacino non sale verso il soffitto e le spalle restano sopra le mani.',facile:'Movimento lento, un ginocchio alla volta, appoggiando bene il piede.'},
+  'squat-veloce':{n:'Piegamento veloce sulle gambe',come:['Come il piegamento lento del riscaldamento: piedi poco più larghi delle spalle, punte leggermente in fuori.','Scendi fino a che le cosce sono circa parallele al pavimento, se ci arrivi.','Risali in modo deciso e riparti subito, a ritmo sostenuto ma controllato.'],senti:'Cosce, glutei e respiro.',att:'Talloni a terra e ginocchia nella direzione delle punte, anche quando il ritmo sale.',facile:'Scendi meno.'},
+  'giu-su':{n:'Giù a terra e su',come:['In piedi, piegati e appoggia le mani a terra davanti ai piedi.','Porta indietro un piede e poi l\'altro, fino alla posizione di plank.','Riporta avanti un piede e poi l\'altro.','Torna in piedi e ripeti.'],senti:'Tutto il corpo e il respiro.',att:'Nel plank il corpo è dritto, la schiena non si inarca.',facile:'Appoggia le mani su un gradino o sul bordo del divano.',difficile:'Settimane 7–8: porta indietro e avanti i piedi insieme, con un saltello.'},
+  'marcia-alta':{n:'Marcia veloce a ginocchia alte',come:['Marcia sul posto a ritmo veloce, portando le ginocchia all\'altezza del bacino.','Le braccia spingono in modo alternato.'],senti:'Il respiro e la parte davanti delle cosce.',att:'Busto dritto, pancia leggermente contratta.'},
+  'pattinatore':{n:'Pattinatore senza salto',come:['Fai un grande passo laterale verso destra piegando il ginocchio destro.','La gamba sinistra va dietro in diagonale, incrociando dietro la destra, e tocca terra con la punta.','Le braccia oscillano come nel pattinaggio.','Torna e fai lo stesso verso sinistra, a ritmo continuo.'],senti:'Glutei e cosce, soprattutto della gamba piegata.',att:'Il ginocchio piegato resta in linea con il piede.',difficile:'Quando ti senti pronta: passa da un lato all\'altro con un saltello.'},
+  'plank-piedi':{n:'Plank aprendo e chiudendo i piedi',come:['Mettiti in plank sulle mani: mani sotto le spalle, corpo dritto.','Apri i piedi di lato, poi richiudili.','Continua a ritmo costante.'],senti:'Pancia, spalle e respiro.',att:'Il bacino resta fermo e non oscilla.',facile:'Apri e chiudi un piede alla volta.',difficile:'Apri e chiudi entrambi i piedi con un saltello.'},
+  'talloni':{n:'Talloni verso i glutei sul posto',come:['Corri sul posto portando i talloni verso i glutei.','Ginocchia rivolte verso il basso, busto dritto, braccia che accompagnano.'],senti:'La parte dietro delle cosce e il respiro.',att:'Appoggi leggeri e rapidi.',facile:'Senza salto: marcia portando un tallone alla volta verso il gluteo.'},
+  'polpacci':{n:'Allungamento del polpaccio al muro',come:['In piedi davanti al muro, mani appoggiate all\'altezza delle spalle.','Porta una gamba indietro, tesa, con il tallone a terra.','Spingi il bacino verso il muro fino a sentire l\'allungamento e resta ferma.','Poi piega leggermente il ginocchio dietro per altri 30 secondi: l\'allungamento si sposta più in basso.'],senti:'Il polpaccio della gamba dietro.',att:'Il piede dietro punta dritto in avanti.'},
+  'flessori':{n:'Allungamento della parte davanti dell\'anca',come:['In ginocchio sul tappetino su una gamba sola; l\'altra gamba è davanti, piegata ad angolo retto.','Stringi il gluteo della gamba appoggiata e porta il bacino leggermente in avanti.','Busto dritto. Resta ferma e respira.'],senti:'La parte davanti dell\'anca e della coscia della gamba appoggiata.',att:'Non inarcare la schiena: il movimento è piccolo e parte dal bacino.'},
+  'femorali':{n:'Allungamento dietro la coscia',come:['Sdraiata sulla schiena, una gamba distesa a terra.','Solleva l\'altra gamba tesa e afferrala con le mani dietro la coscia.','Avvicinala piano verso di te fino a sentire l\'allungamento e resta ferma.'],senti:'Dietro la coscia della gamba sollevata.',att:'La gamba a terra resta distesa. Se non riesci a tenerla tesa, piega un po\' il ginocchio.'},
+  'figura4':{n:'Allungamento del gluteo',come:['Sdraiata sulla schiena, ginocchia piegate e piedi a terra.','Appoggia la caviglia destra sopra il ginocchio sinistro.','Afferra con le mani la coscia sinistra e tirala verso il petto.','Resta ferma, poi cambia lato.'],senti:'Il gluteo della gamba appoggiata sopra.',att:'Testa e spalle restano rilassate sul tappetino.'},
+  'pettorali':{n:'Allungamento del petto alla porta',come:['In piedi sotto lo stipite di una porta.','Appoggia l\'avambraccio destro allo stipite, con il gomito all\'altezza della spalla.','Fai un piccolo passo avanti con la gamba destra e ruota piano il busto verso sinistra.','Resta ferma, poi cambia lato.'],senti:'Il petto e la parte davanti della spalla.',att:'Nessun dolore alla spalla: se fa male, abbassa il gomito.'},
+  'collo-si-no':{n:'Sì e no con la testa',come:['Seduta dritta, spalle rilassate.','Abbassa lentamente il mento verso il petto, poi riporta la testa dritta e guarda leggermente in alto: è il "sì".','Poi ruota la testa verso destra e verso sinistra, come per dire "no", fin dove arrivi senza forzare.'],senti:'Il collo che si scioglie.',att:'Movimenti lenti. Non buttare la testa all\'indietro.'},
+  'orecchio-spalla':{n:'Orecchio verso la spalla',come:['Seduta dritta. Con la mano sinistra tieni il bordo della sedia, così la spalla sinistra resta bassa.','Porta l\'orecchio destro verso la spalla destra, senza alzare la spalla.','Puoi appoggiare la mano destra sulla testa, senza tirare. Respira e resta ferma.','Cambia lato.'],senti:'Il lato del collo opposto alla direzione della testa.',att:'Lo sguardo resta in avanti: la testa si inclina, non ruota.'},
+  'spalle-cerchi':{n:'Cerchi con le spalle',come:['Seduta o in piedi, braccia lungo i fianchi.','Solleva le spalle verso le orecchie, portale indietro, abbassale e torna avanti.','Fai cerchi ampi e lenti, all\'indietro.'],senti:'Spalle e parte alta della schiena.'},
+  'scapole':{n:'Stringere le scapole',come:['Seduta dritta, braccia piegate ad angolo retto, gomiti vicini ai fianchi.','Porta i gomiti indietro e stringi le scapole, come per tenere una matita tra di esse.','Tieni 3 secondi e rilascia.'],senti:'Tra le scapole.',att:'Non alzare le spalle e non inarcare la schiena.',perche:'Contrasta la postura chiusa e curva di chi sta molte ore alla scrivania.'},
+  'petto-mani-testa':{n:'Apertura del petto con mani dietro la testa',come:['Seduta dritta, mani intrecciate dietro la testa, gomiti in avanti.','Inspirando, apri i gomiti di lato, porta il petto in alto e lo sguardo leggermente verso l\'alto.','Espirando, torna con i gomiti in avanti.'],senti:'Il petto che si apre e la schiena alta.',att:'Le mani sostengono la testa, non la tirano.'},
+  'rot-seduta':{n:'Rotazione del busto da seduta',come:['Seduta sul bordo della sedia, piedi ben appoggiati a terra.','Mano destra sul ginocchio sinistro, mano sinistra sullo schienale.','Espirando, ruota busto e testa verso sinistra. Resta per due respiri.','Torna al centro e cambia lato.'],senti:'La schiena che ruota, soprattutto a metà.',att:'Il bacino resta fermo e la schiena dritta: non ti accasciare. Su una sedia con le rotelle, tieni bene i piedi a terra.'},
+  'laterale-piedi':{n:'Piegamento laterale in piedi',come:['In piedi, piedi alla larghezza del bacino.','Porta il braccio destro sopra la testa.','Piegati lateralmente verso sinistra, come un arco, senza ruotare il busto.','Torna su e cambia lato.'],senti:'Il fianco del braccio sollevato.',att:'Il busto si piega di lato, non in avanti.'},
+  'gatto-piedi':{n:'Schiena su e giù in piedi',come:['In piedi, ginocchia leggermente piegate, mani appoggiate sulle cosce poco sopra le ginocchia.','Espirando, arrotonda la schiena verso l\'alto e porta il mento verso il petto.','Inspirando, inarca la schiena, porta il petto in avanti e lo sguardo davanti a te.'],senti:'Tutta la colonna che si muove.',att:'Muoviti lentamente, una vertebra alla volta.'},
+  'estensione-piedi':{n:'Inarcarsi all\'indietro in piedi',come:['In piedi, piedi alla larghezza del bacino, mani appoggiate sulla parte bassa della schiena.','Spingi leggermente il bacino in avanti e porta petto e sguardo verso l\'alto, inarcando la schiena alta.','Torna dritta e ripeti.'],senti:'La parte davanti del busto che si allunga e la schiena alta che si apre.',att:'Il movimento è piccolo. Se senti fastidio nella zona lombare, riduci l\'ampiezza.',perche:'Bilancia le ore passate piegata in avanti sui libri.'},
+  'affondo-scrivania':{n:'Allungamento dell\'anca in piedi',come:['In piedi davanti alla scrivania, mani appoggiate sul bordo.','Fai un passo lungo indietro con la gamba sinistra: gamba tesa, tallone sollevato.','Piega leggermente il ginocchio destro, stringi il gluteo sinistro e porta il bacino in avanti.','Resta ferma e respira, poi cambia lato.'],senti:'La parte davanti dell\'anca della gamba dietro.',att:'La schiena resta dritta: non inarcarla per arrivare più lontano.',perche:'Stare seduta per ore accorcia i muscoli davanti all\'anca.'},
+  'dondolio-avanti':{n:'Gamba che dondola avanti e indietro',come:['In piedi di fianco alla scrivania, con una mano appoggiata.','Fai dondolare la gamba esterna in avanti e indietro, tesa e rilassata.','Aumenta l\'ampiezza a poco a poco, poi cambia gamba.'],senti:'L\'anca che si scioglie, dietro e davanti alla coscia.',att:'Busto dritto, movimento fluido e senza strappi.'},
+  'dondolio-lato':{n:'Gamba che dondola di lato',come:['In piedi di fronte alla scrivania, mani appoggiate.','Fai dondolare una gamba da un lato all\'altro, passando davanti all\'altra gamba.','Aumenta l\'ampiezza a poco a poco, poi cambia gamba.'],senti:'L\'interno e l\'esterno dell\'anca.',att:'Il bacino resta il più fermo possibile.'},
+  'femorale-sedia':{n:'Allungamento dietro la coscia con la sedia',come:['Appoggia il tallone destro su una sedia ferma, gamba tesa e punta del piede verso l\'alto.','Con la schiena dritta, piega il busto in avanti partendo dalle anche, fino a sentire tirare dietro la coscia.','Resta ferma, poi cambia gamba.'],senti:'Dietro la coscia della gamba appoggiata.',att:'Usa una sedia senza rotelle. La schiena resta dritta: non conta arrivare con le mani al piede.',facile:'Usa un appoggio più basso, come un gradino.'},
+  'cerchi-caviglia':{n:'Cerchi con la caviglia',come:['Seduta, solleva un piede da terra.','Disegna con la punta del piede cerchi ampi e lenti, prima in un verso poi nell\'altro.','Cambia piede.'],senti:'La caviglia che si scioglie.'},
+  'punte':{n:'Sollevamenti sulle punte',come:['In piedi, mani appoggiate al muro o alla scrivania.','Sali sulle punte lentamente, tieni un secondo in alto.','Scendi in 3 secondi.'],senti:'I polpacci.',difficile:'Su una gamba sola.',perche:'Polpacci e tendine d\'Achille forti assorbono meglio gli atterraggi dai salti.'},
+  'talloni-punte':{n:'Camminata sulle punte e sui talloni',come:['Cammina per la stanza per 30 secondi sulle punte, talloni sollevati.','Poi cammina per 30 secondi sui talloni, con le punte dei piedi sollevate.'],senti:'Prima i polpacci, poi la parte davanti della gamba.',att:'Busto dritto, passi piccoli.'},
+  'respiro':{n:'Respirazione lenta',come:['Sdraiata sul tappetino, ginocchia piegate, mani sulla pancia.','Inspira dal naso per 4 secondi sentendo la pancia che si gonfia.','Espira lentamente dalla bocca per 6 secondi.','Continua per 2 minuti.'],senti:'Il battito che rallenta e il corpo che si rilassa.',perche:'Aiuta a tornare alla calma dopo lo sforzo.'}
+};
+const WEEKS=[
+  {id:'1',n:'1–2',A:{w:30,r:30,g:4},B:{b:4,m:4}},
+  {id:'3',n:'3–4',A:{w:40,r:20,g:4},B:{b:5,m:4}},
+  {id:'5',n:'5–6',A:{w:40,r:20,g:5},B:{b:4,m:5}},
+  {id:'7',n:'7–8',A:{w:45,r:15,g:5},B:{b:3,m:8}}
+];
+const WARM=[['marcia','2 minuti'],['braccia','10 in avanti e 10 indietro'],['bacino','8 per verso'],['schiena','8 ripetizioni lente'],['squat-lento','10 ripetizioni'],['affondo-rot','5 per lato']];
+const COOL=[['polpacci','30–45 secondi per lato'],['flessori','30–45 secondi per lato'],['femorali','30–45 secondi per lato'],['figura4','30–45 secondi per lato'],['pettorali','30–45 secondi per lato'],['respiro','2 minuti']];
+const SESS={
+  A:{lead:'L\'unica seduta completa della settimana, nel giorno più lontano dai due allenamenti di pallavolo di fila. Mobilità di caviglie e anche, poi intervalli brevi e intensi.',
+     mob:{t:'Mobilità: caviglie e anche',d:'15 min',items:[['muro','2 serie da 10 per lato'],['anche90','2 serie da 6 per lato'],['affondo-gomito','2 serie da 5 per lato'],['affondo-lat','2 serie da 6 per lato'],['mani','2 serie da 5']]},
+     fiato:['jack','ginocchia','scalatore','squat-veloce','giu-su']},
+  B:{lead:'Sabato, dopo il venerdì di pallavolo: seduta più moderata. Mobilità di schiena e spalle, poi un circuito continuo.',
+     mob:{t:'Mobilità: schiena e spalle',d:'15 min',items:[['libro','2 serie da 8 per lato'],['sotto','2 serie da 8 per lato'],['ytw','2 giri, 8 per lettera'],['cerchi-anca','6 per verso, per lato'],['accosciata','3 volte da 30 secondi']]},
+     fiato:['marcia-alta','pattinatore','plank-piedi','talloni']}
+};
+const ROUT=[
+  {id:'collo',t:'Collo e spalle',dove:'Seduta alla scrivania',items:[['collo-si-no','6 per direzione'],['orecchio-spalla','20 secondi per lato'],['spalle-cerchi','10 all\'indietro'],['scapole','10 ripetizioni'],['petto-mani-testa','8 ripetizioni']]},
+  {id:'schiena',t:'Schiena',dove:'Seduta e in piedi',items:[['rot-seduta','2 respiri per lato, 3 volte'],['laterale-piedi','5 per lato'],['gatto-piedi','8 ripetizioni'],['estensione-piedi','6 ripetizioni']]},
+  {id:'anche',t:'Anche e gambe',dove:'In piedi, vicino alla scrivania',items:[['affondo-scrivania','30 secondi per lato'],['dondolio-avanti','10 per gamba'],['dondolio-lato','10 per gamba'],['squat-lento','8 ripetizioni'],['femorale-sedia','30 secondi per lato']]},
+  {id:'caviglie',t:'Caviglie e piedi',dove:'In piedi, vicino a un muro',items:[['muro','10 per lato'],['cerchi-caviglia','10 per verso, per piede'],['punte','15 ripetizioni'],['talloni-punte','30 secondi ciascuno']]}
+];
+let sess='A', wk='1', sub='lun', timerSrc='lun';
+function routSecs(dose){return /per lato|per gamba|per piede|ciascuno/.test(dose)?60:40;}
+function renderRoutines(){
+  $('routines').innerHTML=ROUT.map(r=>{const tot=Math.round(r.items.reduce((s,[,d])=>s+routSecs(d),0)/60);
+    return `<div class="routine"><div class="rh"><h3>${r.t}</h3><small>circa ${tot} min</small></div><p class="where">${r.dove}</p><div class="list">${r.items.map(exRow).join('')}</div><button type="button" class="btn go" data-rout="${r.id}">Fai la pausa guidata</button></div>`;}).join('');
+  $('routines').querySelectorAll('.ibtn').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.ex,b)));
+  $('routines').querySelectorAll('[data-rout]').forEach(b=>b.addEventListener('click',()=>{timerSrc=b.dataset.rout;buildTimer();$('timerSec').scrollIntoView({behavior:'smooth',block:'start'});}));
+}
+function setSub(k){
+  sub=k;
+  document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===k));
+  $('subLun').hidden=k!=='lun';$('subPause').hidden=k!=='pause';
+  $(k==='lun'?'timerSlotLun':'timerSlotPause').append($('timerSec'));
+  timerSrc=k==='lun'?'lun':ROUT[0].id;buildTimer();
+}
+document.querySelectorAll('[data-sub]').forEach(b=>b.addEventListener('click',()=>setSub(b.dataset.sub)));
+const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function fiatoInfo(){
+  const W=WEEKS.find(x=>x.id===wk);
+  if(sess==='A'){const p=W.A;return {sub:`${p.g} giri dei 5 esercizi: ${p.w} secondi di lavoro e ${p.r} di pausa per ognuno. Sforzo 8 su 10.`,dur:Math.round(p.g*5*(p.w+p.r)/60)+' min',dose:`${p.w}" lavoro · ${p.r}" pausa`};}
+  const p=W.B;return {sub:`${p.b} blocchi da ${p.m} minuti di lavoro continuo, cambiando esercizio ogni minuto. 1 minuto di pausa tra i blocchi. Sforzo 6 su 10.`,dur:(p.b*p.m+(p.b-1))+' min',dose:'1 minuto, a rotazione'};
+}
+function exRow([id,dose]){const e=EX[id];return `<div class="ex"><div class="nm">${e.n}<small>${dose}</small></div><button type="button" class="ibtn" data-ex="${id}" aria-label="Come si fa: ${e.n}">i</button></div>`;}
+function renderTrain(){
+  const days=[['Lun','Seduta','s'],['Mar','Pallavolo','v'],['Mer','Riposo',''],['Gio','Pallavolo','v'],['Ven','Pallavolo','v'],['Sab','Riposo',''],['Dom','Riposo','']];
+  $('weekgrid').innerHTML=days.map(([d,t,c])=>`<div class="wd ${c}"><b>${d}</b><span>${t}</span></div>`).join('');
+  $('weekSel').innerHTML=WEEKS.map(w=>`<button type="button" data-wk="${w.id}" aria-pressed="${w.id===wk}">${w.n}</button>`).join('');
+  $('weekSel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{wk=b.dataset.wk;renderTrain();}));
+  document.querySelectorAll('[data-sess]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sess===sess));
+  const S=SESS[sess], F=fiatoInfo();
+  $('sessLead').textContent=S.lead;
+  $('parts').innerHTML=[
+    {t:'Riscaldamento',d:'8 min',items:WARM},
+    S.mob,
+    {t:'Fiato',d:F.dur,sub:F.sub+' Usa il timer qui sotto.',items:S.fiato.map(id=>[id,F.dose])},
+    {t:'Defaticamento',d:'8 min',items:COOL}
+  ].map(p=>`<div class="part"><h3>${p.t}<small>${p.d}</small></h3>${p.sub?`<p class="sub">${p.sub}</p>`:''}<div class="list">${p.items.map(exRow).join('')}</div></div>`).join('');
+  $('parts').querySelectorAll('.ibtn').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.ex,b)));
+  if(timerSrc==='lun')buildTimer();
+}
+
+/* ---------- Scheda informativa a comparsa ---------- */
+let lastFocus=null;
+function openSheet(id,from){
+  const e=EX[id]; lastFocus=from||null; closeSheet(true);
+  const bg=document.createElement('div');bg.className='sheet-bg';bg.id='sheetBg';
+  const sh=document.createElement('div');sh.className='sheet';sh.id='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','sheetT');
+  sh.innerHTML=`<div class="in"><span class="grab"></span><div class="top"><h2 id="sheetT">${e.n}</h2><button type="button" class="close" id="sheetX" aria-label="Chiudi">✕</button></div>
+    <div><h3 style="margin-bottom:8px">Come si fa</h3><ol>${e.come.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    ${e.senti?`<div class="box"><b>Dove lo senti</b><span>${e.senti}</span></div>`:''}
+    ${e.att?`<div class="box warn"><b>Attenzione</b><span>${e.att}</span></div>`:''}
+    ${e.facile?`<div class="box"><b>Versione più facile</b><span>${e.facile}</span></div>`:''}
+    ${e.difficile?`<div class="box"><b>Versione più difficile</b><span>${e.difficile}</span></div>`:''}
+    ${e.perche?`<div class="box"><b>Perché</b><span>${e.perche}</span></div>`:''}</div>`;
+  document.body.append(bg,sh);document.body.style.overflow='hidden';
+  bg.addEventListener('click',()=>closeSheet());$('sheetX').addEventListener('click',()=>closeSheet());$('sheetX').focus();
+}
+function closeSheet(silent){
+  ['sheet','sheetBg'].forEach(i=>{const n=$(i);if(n)n.remove();});document.body.style.overflow='';
+  if(!silent&&lastFocus){lastFocus.focus();lastFocus=null;}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet'))closeSheet();});
+
+/* ---------- Timer del fiato ---------- */
+let T={steps:[],i:0,left:0,run:false,tick:null,end:0,ac:null,lock:null};
+function buildTimer(){
+  stopTick();
+  const W=WEEKS.find(x=>x.id===wk), S=SESS[sess], st=[];
+  const R=ROUT.find(x=>x.id===timerSrc);
+  $('h-timer').textContent=R?'Pausa guidata: '+R.t:'Timer del fiato';
+  if(R){R.items.forEach(([id,d],k)=>st.push({ph:'work',s:routSecs(d),id,lab:`Esercizio ${k+1} di ${R.items.length} · ${d}`}));}
+  else if(sess==='A'){const p=W.A;for(let g=1;g<=p.g;g++)S.fiato.forEach((id,k)=>{st.push({ph:'work',s:p.w,id,lab:`Giro ${g} di ${p.g}`});const last=g===p.g&&k===S.fiato.length-1;if(!last)st.push({ph:'rest',s:p.r,lab:`Giro ${g} di ${p.g}`});});}
+  else{const p=W.B;for(let b=1;b<=p.b;b++){for(let m=0;m<p.m;m++)st.push({ph:'work',s:60,id:S.fiato[m%S.fiato.length],lab:`Blocco ${b} di ${p.b}`});if(b<p.b)st.push({ph:'rest',s:60,lab:`Pausa tra i blocchi`});}}
+  T.steps=st;T.i=0;T.left=st[0].s;T.run=false;paint();
+}
+function paint(){
+  const s=T.steps[T.i], nx=T.steps.slice(T.i+1).find(x=>x.ph==='work');
+  const done=T.i>=T.steps.length;
+  $('timer').className='card timer '+(done?'':(T.run||T.i>0||T.left<s.s?s.ph:''));
+  const isR=timerSrc!=='lun';
+  if(done){$('tPhase').textContent='Finito';$('tClock').textContent='0:00';$('tEx').textContent=isR?'Pausa completata':'Ottimo lavoro';$('tNext').textContent=isR?'Si torna allo studio':'Ora il defaticamento';$('tBar').style.width='100%';$('tStart').textContent='Avvia';return;}
+  $('tPhase').textContent=(s.ph==='work'?'Lavoro':'Pausa')+' · '+s.lab;
+  $('tClock').textContent=fmtT(Math.max(0,Math.ceil(T.left)));
+  $('tEx').textContent=s.ph==='work'?EX[s.id].n:'Respira';
+  $('tNext').textContent=nx?'Poi: '+EX[nx.id].n:'Ultimo esercizio';
+  $('tBar').style.width=(T.i/T.steps.length*100)+'%';
+  $('tStart').textContent=T.run?'Pausa':(T.i>0||T.left<s.s?'Riprendi':'Avvia');
+}
+function beep(f,d){try{if(!T.ac)return;const o=T.ac.createOscillator(),g=T.ac.createGain();o.frequency.value=f;g.gain.value=.18;o.connect(g);g.connect(T.ac.destination);o.start();o.stop(T.ac.currentTime+d);}catch(e){}}
+function stopTick(){clearInterval(T.tick);T.tick=null;T.run=false;try{T.lock&&T.lock.release();}catch(e){}T.lock=null;}
+function next(){T.i++;if(T.i>=T.steps.length){stopTick();beep(660,.6);paint();return;}T.left=T.steps[T.i].s;T.end=Date.now()+T.left*1000;beep(T.steps[T.i].ph==='work'?990:660,.35);paint();}
+function start(){
+  if(T.i>=T.steps.length)buildTimer();
+  try{T.ac=T.ac||new (window.AudioContext||window.webkitAudioContext)();T.ac.resume&&T.ac.resume();}catch(e){}
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>T.lock=l,()=>{});}catch(e){}
+  T.run=true;T.end=Date.now()+T.left*1000;let lastS=Math.ceil(T.left);
+  if(T.i===0&&T.left===T.steps[0].s)beep(990,.35);
+  T.tick=setInterval(()=>{T.left=(T.end-Date.now())/1000;const cs=Math.ceil(T.left);
+    if(cs!==lastS){lastS=cs;if(cs>0&&cs<=3)beep(880,.12);}
+    if(T.left<=0){next();lastS=T.steps[T.i]?T.steps[T.i].s:0;}else paint();},200);
+  paint();
+}
+$('tStart').addEventListener('click',()=>{if(T.run){stopTick();paint();}else start();});
+$('tSkip').addEventListener('click',()=>{const r=T.run;if(T.i<T.steps.length){if(r){next();}else{T.i++;if(T.i<T.steps.length)T.left=T.steps[T.i].s;paint();}}});
+$('tReset').addEventListener('click',()=>buildTimer());
+
+/* ---------- Oggi: pagina automatica in base al giorno ---------- */
+const DTYPE=['riposo','seduta','volley','riposo','volley','volley','riposo']; // 0 = domenica
+const DNAME=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const TIPS=[
+  /* Pancia e intestino */
+  'Dieci minuti a piedi dopo i pasti aiutano l\'intestino a liberarsi del gas.',
+  'La pancia cambia durante la giornata: la sera è normale sentirla più piena.',
+  'Mangiare seduti, con calma e senza telefono, fa ingoiare meno aria.',
+  'Le fibre aiutano l\'intestino, ma vanno aumentate gradualmente: un aumento improvviso gonfia.',
+  'Le fibre funzionano solo con abbastanza acqua; senza, possono peggiorare la stitichezza.',
+  'Le bibite gassate portano aria direttamente nello stomaco; l\'acqua naturale gonfia meno.',
+  'Chewing gum e caramelle "senza zucchero" contengono polioli (sorbitolo, xilitolo, maltitolo), che fermentano nell\'intestino.',
+  'I legumi gonfiano meno se si introducono a piccole porzioni e con regolarità: l\'intestino si abitua.',
+  'Lenticchie rosse, piselli spezzati e legumi passati sono più digeribili dei legumi interi.',
+  'L\'intestino si attiva dopo i pasti, soprattutto dopo la colazione: è il momento più favorevole per andare in bagno.',
+  'Uno sgabello sotto i piedi in bagno avvicina la posizione accovacciata e rende l\'evacuazione più facile.',
+  'Stress e ansia rendono l\'intestino più sensibile: lo stesso pasto può gonfiare di più in una giornata tesa.',
+  'Il gonfiore nei giorni prima del ciclo, o nella pausa della pillola, dipende dagli ormoni ed è passeggero.',
+  /* Pasti e proteine */
+  'Le proteine servono anche a colazione, il pasto in cui di solito mancano.',
+  'Un pasto completo ha tre parti: una fonte di proteine, una di carboidrati e la verdura; l\'olio lo completa.',
+  'Le proteine saziano più di carboidrati e grassi: un pasto che le contiene tiene lontana la fame più a lungo.',
+  'Il corpo usa bene anche porzioni proteiche abbondanti in un solo pasto: non serve dividerle in tanti spuntini.',
+  'Le fonti proteiche si possono combinare: legumi e cereali, uova e formaggio, yogurt e frutta secca.',
+  'I legumi da soli hanno meno proteine di carne e pesce: abbinati a un\'altra fonte completano il pasto.',
+  'Il pesce azzurro (sgombro, alici, sardine) e il salmone portano anche gli omega-3.',
+  'Una colazione salata (uova, pane, formaggio) è un\'alternativa valida a quella dolce.',
+  'Saltare un pasto non fa "risparmiare": spesso porta a mangiare in fretta e di più dopo, con più gonfiore.',
+  'La merenda è facoltativa: la decide la fame, non l\'orologio.',
+  /* Pallavolo e recupero */
+  'Prima di giocare le verdure cotte sono più adatte di quelle crude, che in quantità fermentano di più.',
+  'Il pasto principale prima dell\'allenamento rende al meglio 3–4 ore prima.',
+  'I carboidrati sono il carburante di salti e scatti: nei giorni di gioco ne servono di più.',
+  'Fibre, grassi e fritti nelle 3 ore prima di giocare rallentano la digestione e si sentono in campo.',
+  'Se tra il pranzo e l\'allenamento passano molte ore, una merenda semplice da 1 ora e 30 a 1 ora prima evita di arrivare scariche.',
+  'Dopo l\'allenamento, carboidrati e proteine insieme ricostituiscono le riserve e avviano il recupero.',
+  'Quando si gioca due giorni di fila, la cena tra i due allenamenti è il pasto più importante.',
+  'Il giorno della partita non è il momento per provare cibi nuovi.',
+  'Una cena tardiva dopo l\'allenamento non è un problema; saltarla lo è.',
+  'Stanchezza continua, recupero lento e infortuni frequenti possono indicare che si mangia meno di quanto serve.',
+  /* Alimenti */
+  'L\'olio extravergine è il grasso principale della giornata, a crudo e in cottura.',
+  'La frutta secca (noci, mandorle, nocciole) è una delle fonti più comode di grassi buoni.',
+  'Pane e pasta non sono nemici: sono la fonte di carboidrati più semplice per chi si allena.',
+  'I cereali integrali hanno più fibre; prima di giocare quelli raffinati si digeriscono più in fretta.',
+  'La frutta surgelata ha valori nutritivi simili a quella fresca.',
+  'Le verdure surgelate sono una scelta pratica e nutriente quanto quelle fresche.',
+  'I salumi vanno bene con moderazione; bresaola e prosciutto crudo sono i più ricchi di proteine.',
+  'Le patate sono un\'ottima fonte di carboidrati e potassio, non un cibo da evitare.',
+  /* Idratazione */
+  'Circa mezzo litro d\'acqua nelle 2–3 ore prima di giocare, poi piccoli sorsi, tengono idratati senza appesantire.',
+  'Un\'urina giallo chiaro è il segnale più semplice di una buona idratazione.',
+  'Durante l\'allenamento conviene bere a piccoli sorsi nelle pause, non tutto alla fine.',
+  'Nei mesi caldi e nelle palestre poco aerate si suda di più e serve più acqua.',
+  'Frutta, verdura e yogurt contribuiscono anche loro all\'acqua della giornata.',
+  'Tè e caffè contano nell\'idratazione: alle dosi normali l\'effetto diuretico è modesto.',
+  /* Spesa e cucina */
+  'I legumi in scatola sono pratici quanto quelli secchi; sciacquarli riduce il sale e le sostanze che fermentano.',
+  'Erbe aromatiche e spezie danno sapore senza bisogno di tanto sale.',
+  'Forno, vapore, padella, umido: non esiste una cottura "proibita".',
+  'Una lista della spesa pensata sui pasti della settimana evita sprechi e acquisti d\'impulso.',
+  'Leggere gli ingredienti è più utile che guardare le calorie: liste corte e riconoscibili sono un buon segno.',
+  'I prodotti "light" o "proteici" spesso costano di più senza vantaggi rispetto agli alimenti normali.',
+  'Preparare la sera prima il pranzo da portare toglie la tentazione di saltarlo.',
+  /* Fuori casa */
+  'La pizza con la squadra fa parte di una vita normale e non va "compensata".',
+  'Al ristorante, un primo o un secondo con contorno è già un pasto completo.',
+  'All\'aperitivo, qualcosa di sostanzioso (pane, formaggi, affettati) evita di arrivare a cena affamati.',
+  'L\'alcol rallenta il recupero muscolare: dopo l\'allenamento è meglio limitarlo.',
+  'In viaggio, frutta, frutta secca e crackers in borsa evitano lunghi digiuni.',
+  'Un dolce condiviso è un piacere, non uno "sgarro".',
+  /* Rapporto col cibo */
+  'La fame è un segnale, non un nemico. Nei giorni di pallavolo è normale averne di più.',
+  'Un pasto abbondante non ha bisogno di essere compensato: il giorno dopo si torna semplicemente alla normalità.',
+  'Nessun alimento è "buono" o "cattivo" da solo: conta l\'insieme della settimana.',
+  'Il gonfiore è aria e contenuto intestinale, non grasso.',
+  'Mangiare abbastanza tiene attivo il metabolismo; restringere lo rallenta.',
+  'La sazietà arriva con un po\' di ritardo rispetto all\'inizio del pasto: mangiare con calma aiuta a sentirla.',
+  'Le voglie di dolce sono normali e spesso diminuiscono quando i pasti principali sono completi.',
+  'Il corpo non è uguale tutti i giorni: fame, energia e pancia cambiano con sonno, allenamento e ciclo.',
+  'I contenuti social su "pancia piatta" e diete tendono a peggiorare il rapporto con il proprio corpo.',
+  'Chiedere aiuto quando il pensiero del cibo occupa troppo spazio è un segno di forza, non di debolezza.',
+  /* Movimento e pause */
+  'Negli esercizi la fatica è normale, il dolore no: per questo ogni esercizio ha una versione più facile.',
+  'Stare seduti a lungo irrigidisce anche e schiena: alzarsi ogni 45–60 minuti fa la differenza.',
+  'Una pausa breve di movimento tra lo studio aumenta l\'energia e riduce la stanchezza.',
+  'Per la mobilità conta la regolarità più della durata: poco ma spesso.',
+  'Gli allungamenti da fermi rendono meglio a fine allenamento; all\'inizio serve mobilità in movimento.',
+  'Il riposo fa parte dell\'allenamento: è lì che il corpo si adatta e migliora.',
+  'Una caviglia mobile rende più morbidi gli atterraggi dai salti.',
+  'Camminare all\'aperto nei giorni di riposo aiuta recupero, intestino e umore.',
+  /* Sonno e stress */
+  'Dormire poco aumenta la fame e la voglia di dolci il giorno dopo.',
+  'Il sonno è il momento principale del recupero muscolare.',
+  'Una cena molto abbondante subito prima di dormire può disturbare il sonno; una cena normale no.',
+  'La caffeina resta in circolo per ore: nel tardo pomeriggio può rendere più difficile addormentarsi.',
+  'Telefono e schermi a letto ritardano l\'addormentamento.',
+  'Pochi minuti di respirazione lenta riducono la tensione.',
+  'Nei periodi di esami è normale che fame e pancia cambino: è il corpo che reagisce allo stress, non un fallimento.'
+];
+const QUOTES=[
+  ['Io ti rendo grazie: hai fatto di me una meraviglia stupenda.','Salmo 139,14'],
+  ['Non preoccupatevi per la vostra vita, di quello che mangerete o berrete, né per il vostro corpo, di quello che indosserete; la vita non vale forse più del cibo e il corpo più del vestito?','Vangelo di Matteo 6,25'],
+  ['Non è che abbiamo poco tempo: è che ne perdiamo molto.','Seneca, La brevità della vita'],
+  ['C\'è più ragione nel tuo corpo che nella tua migliore saggezza.','Friedrich Nietzsche, Così parlò Zarathustra'],
+  ['Dio vide quanto aveva fatto, ed ecco, era cosa molto buona.','Genesi 1,31'],
+  ['Non sono le cose a turbare gli uomini, ma i giudizi che essi danno delle cose.','Epitteto, Manuale'],
+  ['Tutto ha il suo momento, e ogni evento ha il suo tempo sotto il cielo.','Qoèlet 3,1'],
+  ['L\'anima si tinge del colore dei suoi pensieri.','Marco Aurelio, Pensieri'],
+  ['Non sapete che il vostro corpo è tempio dello Spirito Santo, che è in voi?','Prima lettera ai Corinzi 6,19'],
+  ['Gli uomini vanno ad ammirare le vette dei monti, i grandi flutti del mare, il lungo corso dei fiumi, la vastità dell\'oceano, il corso degli astri, e trascurano se stessi.','Sant\'Agostino, Confessioni'],
+  ['Mangia con gioia il tuo pane, bevi il tuo vino con cuore lieto.','Qoèlet 9,7'],
+  ['Il vostro corpo è l\'arpa della vostra anima: sta a voi trarne una musica dolce o suoni confusi.','Kahlil Gibran, Il profeta'],
+  ['Non preoccupatevi del domani, perché il domani si preoccuperà di se stesso. A ciascun giorno basta la sua pena.','Vangelo di Matteo 6,34'],
+  ['Cogli l\'attimo, confidando il meno possibile nel domani.','Orazio, Odi'],
+  ['Perché tu sei prezioso ai miei occhi, perché sei degno di stima e io ti amo.','Isaia 43,4'],
+  ['Una rondine non fa primavera, né un solo giorno: così un solo giorno, o un breve tempo, non rende nessuno felice.','Aristotele, Etica Nicomachea'],
+  ['Non conta quel che vede l\'uomo: infatti l\'uomo vede l\'apparenza, ma il Signore vede il cuore.','Primo libro di Samuele 16,7'],
+  ['Mentre si rimanda, la vita passa.','Seneca, Lettere a Lucilio'],
+  ['Chi conosce gli altri è sapiente, chi conosce se stesso è illuminato.','Lao Tzu, Tao Te Ching'],
+  ['Bisogna chiedere che ci sia una mente sana in un corpo sano.','Giovenale, Satire'],
+  ['Nulla ti turbi, nulla ti spaventi. Tutto passa, Dio non cambia. Chi ha Dio non manca di nulla: Dio solo basta.','Santa Teresa d\'Avila'],
+  ['Una vita senza ricerca non è degna di essere vissuta.','Socrate, nell\'Apologia di Platone'],
+  ['Venite a me, voi tutti che siete stanchi e oppressi, e io vi darò ristoro.','Vangelo di Matteo 11,28'],
+  ['La nostra grande e gloriosa opera è vivere come si deve.','Michel de Montaigne, Saggi'],
+  ['Non è povero chi ha poco, ma chi desidera di più.','Seneca, Lettere a Lucilio'],
+  ['Io sono venuto perché abbiano la vita e l\'abbiano in abbondanza.','Vangelo di Giovanni 10,10'],
+  ['Da nessuna parte l\'uomo si ritira in un luogo più tranquillo e sereno che nella propria anima.','Marco Aurelio, Pensieri'],
+  ['Considerate la vostra semenza: fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.','Dante Alighieri, Inferno XXVI']
+];
+function dayOfYear(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);}
+function goTrain(k,rid){
+  location.hash='allenamento';setSub(k);
+  if(rid){timerSrc=rid;buildTimer();}
+  setTimeout(()=>{(rid?$('timerSec'):$('h-seduta')).scrollIntoView({block:'start'});},120);
+}
+function renderOggi(){
+  const now=new Date(), wd=now.getDay(), t=DTYPE[wd], tom=DTYPE[(wd+1)%7], doy=dayOfYear(now);
+  $('oDate').textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  $('oTitle').textContent=t==='volley'?'Oggi c\'è pallavolo':t==='seduta'?'Oggi c\'è la seduta':'Oggi riposo';
+  const tomTxt=tom==='volley'?'Domani c\'è pallavolo.':tom==='seduta'?'Domani c\'è la seduta del lunedì.':'Domani riposo.';
+  $('oLead').textContent=(t==='volley'?'Il pranzo prepara all\'allenamento, la cena serve a recuperare. ':t==='seduta'?'L\'unico allenamento completo della settimana, più una giornata a tavola normale. ':'Niente allenamento: si mangia come in un giorno normale e ci si muove con calma. ')+tomTxt;
+  const order=[1,2,3,4,5,6,0];
+  $('oWeek').innerHTML=order.map(i=>{const ty=DTYPE[i];const lab=ty==='volley'?'Pallavolo':ty==='seduta'?'Seduta':'Riposo';const c=ty==='volley'?'v':ty==='seduta'?'s':'';
+    return `<div class="wd ${c}${i===wd?' today':''}"${i===wd?' aria-current="date"':''}><b>${DNAME[i].slice(0,3)}</b><span>${i===wd?'Oggi':lab}</span></div>`;}).join('');
+  const D=DAY[t==='volley'?'volley':'other'];
+  let meals=D.meals.map(([n,w,x,o])=>`<div class="meal${o?' opt':''}"><div class="h"><h3>${n}</h3><span class="when">${w}</span></div><p>${x}</p></div>`).join('');
+  if(wd===4) meals=`<div class="meal"><div class="callout"><b>Domani si gioca di nuovo</b>La cena di stasera è la più importante della settimana: carboidrati pieni, da non ridurre né rimandare.</div></div>`+meals;
+  if(wd===5||wd===6) meals=`<div class="meal"><div class="callout"><b>Stasera può essere un pasto libero</b>Pizza o panino con l'hamburger: fa parte della settimana. Nel menù di oggi basta toccare "Pasto libero" sulla cena.</div></div>`+meals;
+  $('oMeals').innerHTML=meals;
+  $('oToCibo').onclick=()=>renderDay(t==='volley'?'volley':'other');
+  let mv;
+  if(t==='seduta') mv=`<div class="omove"><span class="k s">Seduta del lunedì</span><h3>Mobilità e fiato · 50–55 minuti</h3><p class="tm">Riscaldamento, mobilità di caviglie e anche, intervalli con il timer, defaticamento.</p><button type="button" class="btn" id="oGoSeduta">Apri la seduta</button></div>`;
+  else if(t==='volley') mv=`<div class="omove"><span class="k v">Pallavolo</span><h3>Prima e dopo l'allenamento</h3><p class="tm">Pasto completo 3–4 ore prima, merenda facoltativa da 1 ora e 30 a 1 ora prima, mezzo litro d'acqua nelle 2–3 ore prima. Dopo, cena di recupero entro 1–2 ore.</p><button type="button" class="btn ghost" id="oGoLogiche">Cosa mangiare prima e dopo</button></div>`;
+  else mv=`<div class="omove"><span class="k r">Riposo</span><h3>Niente allenamento</h3><p class="tm">Se ti va, una camminata tranquilla all'aperto e qualche pausa di mobilità tra lo studio. Il riposo fa parte dell'allenamento.</p></div>`;
+  $('oMove').innerHTML=mv;
+  if($('oGoSeduta'))$('oGoSeduta').onclick=()=>goTrain('lun');
+  if($('oGoLogiche'))$('oGoLogiche').onclick=()=>{location.hash='cibo';renderDay('volley');renderPh('prima');setTimeout(()=>$('h-logiche').scrollIntoView({block:'start'}),120);};
+  const R=ROUT[doy%ROUT.length], tot=Math.round(R.items.reduce((s,[,d])=>s+routSecs(d),0)/60);
+  $('oPause').innerHTML=`<div class="omove"><span class="k s">${R.dove}</span><h3>${R.t} · circa ${tot} minuti</h3><p class="tm">${R.items.map(([id])=>EX[id].n).join(' · ')}</p><button type="button" class="btn" id="oGoPausa">Fai la pausa guidata</button></div>`;
+  $('oGoPausa').onclick=()=>goTrain('pause',R.id);
+  $('oTip').textContent=TIPS[doy%TIPS.length];
+  const Q=QUOTES[doy%QUOTES.length];
+  $('oQuote').textContent=Q[0];$('oQuoteSrc').textContent='— '+Q[1];
+}
+
+renderDay('volley');renderPh('prima');renderCats();renderList();renderRoutines();renderTrain();renderOggi();show();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && !document.getElementById('ricette-inline') && (location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
