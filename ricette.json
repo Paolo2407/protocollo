@@ -1,5 +1,5 @@
 {
-  "versione": 15,
+  "versione": 16,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -348,6 +348,7 @@
         "130 g di macinato di vitello",
         "1 zucchina piccola",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "1 rametto di rosmarino",
         "Mezzo bicchiere d'acqua calda",
         "15 g di parmigiano grattugiato",
@@ -357,7 +358,8 @@
         "Tagliare la zucchina a cubetti piccoli.",
         "Rosolare il macinato nell'olio con il rosmarino per 5 minuti, sgranandolo con un cucchiaio.",
         "Aggiungere le zucchine e l'acqua calda e cuocere 10 minuti a fuoco medio. Salare e pepare.",
-        "Scolare la pasta al dente e mantecarla nel sugo con un po' d'acqua di cottura e il parmigiano."
+        "Scolare la pasta al dente e mantecarla nel sugo con un po' d'acqua di cottura e il parmigiano.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "perche": "Un ragù senza pomodoro, delicato e veloce, con proteine e verdure già nel piatto.",
       "conservazione": "In frigo fino al giorno dopo.",
@@ -556,6 +558,7 @@
         "1 cipollotto o mezza cipolla piccola",
         "2 cucchiai di passata di pomodoro",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "20 g di parmigiano grattugiato",
         "Sale"
       ],
@@ -563,7 +566,8 @@
         "Affettare il cipollotto e farlo appassire nell'olio per 3 minuti.",
         "Aggiungere i piselli, il prosciutto cotto, la passata e mezzo bicchiere d'acqua. Salare poco e cuocere 10 minuti.",
         "Scolare la pasta al dente e unirla ai piselli con un po' d'acqua di cottura.",
-        "Completare con il parmigiano."
+        "Completare con il parmigiano.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
@@ -589,7 +593,7 @@
         "130 g di petto di pollo",
         "100 g di pomodorini",
         "1 zucchina piccola",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Succo di mezzo limone",
         "Basilico",
         "Sale"
@@ -627,7 +631,7 @@
         "100 g di pomodorini",
         "8–10 olive",
         "Basilico e origano",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Sale"
       ],
       "procedimento": [
@@ -662,6 +666,7 @@
         "1 zucchina piccola",
         "100 g di pomodorini",
         "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "5 g di olio extravergine a crudo",
         "Succo di mezzo limone",
         "Menta o prezzemolo",
         "Sale"
@@ -670,7 +675,8 @@
         "Mettere il couscous in una ciotola con lo stesso volume di acqua bollente salata e un filo d'olio. Coprire e lasciare riposare 5 minuti.",
         "Intanto cuocere pollo e zucchina a cubetti in padella con l'olio per 8–10 minuti. Salare.",
         "Sgranare il couscous con una forchetta.",
-        "Unire pollo, zucchina e pomodorini, condire con limone ed erbe."
+        "Unire pollo, zucchina e pomodorini, condire con limone ed erbe.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "perche": "Il couscous non va cotto: basta l'acqua bollente. Buono anche tiepido o freddo.",
       "conservazione": "In frigo fino al giorno dopo.",
@@ -729,6 +735,7 @@
         "150 g di petto di pollo",
         "100 g di pomodorini",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "1 spicchio d'aglio (facoltativo)",
         "Basilico",
         "Sale"
@@ -737,7 +744,8 @@
         "Tagliare il pollo a straccetti e i pomodorini a metà.",
         "Scaldare l'olio con l'aglio e cuocere il pollo a fuoco vivace per 4–5 minuti.",
         "Aggiungere i pomodorini e cuocere altri 5 minuti. Salare.",
-        "Completare con il basilico."
+        "Completare con il basilico.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate.",
@@ -793,7 +801,7 @@
         "150 g di petto di pollo",
         "1 zucchina piccola",
         "Mezza melanzana",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Succo di limone",
         "Menta o origano",
         "Sale"
@@ -920,6 +928,7 @@
         "1 zucchina piccola",
         "1 cucchiaio di farina",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "1 rametto di rosmarino",
         "Mezzo bicchiere d'acqua",
         "Sale"
@@ -928,7 +937,8 @@
         "Infarinare leggermente i bocconcini.",
         "Rosolarli nell'olio a fuoco vivace per 4 minuti.",
         "Aggiungere la zucchina a cubetti, il rosmarino e l'acqua.",
-        "Coprire e cuocere 10 minuti a fuoco medio. Salare."
+        "Coprire e cuocere 10 minuti a fuoco medio. Salare.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
@@ -1012,7 +1022,7 @@
       "ingredienti": [
         "150 g di hamburger di cavallo",
         "Mezza melanzana",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Origano",
         "Sale",
         "50 g di pane (80 g nei giorni di pallavolo)"
@@ -1050,6 +1060,7 @@
         "1 zucchina piccola",
         "20 g di parmigiano grattugiato",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Basilico o menta",
         "Sale"
       ],
@@ -1057,7 +1068,8 @@
         "Tagliare la zucchina a rondelle sottili e cuocerla in padella con l'olio per 5–6 minuti.",
         "Sbattere uova e albume con il parmigiano, il sale e il basilico.",
         "Versarle sulle zucchine, coprire e cuocere 5–6 minuti a fuoco basso.",
-        "Girare la frittata aiutandosi con un piatto e cuocere altri 2 minuti."
+        "Girare la frittata aiutandosi con un piatto e cuocere altri 2 minuti.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "variante": "Friggitrice ad aria: in una teglia adatta, 10 minuti a 170 °C.",
       "pasto": [
@@ -1083,6 +1095,7 @@
         "200 g di passata di pomodoro",
         "1 spicchio d'aglio",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Basilico",
         "Sale",
         "Pane per accompagnare"
@@ -1091,7 +1104,8 @@
         "Scaldare l'olio con l'aglio, aggiungere la passata e il sale e cuocere 6–7 minuti.",
         "Fare tre incavi nel sugo con un cucchiaio e rompere un uovo in ciascuno.",
         "Spolverare con il parmigiano, coprire e cuocere 5–6 minuti a fuoco basso, finché l'albume è rappreso.",
-        "Completare con il basilico e servire con il pane."
+        "Completare con il basilico e servire con il pane.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
@@ -1113,6 +1127,7 @@
       "ingredienti": [
         "1 zucchina (circa 150 g)",
         "10 g di olio extravergine (1 cucchiaio)",
+        "5 g di olio extravergine a crudo",
         "1 spicchio d'aglio",
         "Prezzemolo",
         "Sale"
@@ -1121,7 +1136,8 @@
         "Tagliare la zucchina a rondelle sottili.",
         "Scaldare l'olio con l'aglio e aggiungere la zucchina.",
         "Cuocere 10 minuti a fuoco medio, mescolando ogni tanto. Salare.",
-        "Togliere l'aglio e completare con il prezzemolo."
+        "Togliere l'aglio e completare con il prezzemolo.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
@@ -1143,7 +1159,7 @@
       ],
       "ingredienti": [
         "1 zucchina (circa 150 g)",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Origano",
         "Sale"
       ],
@@ -1172,7 +1188,7 @@
       ],
       "ingredienti": [
         "1 melanzana piccola (circa 150 g)",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Origano o menta",
         "Sale"
       ],
@@ -1241,7 +1257,7 @@
         "150 g di pomodori maturi",
         "Origano",
         "Basilico",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Sale"
       ],
       "procedimento": [
@@ -1269,7 +1285,7 @@
       ],
       "ingredienti": [
         "200 g di patate (300 g nei giorni di pallavolo)",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "1 rametto di rosmarino",
         "Sale"
       ],
@@ -1301,7 +1317,7 @@
       "ingredienti": [
         "1 zucchina piccola",
         "Mezza melanzana",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Menta o origano",
         "Sale"
       ],
@@ -1332,13 +1348,15 @@
       "ingredienti": [
         "150 g di spinaci o bietole surgelati",
         "10 g di olio extravergine (1 cucchiaio)",
+        "5 g di olio extravergine a crudo",
         "1 spicchio d'aglio",
         "Sale"
       ],
       "procedimento": [
         "Scaldare l'olio con l'aglio.",
         "Aggiungere le verdure ancora surgelate e cuocere 8 minuti, mescolando.",
-        "Salare e togliere l'aglio."
+        "Salare e togliere l'aglio.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "variante": "Con una spruzzata di limone a crudo.",
       "pasto": [
@@ -1361,7 +1379,7 @@
       ],
       "ingredienti": [
         "150 g di fagiolini, freschi o surgelati",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Succo di mezzo limone",
         "Sale"
       ],
@@ -1393,7 +1411,7 @@
         "2 cucchiai di pangrattato",
         "10 g di parmigiano grattugiato",
         "Origano e prezzemolo",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Sale"
       ],
       "procedimento": [
@@ -1423,7 +1441,7 @@
         "Mezzo finocchio",
         "1 arancia",
         "Qualche oliva nera",
-        "10 g di olio extravergine (1 cucchiaio)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
         "Sale e pepe"
       ],
       "procedimento": [
@@ -1456,13 +1474,15 @@
         "150 g di ricotta",
         "20 g di parmigiano grattugiato",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Noce moscata (facoltativa)",
         "Sale e pepe"
       ],
       "procedimento": [
         "Cuocere gli spinaci in padella con l'olio per 6–7 minuti e salare.",
         "In una ciotola lavorare la ricotta con il parmigiano, il pepe e un mestolino d'acqua di cottura.",
-        "Scolare la pasta, unirla agli spinaci e poi alla crema di ricotta, a fuoco spento."
+        "Scolare la pasta, unirla agli spinaci e poi alla crema di ricotta, a fuoco spento.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
@@ -1484,7 +1504,7 @@
         "80 g di pasta (100 g nei giorni di pallavolo)",
         "130 g di cavallo a straccetti",
         "100 g di pomodorini",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Basilico",
         "Sale"
       ],
@@ -1515,12 +1535,14 @@
         "80 g di prosciutto cotto a dadini",
         "20 g di parmigiano grattugiato",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Sale"
       ],
       "procedimento": [
         "Cuocere il riso in acqua salata insieme ai piselli, per il tempo della confezione.",
         "Intanto rosolare il prosciutto in padella con l'olio per 2 minuti.",
-        "Scolare riso e piselli, unirli al prosciutto e completare con il parmigiano."
+        "Scolare riso e piselli, unirli al prosciutto e completare con il parmigiano.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
@@ -1544,6 +1566,7 @@
         "2 uova",
         "30 g di parmigiano grattugiato",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Pepe",
         "Sale"
       ],
@@ -1551,7 +1574,8 @@
         "Tagliare la zucchina a cubetti e cuocerla in padella con l'olio per 8 minuti. Salare.",
         "In una ciotola sbattere le uova con il parmigiano e il pepe.",
         "Scolare la pasta e unirla alle zucchine a fuoco spento.",
-        "Aggiungere le uova e mescolare velocemente con un cucchiaio d'acqua di cottura, finché diventa una crema."
+        "Aggiungere le uova e mescolare velocemente con un cucchiaio d'acqua di cottura, finché diventa una crema.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
@@ -1608,7 +1632,7 @@
         "130 g di cavallo a dadini",
         "Mezza melanzana",
         "100 g di pomodorini",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Menta o basilico",
         "Sale"
       ],
@@ -1642,7 +1666,7 @@
         "130 g di petto di pollo",
         "1 zucchina piccola",
         "100 g di pomodorini",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Basilico",
         "Sale"
       ],
@@ -1677,7 +1701,7 @@
         "150 g di ceci in scatola, sciacquati",
         "100 g di pomodorini",
         "2 uova sode",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Origano o basilico",
         "Sale"
       ],
@@ -1712,7 +1736,7 @@
         "130 g di vitello a straccetti",
         "Mezza melanzana",
         "100 g di passata di pomodoro",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Basilico",
         "Sale"
       ],
@@ -1745,13 +1769,15 @@
         "150 g di petto di pollo a cubetti",
         "1 zucchina piccola",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Rosmarino",
         "Sale"
       ],
       "procedimento": [
         "Infilare su 3–4 stecchi cubetti di pollo e rondelle spesse di zucchina, alternandoli.",
         "Condire con olio, sale e rosmarino.",
-        "Cuocere in friggitrice ad aria per 12–14 minuti a 190 °C, girandoli a metà."
+        "Cuocere in friggitrice ad aria per 12–14 minuti a 190 °C, girandoli a metà.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
@@ -1868,12 +1894,14 @@
         "150 g di spinaci surgelati",
         "20 g di parmigiano grattugiato",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Sale"
       ],
       "procedimento": [
         "Cuocere gli spinaci in padella con l'olio per 6–7 minuti e salare.",
         "Fare tre spazi tra gli spinaci e rompere un uovo in ciascuno.",
-        "Spolverare con il parmigiano, coprire e cuocere 4–5 minuti, finché l'albume è rappreso."
+        "Spolverare con il parmigiano, coprire e cuocere 4–5 minuti, finché l'albume è rappreso.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
@@ -1957,13 +1985,15 @@
         "150 g di piselli surgelati",
         "1 cipollotto",
         "10 g di olio extravergine (1 cucchiaio)",
+        "10 g di olio extravergine a crudo",
         "Mezzo bicchiere d'acqua",
         "Sale"
       ],
       "procedimento": [
         "Affettare il cipollotto e farlo appassire nell'olio per 2 minuti.",
         "Aggiungere il vitello e rosolarlo per 3 minuti.",
-        "Unire i piselli e l'acqua, coprire e cuocere 10 minuti. Salare."
+        "Unire i piselli e l'acqua, coprire e cuocere 10 minuti. Salare.",
+        "Prima di servire, aggiungere l'olio a crudo."
       ],
       "pasto": [
         "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
@@ -1986,7 +2016,7 @@
         "150 g di cavallo a straccetti",
         "Mezza melanzana",
         "100 g di pomodorini",
-        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "20 g di olio extravergine (2 cucchiai)",
         "Basilico",
         "Sale"
       ],
