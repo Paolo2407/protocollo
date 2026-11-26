@@ -1,5 +1,5 @@
 {
-  "versione": 16,
+  "versione": 18,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -234,7 +234,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "1 zucchina piccola (circa 120 g)",
         "20 g di olio extravergine (2 cucchiai)",
@@ -308,7 +308,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "60 g di pasta (80 g nei giorni di pallavolo)",
         "130 g di macinato di cavallo",
         "200 g di passata di pomodoro",
         "Mezza cipolla piccola (facoltativa)",
@@ -344,7 +344,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "130 g di macinato di vitello",
         "1 zucchina piccola",
         "10 g di olio extravergine (1 cucchiaio)",
@@ -382,7 +382,7 @@
         "friggitrice"
       ],
       "ingredienti": [
-        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "60 g di pasta (80 g nei giorni di pallavolo)",
         "Mezza melanzana (circa 150 g)",
         "100 g di pomodorini",
         "20 g di olio extravergine (2 cucchiai)",
@@ -418,7 +418,7 @@
         "veloce"
       ],
       "ingredienti": [
-        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "60 g di pasta (80 g nei giorni di pallavolo)",
         "150 g di pomodorini maturi",
         "15 g di mandorle pelate",
         "Una manciata di basilico",
@@ -485,7 +485,7 @@
       "etichette": [],
       "ingredienti": [
         "60 g di lenticchie rosse decorticate",
-        "70 g di ditalini (90 g nei giorni di pallavolo)",
+        "50 g di ditalini (70 g nei giorni di pallavolo)",
         "2 cucchiai di passata di pomodoro",
         "1 spicchio d'aglio",
         "20 g di olio extravergine (2 cucchiai)",
@@ -518,7 +518,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "200 g di ceci in scatola, sgocciolati",
         "1 spicchio d'aglio",
         "1 rametto di rosmarino",
@@ -552,7 +552,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "150 g di piselli surgelati",
         "80 g di prosciutto cotto a dadini",
         "1 cipollotto o mezza cipolla piccola",
@@ -626,7 +626,7 @@
         "portare"
       ],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "100 g di pomodorini",
         "8–10 olive",
@@ -1469,7 +1469,7 @@
         "veloce"
       ],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "100 g di spinaci surgelati",
         "150 g di ricotta",
         "20 g di parmigiano grattugiato",
@@ -1501,7 +1501,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "60 g di pasta (80 g nei giorni di pallavolo)",
         "130 g di cavallo a straccetti",
         "100 g di pomodorini",
         "20 g di olio extravergine (2 cucchiai)",
@@ -1561,7 +1561,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di pasta (100 g nei giorni di pallavolo)",
+        "60 g di pasta (80 g nei giorni di pallavolo)",
         "1 zucchina piccola",
         "2 uova",
         "30 g di parmigiano grattugiato",
@@ -1732,7 +1732,7 @@
         "friggitrice"
       ],
       "ingredienti": [
-        "80 g di pasta corta (100 g nei giorni di pallavolo)",
+        "60 g di pasta corta (80 g nei giorni di pallavolo)",
         "130 g di vitello a straccetti",
         "Mezza melanzana",
         "100 g di passata di pomodoro",
@@ -2474,6 +2474,218 @@
       "base": [
         "frutta"
       ]
+    },
+    {
+      "id": "pomodori-siciliana",
+      "titolo": "Pomodori alla siciliana con olive e capperi",
+      "categoria": "contorni",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "150 g di pomodori maturi",
+        "6 olive nere",
+        "1 cucchiaino di capperi",
+        "Mezza cipolla rossa piccola (facoltativa)",
+        "Origano",
+        "Qualche foglia di basilico",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Sciacquare i capperi sotto l'acqua per togliere il sale.",
+        "Se si usa la cipolla, tagliarla a fettine sottili e tenerla 10 minuti in acqua fredda con un goccio d'aceto: diventa più delicata e più digeribile.",
+        "Tagliare i pomodori a spicchi e unirli a olive, capperi e cipolla.",
+        "Condire con olio, origano, basilico e poco sale: olive e capperi sono già sapidi.",
+        "Lasciar riposare 5 minuti prima di servire."
+      ],
+      "perche": "L'olio extravergine aiuta ad assorbire il licopene, l'antiossidante del pomodoro: pomodoro e olio funzionano meglio insieme.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori"
+      ]
+    },
+    {
+      "id": "pomodori-cetrioli",
+      "titolo": "Insalata di pomodori, cetrioli e basilico",
+      "categoria": "contorni",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "100 g di pomodori maturi",
+        "50 g di cetriolo",
+        "Qualche foglia di basilico",
+        "Succo di mezzo limone (facoltativo)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Sbucciare il cetriolo, tagliarlo a metà per il lungo ed eliminare i semi con un cucchiaino.",
+        "Tagliare pomodori e cetriolo a pezzi.",
+        "Condire con olio, sale, basilico e, se piace, il limone."
+      ],
+      "perche": "Fresca e leggera. Il cetriolo sbucciato e senza semi si digerisce meglio.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori",
+        "cetrioli"
+      ]
+    },
+    {
+      "id": "pomodori-rucola-parmigiano",
+      "titolo": "Pomodorini e rucola con scaglie di parmigiano",
+      "categoria": "contorni",
+      "tempo": 5,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "120 g di pomodorini",
+        "30 g di rucola",
+        "15 g di parmigiano a scaglie",
+        "Aceto balsamico (facoltativo)",
+        "15 g di olio extravergine (1 cucchiaio e mezzo)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare i pomodorini a metà e unirli alla rucola.",
+        "Condire con olio, sale e qualche goccia di aceto balsamico.",
+        "Completare con le scaglie di parmigiano."
+      ],
+      "perche": "Il parmigiano aggiunge proteine e calcio.",
+      "pasto": [
+        "Con un secondo già pronto: 150 g di carne oppure circa 200 g di pesce già cotto.",
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori",
+        "rucola"
+      ]
+    },
+    {
+      "id": "caprese-crudo",
+      "titolo": "Caprese con prosciutto crudo",
+      "categoria": "secondi",
+      "tempo": 10,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di pomodori maturi, tipo cuore di bue o costoluti",
+        "125 g di mozzarella",
+        "4 fette sottili di prosciutto crudo (circa 50 g)",
+        "Qualche foglia di basilico",
+        "Origano",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Tagliare pomodori e mozzarella a fette di circa un centimetro.",
+        "Lasciar scolare la mozzarella qualche minuto su un tagliere, così non rilascia acqua nel piatto.",
+        "Alternare fette di pomodoro e mozzarella, salare i pomodori e condire con olio, basilico e origano.",
+        "Servire con il prosciutto crudo accanto."
+      ],
+      "perche": "Mozzarella e prosciutto portano le proteine; il pomodoro condito con l'olio porta il licopene.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori",
+        "mozzarella",
+        "prosciutto"
+      ],
+      "conservazione": "Da portare: mozzarella e pomodori in contenitori separati, condimento al momento."
+    },
+    {
+      "id": "panzanella-pollo",
+      "titolo": "Panzanella con pollo",
+      "categoria": "secondi",
+      "tempo": 20,
+      "porzioni": 1,
+      "etichette": [
+        "portare"
+      ],
+      "ingredienti": [
+        "150 g di petto di pollo",
+        "50 g di pane raffermo (80 g nei giorni di pallavolo)",
+        "120 g di pomodori maturi",
+        "30 g di cetriolo",
+        "Mezza cipolla rossa piccola (facoltativa)",
+        "Una manciata di basilico",
+        "1 cucchiaio di aceto di vino",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Cuocere il pollo su una piastra ben calda, 4–5 minuti per lato. Salarlo e tagliarlo a striscioline.",
+        "Tagliare il pane a cubetti e bagnarlo appena con acqua e aceto: deve ammorbidirsi, non inzupparsi.",
+        "Se si usa la cipolla, tagliarla a fettine sottili e tenerla 10 minuti in acqua fredda con un goccio d'aceto: diventa più delicata e più digeribile.",
+        "Unire pomodori a pezzi, cetriolo sbucciato a rondelle, cipolla e basilico spezzato con le mani.",
+        "Condire con olio e sale, aggiungere pane e pollo e mescolare.",
+        "Lasciar riposare 10 minuti, così il pane assorbe il sugo dei pomodori."
+      ],
+      "perche": "Il pane raffermo raccoglie il sugo del pomodoro e l'olio: niente va sprecato.",
+      "pasto": [
+        "È già un pasto completo: proteine, carboidrati e verdure sono nel piatto."
+      ],
+      "base": [
+        "pollo",
+        "pane",
+        "pomodori"
+      ],
+      "conservazione": "Si può preparare la sera prima e tenere in frigo: il giorno dopo è ancora più saporita."
+    },
+    {
+      "id": "pomodori-ceci-uova",
+      "titolo": "Insalata di pomodorini, ceci e uova sode",
+      "categoria": "secondi",
+      "tempo": 15,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "120 g di pomodorini",
+        "150 g di ceci in scatola, sciacquati",
+        "3 uova",
+        "30 g di rucola",
+        "Origano o basilico",
+        "20 g di olio extravergine (2 cucchiai)",
+        "Sale"
+      ],
+      "procedimento": [
+        "Rassodare le uova: 9 minuti in acqua bollente, poi sotto l'acqua fredda.",
+        "Sciacquare bene i ceci: si digeriscono meglio.",
+        "Unire pomodorini tagliati a metà, ceci e rucola, condire con olio, sale ed erbe.",
+        "Aggiungere le uova sgusciate e tagliate a spicchi."
+      ],
+      "perche": "Ceci e uova insieme danno proteine e fibre; il pomodoro con l'olio dà il licopene.",
+      "pasto": [
+        "Pane o patate: 50 g di pane o 200 g di patate; nei giorni di pallavolo 80–100 g di pane o 300 g di patate."
+      ],
+      "base": [
+        "pomodori",
+        "ceci",
+        "uova"
+      ],
+      "conservazione": "In frigo 1 giorno; le uova si aggiungono al momento."
     }
   ]
 }
