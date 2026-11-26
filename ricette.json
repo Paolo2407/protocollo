@@ -1,5 +1,5 @@
 {
-  "versione": 18,
+  "versione": 19,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -273,7 +273,7 @@
         "portare"
       ],
       "ingredienti": [
-        "80 g di riso (100 g nei giorni di pallavolo)",
+        "60 g di riso (80 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "1 zucchina piccola",
         "Succo e scorza grattugiata di mezzo limone",
@@ -453,7 +453,7 @@
         "veloce"
       ],
       "ingredienti": [
-        "200 g di gnocchi di patate già pronti (300 g nei giorni di pallavolo)",
+        "150 g di gnocchi di patate già pronti (200 g nei giorni di pallavolo)",
         "200 g di passata di pomodoro",
         "10 g di olio extravergine (1 cucchiaio)",
         "Basilico",
@@ -589,7 +589,7 @@
         "portare"
       ],
       "ingredienti": [
-        "80 g di farro perlato (100 g nei giorni di pallavolo)",
+        "60 g di farro perlato (80 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "100 g di pomodorini",
         "1 zucchina piccola",
@@ -661,7 +661,7 @@
         "portare"
       ],
       "ingredienti": [
-        "70 g di couscous (90 g nei giorni di pallavolo)",
+        "50 g di couscous (70 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "1 zucchina piccola",
         "100 g di pomodorini",
@@ -1530,7 +1530,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "80 g di riso (100 g nei giorni di pallavolo)",
+        "60 g di riso (80 g nei giorni di pallavolo)",
         "100 g di piselli surgelati",
         "80 g di prosciutto cotto a dadini",
         "20 g di parmigiano grattugiato",
@@ -1595,7 +1595,7 @@
       "porzioni": 1,
       "etichette": [],
       "ingredienti": [
-        "200 g di gnocchi di patate già pronti (300 g nei giorni di pallavolo)",
+        "150 g di gnocchi di patate già pronti (200 g nei giorni di pallavolo)",
         "120 g di macinato di vitello",
         "200 g di passata di pomodoro",
         "10 g di olio extravergine (1 cucchiaio)",
@@ -1628,7 +1628,7 @@
         "portare"
       ],
       "ingredienti": [
-        "70 g di couscous (90 g nei giorni di pallavolo)",
+        "50 g di couscous (70 g nei giorni di pallavolo)",
         "130 g di cavallo a dadini",
         "Mezza melanzana",
         "100 g di pomodorini",
@@ -1662,7 +1662,7 @@
         "portare"
       ],
       "ingredienti": [
-        "80 g di riso (100 g nei giorni di pallavolo)",
+        "60 g di riso (80 g nei giorni di pallavolo)",
         "130 g di petto di pollo",
         "1 zucchina piccola",
         "100 g di pomodorini",
@@ -1697,7 +1697,7 @@
         "portare"
       ],
       "ingredienti": [
-        "70 g di farro perlato (90 g nei giorni di pallavolo)",
+        "50 g di farro perlato (70 g nei giorni di pallavolo)",
         "150 g di ceci in scatola, sciacquati",
         "100 g di pomodorini",
         "2 uova sode",
