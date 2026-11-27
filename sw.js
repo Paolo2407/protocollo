@@ -1,7 +1,7 @@
 /* Funzionamento offline: i file dell'app restano salvati sul telefono.
    Con la rete si scarica sempre la versione più recente; senza rete si usa quella salvata. */
-const CACHE = 'sofia-v2';
-const FILES = ['./', 'index.html', 'ricette.json', 'manifest.webmanifest',
+const CACHE = 'sofia-v3';
+const FILES = ['./', 'index.html', 'ricette.json', 'cheto.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

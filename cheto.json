@@ -1,0 +1,467 @@
+{
+  "versione": 1,
+  "piano": [
+    {
+      "id": "uova2",
+      "n": "2 uova"
+    },
+    {
+      "id": "fesa-ricotta",
+      "n": "50 g di fesa di tacchino + 100 g di ricotta"
+    },
+    {
+      "id": "cotto-parmigiano",
+      "n": "50 g di prosciutto cotto + 40 g di parmigiano"
+    },
+    {
+      "id": "uovo-parmigiano",
+      "n": "1 uovo + 40 g di parmigiano"
+    },
+    {
+      "id": "uovo-prosciutto",
+      "n": "1 uovo + 50 g di prosciutto cotto magro o crudo"
+    },
+    {
+      "id": "barretta",
+      "n": "1 barretta proteica al cioccolato (40 g)"
+    }
+  ],
+  "ricette": [
+    {
+      "id": "k-muffin-spinaci",
+      "piano": "uova2",
+      "titolo": "Muffin di uova agli spinaci ed erba cipollina",
+      "tempo": 25,
+      "etichette": [
+        "sera"
+      ],
+      "ingredienti": [
+        "2 uova",
+        "40 g di spinaci freschi",
+        "Erba cipollina",
+        "Noce moscata",
+        "Pepe",
+        "5 g di olio extravergine (1 cucchiaino)"
+      ],
+      "procedimento": [
+        "Accendere il forno a 180 °C ventilato.",
+        "Tritare gli spinaci crudi e l'erba cipollina.",
+        "Sbattere le uova con spinaci, erba cipollina, un pizzico di noce moscata e pepe.",
+        "Ungere 3 stampini da muffin con l'olio, versare il composto fino a tre quarti.",
+        "Cuocere 15–18 minuti, finché sono gonfi e asciutti al centro."
+      ],
+      "nota": "Si possono fare la sera e mangiare tiepidi o freddi la mattina.",
+      "conservazione": "In frigo, chiusi in un contenitore, fino a 2 giorni.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-camicia-zucchine",
+      "piano": "uova2",
+      "titolo": "Uova in camicia su zucchine grigliate alla menta",
+      "tempo": 15,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 uova",
+        "80 g di zucchina",
+        "Qualche foglia di menta",
+        "Scorza di limone",
+        "1 cucchiaio di aceto (per l'acqua)",
+        "10 g di olio extravergine (2 cucchiaini)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a fette sottili per il lungo e grigliarla su una piastra ben calda, 2 minuti per lato.",
+        "Portare a leggero bollore un pentolino d'acqua con l'aceto.",
+        "Rompere un uovo in una tazzina, girare l'acqua formando un vortice e farci scivolare l'uovo. Cuocere 3 minuti, poi scolarlo con la schiumarola. Ripetere con il secondo.",
+        "Disporre le zucchine nel piatto, appoggiare sopra le uova e condire con olio, menta, scorza di limone e pepe."
+      ],
+      "nota": "L'acqua deve appena fremere: se bolle forte, l'albume si sfilaccia.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-uova-ripiene",
+      "piano": "uova2",
+      "titolo": "Uova ripiene alle erbe e paprika",
+      "tempo": 15,
+      "etichette": [
+        "sera",
+        "portare"
+      ],
+      "ingredienti": [
+        "2 uova",
+        "Prezzemolo",
+        "Erba cipollina",
+        "Scorza di mezzo limone grattugiata",
+        "Paprika dolce",
+        "10 g di olio extravergine (2 cucchiaini)"
+      ],
+      "procedimento": [
+        "Mettere le uova in acqua fredda, portare a bollore e contare 9 minuti. Passarle sotto l'acqua fredda e sgusciarle.",
+        "Tagliarle a metà per il lungo e togliere i tuorli.",
+        "Schiacciare i tuorli con la forchetta insieme all'olio, alle erbe tritate e alla scorza di limone, fino a una crema morbida.",
+        "Riempire gli albumi con la crema e spolverare di paprika."
+      ],
+      "nota": "Tuorlo e olio insieme fanno una crema simile alla maionese, senza niente di aggiunto.",
+      "conservazione": "In frigo fino a 2 giorni; la paprika si mette al momento.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-cocotte-pomodorini",
+      "piano": "uova2",
+      "titolo": "Uova in cocotte con pomodorini e basilico",
+      "tempo": 15,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 uova",
+        "50 g di pomodorini",
+        "Basilico",
+        "Origano",
+        "5 g di olio extravergine (1 cucchiaino)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Ungere una cocotte o una tazza da forno con l'olio e metterci i pomodorini tagliati in quattro con l'origano.",
+        "Rompere sopra le uova senza sbatterle.",
+        "Mettere la cocotte in una pentola con acqua calda fino a metà altezza, coprire con il coperchio e cuocere a bagnomaria 10–12 minuti, finché l'albume è bianco e rappreso.",
+        "Finire con basilico spezzato e pepe."
+      ],
+      "nota": "Il bagnomaria cuoce piano: il tuorlo resta morbido e l'albume non diventa gommoso.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-coque-asparagi",
+      "piano": "uova2",
+      "titolo": "Uova morbide con asparagi grigliati da intingere",
+      "tempo": 12,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "2 uova",
+        "6 asparagi (circa 80 g)",
+        "Scorza di limone",
+        "5 g di olio extravergine (1 cucchiaino)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Tagliare la parte dura degli asparagi e grigliarli sulla piastra calda 5–6 minuti, girandoli.",
+        "Intanto calare le uova in acqua che bolle e cuocerle 5 minuti: l'albume si rapprende, il tuorlo resta liquido.",
+        "Condire gli asparagi con olio, limone e pepe.",
+        "Mettere le uova nei portauova, togliere la calotta e intingere gli asparagi nel tuorlo."
+      ],
+      "nota": "Gli asparagi prendono il posto dei soldatini di pane.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-involtini-fesa",
+      "piano": "fesa-ricotta",
+      "titolo": "Involtini di fesa con ricotta al limone",
+      "tempo": 5,
+      "etichette": [
+        "veloce",
+        "crudo",
+        "portare"
+      ],
+      "ingredienti": [
+        "50 g di fesa di tacchino a fette",
+        "100 g di ricotta",
+        "Erba cipollina",
+        "Scorza di limone grattugiata",
+        "Una manciata di rucola (facoltativa)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Lavorare la ricotta con la forchetta insieme a erba cipollina tritata, scorza di limone e pepe.",
+        "Spalmarla sulle fette di fesa, aggiungere qualche foglia di rucola e arrotolare.",
+        "Fermare con uno stuzzicadenti se si portano fuori."
+      ],
+      "nota": "Si preparano in un attimo e stanno bene in un contenitore per la colazione fuori casa.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-ricotta-forno",
+      "piano": "fesa-ricotta",
+      "titolo": "Ricotta al forno al timo con fesa croccante",
+      "tempo": 20,
+      "etichette": [],
+      "ingredienti": [
+        "100 g di ricotta",
+        "50 g di fesa di tacchino a fette",
+        "Timo",
+        "Pepe",
+        "5 g di olio extravergine (1 cucchiaino)"
+      ],
+      "procedimento": [
+        "Accendere il forno a 200 °C ventilato.",
+        "Scolare bene la ricotta, metterla in un pirottino unto con l'olio e compattarla con il cucchiaio. Coprire con timo e pepe.",
+        "Cuocere 15 minuti, finché la superficie è dorata.",
+        "Negli ultimi 3 minuti appoggiare in forno le fette di fesa su carta da forno: diventano croccanti.",
+        "Servire la ricotta tiepida con la fesa sbriciolata sopra."
+      ],
+      "nota": "Al forno la ricotta diventa compatta e saporita, quasi un formaggio a pasta morbida.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-ricotta-cetriolo",
+      "piano": "fesa-ricotta",
+      "titolo": "Crema di ricotta, cetriolo e menta con rotolini di fesa",
+      "tempo": 10,
+      "etichette": [
+        "veloce",
+        "crudo"
+      ],
+      "ingredienti": [
+        "100 g di ricotta",
+        "50 g di cetriolo",
+        "Qualche foglia di menta",
+        "Succo di limone",
+        "50 g di fesa di tacchino a fette",
+        "5 g di olio extravergine (1 cucchiaino)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Sbucciare il cetriolo, togliere i semi, grattugiarlo e strizzarlo con le mani.",
+        "Unirlo alla ricotta con menta tritata, qualche goccia di limone, olio e pepe: viene una crema simile allo tzatziki.",
+        "Arrotolare le fette di fesa e intingerle nella crema."
+      ],
+      "nota": "Strizzare bene il cetriolo, altrimenti la crema diventa acquosa.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-cestino-parmigiano",
+      "piano": "cotto-parmigiano",
+      "titolo": "Cestino di parmigiano con cotto e pomodorini",
+      "tempo": 15,
+      "etichette": [],
+      "ingredienti": [
+        "40 g di parmigiano grattugiato",
+        "50 g di prosciutto cotto",
+        "40 g di pomodorini",
+        "Basilico",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Accendere il forno a 200 °C ventilato.",
+        "Su carta da forno stendere il parmigiano in un disco sottile di circa 15 cm.",
+        "Cuocere 5–7 minuti, finché è dorato e ha smesso di sfrigolare.",
+        "Toglierlo subito, appoggiarlo sopra una tazza capovolta e premere leggermente: raffreddandosi diventa un cestino croccante.",
+        "Riempirlo con il cotto a striscioline, i pomodorini a pezzi, basilico e pepe."
+      ],
+      "nota": "Il parmigiano fuso e raffreddato diventa una cialda: fa da piatto e da pane.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-rotolini-cotto",
+      "piano": "cotto-parmigiano",
+      "titolo": "Rotolini di cotto con scaglie di parmigiano e rucola",
+      "tempo": 5,
+      "etichette": [
+        "veloce",
+        "crudo",
+        "portare"
+      ],
+      "ingredienti": [
+        "50 g di prosciutto cotto a fette",
+        "40 g di parmigiano a scaglie",
+        "Una manciata di rucola",
+        "Succo di limone",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Stendere le fette di cotto sul tagliere.",
+        "Distribuire scaglie di parmigiano e rucola, qualche goccia di limone e pepe.",
+        "Arrotolare stretto e tagliare ogni rotolo a metà."
+      ],
+      "nota": "La rucola e il limone sgrassano il sapore del prosciutto e del formaggio.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-cotto-zucchine",
+      "piano": "cotto-parmigiano",
+      "titolo": "Nastri di zucchina grigliata con cotto e parmigiano",
+      "tempo": 12,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "80 g di zucchina",
+        "50 g di prosciutto cotto a fette",
+        "40 g di parmigiano",
+        "Origano",
+        "5 g di olio extravergine (1 cucchiaino)"
+      ],
+      "procedimento": [
+        "Tagliare la zucchina a nastri sottili con il pelapatate e grigliarli 1 minuto per lato sulla piastra calda.",
+        "Su ogni nastro appoggiare un pezzo di cotto e un po' di parmigiano grattugiato, poi arrotolare.",
+        "Condire con olio e origano e finire con il parmigiano rimasto a scaglie."
+      ],
+      "nota": "I nastri grigliati sono morbidi e si arrotolano senza rompersi.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-crespella-uovo",
+      "piano": "uovo-parmigiano",
+      "titolo": "Crespella di uovo e parmigiano arrotolata con rucola",
+      "tempo": 15,
+      "etichette": [],
+      "ingredienti": [
+        "1 uovo",
+        "40 g di parmigiano (20 grattugiato e 20 a scaglie)",
+        "Una manciata di rucola",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Accendere il forno a 200 °C ventilato.",
+        "Sbattere l'uovo con 20 g di parmigiano grattugiato e pepe.",
+        "Versarlo su carta da forno in una teglia e allargarlo con il cucchiaio in un disco sottile di circa 18 cm.",
+        "Cuocere 7–8 minuti, finché è rappreso e appena dorato ai bordi.",
+        "Lasciarlo intiepidire, coprire con rucola e scaglie di parmigiano, arrotolare e tagliare a metà."
+      ],
+      "nota": "È una piadina senza farina: si arrotola come una crespella.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-muffin-parmigiano",
+      "piano": "uovo-parmigiano",
+      "titolo": "Tortine di uovo, parmigiano e zucchina",
+      "tempo": 25,
+      "etichette": [
+        "sera",
+        "portare"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "40 g di parmigiano grattugiato",
+        "50 g di zucchina",
+        "Prezzemolo",
+        "Pepe",
+        "5 g di olio extravergine (1 cucchiaino)"
+      ],
+      "procedimento": [
+        "Accendere il forno a 180 °C ventilato.",
+        "Grattugiare la zucchina e strizzarla con le mani.",
+        "Sbattere l'uovo con parmigiano, zucchina, prezzemolo tritato e pepe.",
+        "Ungere 2 stampini da muffin con l'olio, riempirli e cuocere 15–18 minuti, finché sono dorati."
+      ],
+      "nota": "Il parmigiano fa da legante e dà sapore: non serve sale.",
+      "conservazione": "In frigo fino a 2 giorni; si mangiano anche fredde.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-uovo-sodo-parmigiano",
+      "piano": "uovo-parmigiano",
+      "titolo": "Uovo sodo, parmigiano e pomodorini all'origano",
+      "tempo": 12,
+      "etichette": [
+        "veloce",
+        "portare"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "40 g di parmigiano a cubetti",
+        "60 g di pomodorini",
+        "Origano",
+        "5 g di olio extravergine (1 cucchiaino)"
+      ],
+      "procedimento": [
+        "Mettere l'uovo in acqua fredda, portare a bollore e contare 9 minuti. Raffreddarlo sotto l'acqua e sgusciarlo.",
+        "Tagliarlo a spicchi e unirlo al parmigiano e ai pomodorini a metà.",
+        "Condire con olio e origano."
+      ],
+      "nota": "Se l'uovo si rassoda la sera prima, al mattino basta un minuto.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-cestino-crudo",
+      "piano": "uovo-prosciutto",
+      "titolo": "Cestino di prosciutto crudo con uovo al forno",
+      "tempo": 20,
+      "etichette": [],
+      "ingredienti": [
+        "1 uovo",
+        "50 g di prosciutto crudo a fette sottili",
+        "Erba cipollina",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Accendere il forno a 180 °C ventilato.",
+        "Foderare uno stampino da muffin con le fette di prosciutto, facendole sporgere un po' dai bordi.",
+        "Rompere l'uovo al centro senza sbatterlo.",
+        "Cuocere 12–14 minuti: l'albume deve essere bianco, il tuorlo ancora morbido.",
+        "Finire con erba cipollina e pepe."
+      ],
+      "nota": "In forno il prosciutto diventa croccante e fa da cestino: niente olio.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-rotolo-cotto",
+      "piano": "uovo-prosciutto",
+      "titolo": "Rotolo di uovo con cotto e spinaci",
+      "tempo": 15,
+      "etichette": [
+        "portare"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "50 g di prosciutto cotto magro a fette",
+        "30 g di spinaci novelli crudi",
+        "Noce moscata",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Accendere il forno a 200 °C ventilato.",
+        "Sbattere l'uovo con un pizzico di noce moscata e pepe.",
+        "Versarlo su carta da forno e allargarlo in un disco sottile di circa 18 cm. Cuocere 6–7 minuti.",
+        "Lasciarlo intiepidire, coprire con il cotto e gli spinaci, arrotolare stretto e tagliare a rondelle."
+      ],
+      "nota": "Si può avvolgere nella carta da forno e portare fuori casa.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    },
+    {
+      "id": "k-camicia-crudo",
+      "piano": "uovo-prosciutto",
+      "titolo": "Uovo in camicia con crudo croccante e spinaci",
+      "tempo": 12,
+      "etichette": [
+        "veloce"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "50 g di prosciutto crudo",
+        "40 g di spinaci novelli crudi",
+        "1 cucchiaio di aceto (per l'acqua)",
+        "Succo di limone",
+        "5 g di olio extravergine (1 cucchiaino)",
+        "Pepe"
+      ],
+      "procedimento": [
+        "Grigliare le fette di prosciutto sulla piastra calda finché diventano croccanti, circa 1 minuto per lato.",
+        "Portare a leggero bollore un pentolino d'acqua con l'aceto, girare l'acqua formando un vortice e farci scivolare l'uovo. Cuocere 3 minuti e scolarlo.",
+        "Condire gli spinaci con olio, limone e pepe, appoggiare sopra l'uovo e sbriciolare il prosciutto."
+      ],
+      "nota": "Rompendo l'uovo, il tuorlo fa da condimento per gli spinaci.",
+      "categoria": "colazioni",
+      "porzioni": 1
+    }
+  ]
+}
