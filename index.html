@@ -217,6 +217,12 @@ nav.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:
 nav.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 1px 6px;text-decoration:none;color:var(--muted);font-size:.62rem;font-weight:600;min-height:56px}
 nav.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabbar a[aria-current="page"]{color:var(--teal)}
+.sugtext{resize:vertical;min-height:120px;line-height:1.45;font-size:1rem}
+.sugitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.sugitem p{font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.sugitem .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.sugitem button{border:0;background:none;color:var(--muted);font:600 .78rem var(--f-body);cursor:pointer;padding:4px 0;min-height:32px}
+.btn:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -257,6 +263,21 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
     <section class="block" aria-labelledby="h-otip">
       <h2 id="h-otip">Consiglio del giorno</h2>
       <div class="card"><p id="oTip"></p></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-sugg" id="suggerimenti">
+      <h2 id="h-sugg">Suggerimenti per l'app</h2>
+      <p class="lead">Manca qualcosa? Una ricetta, un esercizio, una cosa da cambiare o che non funziona: scrivila qui e inviala con un tocco.</p>
+      <div class="card">
+        <div class="chips" id="sugTipo" role="group" aria-label="Di cosa si tratta"></div>
+        <textarea id="sugText" class="search sugtext" rows="5" placeholder="Per esempio: vorrei più colazioni dolci, oppure un timer anche per la sera" aria-label="Il tuo suggerimento"></textarea>
+        <button type="button" class="btn" id="sugSend" disabled>Invia il suggerimento</button>
+        <p class="muted small" id="sugMsg">Si apre la condivisione del telefono: basta scegliere WhatsApp, Messaggi o Mail e mandarlo.</p>
+      </div>
+      <details class="pantry" id="sugOld" hidden>
+        <summary>Suggerimenti già inviati <span class="muted small num" id="sugCount"></span></summary>
+        <div class="block" id="sugList"></div>
+      </details>
     </section>
   </div>
 </main>
@@ -815,6 +836,42 @@ document.querySelectorAll('[data-mday]').forEach(b=>b.addEventListener('click',(
 const inlineR=document.getElementById('ricette-inline');
 const loadR=inlineR?Promise.resolve(JSON.parse(inlineR.textContent)):fetch('ricette.json').then(r=>r.ok?r.json():{ricette:[]});
 loadR.then(d=>{RICETTE=Array.isArray(d.ricette)?d.ricette:[];renderCats();renderList();initMenu();}).catch(()=>{renderCats();renderList();});
+
+/* ---------- Suggerimenti per l'app: si scrivono qui e si inviano con la condivisione del telefono ---------- */
+const SKEY='sofia-suggerimenti-v1', STIPI=['Ricette','Cibo','Allenamento','Chetogenica','Qualcosa non va','Altro'];
+let sug={bozza:'',tipo:'',inviati:[]};
+try{sug=Object.assign(sug,JSON.parse(localStorage.getItem(SKEY)||'{}'));}catch(e){}
+const saveSug=()=>{try{localStorage.setItem(SKEY,JSON.stringify(sug));}catch(e){}};
+function renderSug(){
+  $('sugTipo').innerHTML=STIPI.map(t=>`<button type="button" class="chip" data-st="${esc(t)}" aria-pressed="${sug.tipo===t}">${esc(t)}</button>`).join('');
+  $('sugTipo').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sug.tipo=sug.tipo===b.dataset.st?'':b.dataset.st;saveSug();renderSug();});
+  $('sugSend').disabled=!sug.bozza.trim();
+  const L=sug.inviati||[];
+  $('sugOld').hidden=!L.length;$('sugCount').textContent=L.length?'· '+L.length:'';
+  $('sugList').innerHTML=L.slice().reverse().map(x=>`<div class="sugitem"><div class="h"><span>${esc(x.data)}${x.tipo?' · '+esc(x.tipo):''}</span><button type="button" data-sdel="${esc(x.id)}">Togli</button></div><p>${esc(x.testo)}</p></div>`).join('');
+  $('sugList').querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{sug.inviati=sug.inviati.filter(x=>String(x.id)!==b.dataset.sdel);saveSug();renderSug();});
+}
+$('sugText').value=sug.bozza||'';
+$('sugText').addEventListener('input',e=>{sug.bozza=e.target.value;saveSug();$('sugMsg').textContent='Si apre la condivisione del telefono: basta scegliere WhatsApp, Messaggi o Mail e mandarlo.';$('sugSend').disabled=!sug.bozza.trim();});
+$('sugSend').onclick=async()=>{
+  const testo=sug.bozza.trim();if(!testo)return;
+  const msg='Suggerimento per SOFIA 2.0'+(sug.tipo?' ('+sug.tipo+')':'')+':\n\n'+testo;
+  let ok=false;
+  if(navigator.share){
+    try{await navigator.share({title:'Suggerimento per SOFIA 2.0',text:msg});ok=true;}
+    catch(e){if(e&&e.name==='AbortError'){$('sugMsg').textContent='Invio annullato: il testo resta qui.';return;}}
+  }
+  if(!ok){
+    try{await navigator.clipboard.writeText(msg);}catch(e){}
+    location.href='mailto:?subject='+encodeURIComponent('Suggerimento per SOFIA 2.0')+'&body='+encodeURIComponent(msg);
+    ok=true;
+  }
+  const d=new Date();
+  sug.inviati=(sug.inviati||[]).concat({id:d.getTime(),data:d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}),tipo:sug.tipo,testo});
+  sug.bozza='';sug.tipo='';$('sugText').value='';saveSug();renderSug();
+  $('sugMsg').textContent='Grazie! Il suggerimento è tra quelli già inviati, qui sotto.';
+};
+renderSug();
 
 /* ---------- Chetogenica: colazioni salate (dati in cheto.json) ---------- */
 const KTAGS={veloce:'Pronta in 15 min',crudo:'Senza cottura',sera:'Si prepara la sera prima',portare:'Da portare fuori'};
