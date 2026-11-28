@@ -267,15 +267,15 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
 
     <section class="block" aria-labelledby="h-sugg" id="suggerimenti">
       <h2 id="h-sugg">Suggerimenti per l'app</h2>
-      <p class="lead">Manca qualcosa? Una ricetta, un esercizio, una cosa da cambiare o che non funziona: scrivila qui e inviala con un tocco.</p>
+      <p class="lead">Manca qualcosa? Una ricetta, un esercizio, una cosa da cambiare o che non funziona: scrivila qui e salvala: resta nell'app.</p>
       <div class="card">
         <div class="chips" id="sugTipo" role="group" aria-label="Di cosa si tratta"></div>
         <textarea id="sugText" class="search sugtext" rows="5" placeholder="Per esempio: vorrei più colazioni dolci, oppure un timer anche per la sera" aria-label="Il tuo suggerimento"></textarea>
-        <button type="button" class="btn" id="sugSend" disabled>Invia il suggerimento</button>
-        <p class="muted small" id="sugMsg">Si apre la condivisione del telefono: basta scegliere WhatsApp, Messaggi o Mail e mandarlo.</p>
+        <button type="button" class="btn" id="sugSend" disabled>Salva il suggerimento</button>
+        <p class="muted small" id="sugMsg">Il suggerimento resta salvato qui nell'app, nell'elenco qui sotto.</p>
       </div>
       <details class="pantry" id="sugOld" hidden>
-        <summary>Suggerimenti già inviati <span class="muted small num" id="sugCount"></span></summary>
+        <summary>Suggerimenti salvati <span class="muted small num" id="sugCount"></span></summary>
         <div class="block" id="sugList"></div>
       </details>
     </section>
@@ -837,7 +837,7 @@ const inlineR=document.getElementById('ricette-inline');
 const loadR=inlineR?Promise.resolve(JSON.parse(inlineR.textContent)):fetch('ricette.json').then(r=>r.ok?r.json():{ricette:[]});
 loadR.then(d=>{RICETTE=Array.isArray(d.ricette)?d.ricette:[];renderCats();renderList();initMenu();}).catch(()=>{renderCats();renderList();});
 
-/* ---------- Suggerimenti per l'app: si scrivono qui e si inviano con la condivisione del telefono ---------- */
+/* ---------- Suggerimenti per l'app: si scrivono e restano salvati nell'app ---------- */
 const SKEY='sofia-suggerimenti-v1', STIPI=['Ricette','Cibo','Allenamento','Chetogenica','Qualcosa non va','Altro'];
 let sug={bozza:'',tipo:'',inviati:[]};
 try{sug=Object.assign(sug,JSON.parse(localStorage.getItem(SKEY)||'{}'));}catch(e){}
@@ -852,24 +852,13 @@ function renderSug(){
   $('sugList').querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{sug.inviati=sug.inviati.filter(x=>String(x.id)!==b.dataset.sdel);saveSug();renderSug();});
 }
 $('sugText').value=sug.bozza||'';
-$('sugText').addEventListener('input',e=>{sug.bozza=e.target.value;saveSug();$('sugMsg').textContent='Si apre la condivisione del telefono: basta scegliere WhatsApp, Messaggi o Mail e mandarlo.';$('sugSend').disabled=!sug.bozza.trim();});
-$('sugSend').onclick=async()=>{
+$('sugText').addEventListener('input',e=>{sug.bozza=e.target.value;saveSug();$('sugMsg').textContent='Il suggerimento resta salvato qui nell\'app, nell\'elenco qui sotto.';$('sugSend').disabled=!sug.bozza.trim();});
+$('sugSend').onclick=()=>{
   const testo=sug.bozza.trim();if(!testo)return;
-  const msg='Suggerimento per SOFIA 2.0'+(sug.tipo?' ('+sug.tipo+')':'')+':\n\n'+testo;
-  let ok=false;
-  if(navigator.share){
-    try{await navigator.share({title:'Suggerimento per SOFIA 2.0',text:msg});ok=true;}
-    catch(e){if(e&&e.name==='AbortError'){$('sugMsg').textContent='Invio annullato: il testo resta qui.';return;}}
-  }
-  if(!ok){
-    try{await navigator.clipboard.writeText(msg);}catch(e){}
-    location.href='mailto:?subject='+encodeURIComponent('Suggerimento per SOFIA 2.0')+'&body='+encodeURIComponent(msg);
-    ok=true;
-  }
   const d=new Date();
   sug.inviati=(sug.inviati||[]).concat({id:d.getTime(),data:d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}),tipo:sug.tipo,testo});
   sug.bozza='';sug.tipo='';$('sugText').value='';saveSug();renderSug();
-  $('sugMsg').textContent='Grazie! Il suggerimento è tra quelli già inviati, qui sotto.';
+  $('sugMsg').textContent='Salvato! Lo trovi nell\'elenco qui sotto.';$('sugOld').open=true;
 };
 renderSug();
 
