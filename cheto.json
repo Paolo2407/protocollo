@@ -1,5 +1,5 @@
 {
-  "versione": 1,
+  "versione": 2,
   "piano": [
     {
       "id": "uova2",
@@ -462,6 +462,40 @@
       "nota": "Rompendo l'uovo, il tuorlo fa da condimento per gli spinaci.",
       "categoria": "colazioni",
       "porzioni": 1
+    }
+  ],
+  "torte": [
+    {
+      "id": "kt-soffice-agrumi",
+      "titolo": "Torta soffice agli agrumi con eritritolo e stevia",
+      "tempo": "30 min + 35–40 min di forno",
+      "porzioni": "10 fette",
+      "stampo": "Stampo tondo a cerniera da 22 cm",
+      "ingredienti": [
+        "5 uova medie, a temperatura ambiente",
+        "150 g di farina 00",
+        "60 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "75 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "50 g di acqua",
+        "25 g di succo di limone filtrato",
+        "Scorza grattugiata di 1 limone e di 1 arancia non trattati",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Separare le uova ancora fredde, mettendo gli albumi in una ciotola ampia, pulita e asciutta. Lasciare tuorli e albumi a temperatura ambiente per mezz'ora.",
+        "Accendere il forno statico a 170 °C. Foderare il fondo dello stampo con carta forno e ungere le pareti con un velo d'olio.",
+        "Setacciare insieme farina, lievito e sale.",
+        "Montare i tuorli con 20 g di eritritolo e la stevia per 3–4 minuti, finché sono chiari e gonfi. Senza fermare le fruste, versare l'olio a filo, poi l'acqua, il succo di limone (tenendone da parte mezzo cucchiaino) e le scorze.",
+        "Unire le polveri in due volte con una spatola, solo finché non si vede più farina asciutta.",
+        "Con le fruste lavate e asciugate, montare gli albumi con il mezzo cucchiaino di succo. Quando sono spumosi, aggiungere i 40 g di eritritolo rimasti un cucchiaio alla volta, fino a una schiuma lucida con punte morbide.",
+        "Mescolare un quarto degli albumi all'impasto per ammorbidirlo, poi incorporare il resto in due volte, dal basso verso l'alto, senza smontarli.",
+        "Versare nello stampo e cuocere 35–40 minuti, senza aprire il forno nei primi 25. È pronta quando lo stecchino esce asciutto.",
+        "Lasciarla 10 minuti nel forno spento con lo sportello socchiuso, poi farla raffreddare del tutto prima di sformarla e tagliarla in 10 fette."
+      ],
+      "nota": "Con un dolcificante già pronto di eritritolo e stevia, usarne al posto di entrambi la quantità che la confezione indica per 70 g di zucchero. La stevia pura è molto concentrata: una punta in più lascia un retrogusto amaro. Una fetta alla volta, e non prima di giocare: l'eritritolo in quantità può gonfiare.",
+      "conservazione": "Sotto una campana di vetro per 2 giorni, oppure in frigo ben chiusa per 4 giorni, togliendola mezz'ora prima. Si congela a fette avvolte una per una."
     }
   ]
 }

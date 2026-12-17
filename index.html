@@ -574,7 +574,7 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
   <div class="tabhead"><span class="eyebrow">Dieta chetogenica</span><h1>Chetogenica</h1></div>
   <div class="view">
     <div class="block">
-      <p class="lead">Ricette che rispettano le dosi del piano: ognuna dice a quale colazione corrisponde. Per ora ci sono le colazioni salate; pranzi e cene arriveranno più avanti.</p>
+      <p class="lead">Ricette che rispettano le dosi del piano: ognuna dice a quale colazione corrisponde. Per ora ci sono le colazioni salate e, in fondo, le torte senza zucchero; pranzi e cene arriveranno più avanti.</p>
     </div>
 
     <section class="block" aria-labelledby="h-kpiano">
@@ -627,6 +627,12 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
     <p class="muted small num" id="kCount"></p>
     <button type="button" class="btn ghost" id="kRandom">Una colazione a caso</button>
     <div class="block" id="kList"></div>
+
+    <section class="block" aria-labelledby="h-ktorte">
+      <h2 id="h-ktorte">Torte</h2>
+      <p class="lead">Senza zucchero: al suo posto eritritolo e stevia. La farina è quella normale.</p>
+      <div id="kTorte"></div>
+    </section>
   </div>
 </main>
 
@@ -923,6 +929,15 @@ function renderKeto(){
         ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
       </div></details>`;}).join('')
     :`<div class="empty"><b>Le ricette stanno arrivando</b><p class="muted small">Qui troverai le colazioni salate della dieta chetogenica.</p></div>`;
+  const T=KETO.torte||[];
+  $('kTorte').innerHTML=T.map(r=>`<details class="recipe" data-kid="${esc(r.id)}"><summary><h3>${esc(r.titolo)}</h3><span class="meta num">${r.tempo?esc(r.tempo)+' · ':''}${esc(r.porzioni||'')}</span><span class="tags"><span class="tag t">Senza zucchero</span></span></summary>
+      <div class="body">
+        <div><h3>Ingredienti</h3>${r.stampo?`<p class="muted small">${esc(r.stampo)}</p>`:''}<ul>${(r.ingredienti||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+        <div><h3>Procedimento</h3><ol>${(r.procedimento||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
+        ${r.nota?`<p><strong>Consiglio.</strong> ${esc(r.nota)}</p>`:''}
+        ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
+      </div></details>`).join('');
+  $('h-ktorte').parentElement.hidden=!T.length;
 }
 $('kRandom').onclick=()=>{const res=kRes();if(!res.length)return;
   const open=[...document.querySelectorAll('#kList details[open]')].map(d=>d.dataset.kid);
@@ -932,7 +947,7 @@ $('kRandom').onclick=()=>{const res=kRes();if(!res.length)return;
   if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}};
 const inlineK=document.getElementById('cheto-inline');
 (inlineK?Promise.resolve(JSON.parse(inlineK.textContent)):fetch('cheto.json').then(r=>r.ok?r.json():{}))
-  .then(d=>{KETO={piano:Array.isArray(d.piano)?d.piano:[],ricette:Array.isArray(d.ricette)?d.ricette:[]};renderKeto();})
+  .then(d=>{KETO={piano:Array.isArray(d.piano)?d.piano:[],ricette:Array.isArray(d.ricette)?d.ricette:[],torte:Array.isArray(d.torte)?d.torte:[]};renderKeto();})
   .catch(()=>renderKeto());
 
 /* ---------- Allenamento: esercizi ---------- */
