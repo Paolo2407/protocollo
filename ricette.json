@@ -1,5 +1,5 @@
 {
-  "versione": 21,
+  "versione": 23,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -25,7 +25,14 @@
       "base": [
         "yogurt",
         "frutta"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 53,
+        "p": 4.5,
+        "c": 8.7,
+        "g": 0.0,
+        "peso": 305
+      }
     },
     {
       "id": "yogurt-cereali",
@@ -50,7 +57,14 @@
       "base": [
         "yogurt",
         "cereali"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 97,
+        "p": 9.1,
+        "c": 13.7,
+        "g": 0.9,
+        "peso": 175
+      }
     },
     {
       "id": "avena-yogurt-sera-prima",
@@ -78,7 +92,14 @@
         "avena",
         "yogurt"
       ],
-      "perche": "Tre minuti la sera prima, zero minuti al mattino."
+      "perche": "Tre minuti la sera prima, zero minuti al mattino.",
+      "nutrizione": {
+        "kcal": 111,
+        "p": 8.5,
+        "c": 16.9,
+        "g": 1.2,
+        "peso": 185
+      }
     },
     {
       "id": "frullato-yogurt-banana",
@@ -105,7 +126,14 @@
         "yogurt",
         "frutta"
       ],
-      "perche": "Da bere: utile quando la fame del mattino è poca."
+      "perche": "Da bere: utile quando la fame del mattino è poca.",
+      "nutrizione": {
+        "kcal": 51,
+        "p": 4.5,
+        "c": 8.1,
+        "g": 0.1,
+        "peso": 275
+      }
     },
     {
       "id": "fette-marmellata-yogurt",
@@ -130,7 +158,14 @@
       "base": [
         "fette",
         "yogurt"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 98,
+        "p": 8.7,
+        "c": 15.1,
+        "g": 0.6,
+        "peso": 150
+      }
     },
     {
       "id": "fette-ricotta-miele",
@@ -155,7 +190,14 @@
       "base": [
         "fette",
         "ricotta"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 206,
+        "p": 8.6,
+        "c": 23.8,
+        "g": 9.0,
+        "peso": 85
+      }
     },
     {
       "id": "te-biscotti",
@@ -176,7 +218,14 @@
       "pasto": [
         "È già una colazione completa."
       ],
-      "base": []
+      "base": [],
+      "nutrizione": {
+        "kcal": 404,
+        "p": 6.6,
+        "c": 80.4,
+        "g": 7.9,
+        "peso": 30
+      }
     },
     {
       "id": "spremuta-fette-miele",
@@ -202,7 +251,14 @@
       "base": [
         "arance",
         "fette"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 87,
+        "p": 1.7,
+        "c": 18.8,
+        "g": 0.7,
+        "peso": 175
+      }
     },
     {
       "id": "colazione-bar",
@@ -224,7 +280,14 @@
         "È già una colazione completa."
       ],
       "base": [],
-      "perche": "Anche la colazione al bar va benissimo: è una colazione, non uno sgarro."
+      "perche": "Anche la colazione al bar va benissimo: è una colazione, non uno sgarro.",
+      "nutrizione": {
+        "kcal": 403,
+        "p": 7.2,
+        "c": 54.7,
+        "g": 18.3,
+        "peso": 60
+      }
     },
     {
       "id": "pasta-zucchine-pollo",
@@ -260,7 +323,14 @@
         "pasta",
         "pollo",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 167,
+        "p": 12.7,
+        "c": 12.8,
+        "g": 7.4,
+        "peso": 355
+      }
     },
     {
       "id": "riso-zucchine-pollo-limone",
@@ -298,7 +368,14 @@
         "riso",
         "pollo",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 135,
+        "p": 9.2,
+        "c": 12.8,
+        "g": 5.4,
+        "peso": 395
+      }
     },
     {
       "id": "pasta-ragu-cavallo",
@@ -334,7 +411,14 @@
         "pasta",
         "cavallo",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 152,
+        "p": 10.8,
+        "c": 13.1,
+        "g": 6.4,
+        "peso": 385
+      }
     },
     {
       "id": "pasta-ragu-bianco-vitello",
@@ -370,7 +454,14 @@
         "pasta",
         "vitello",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 160,
+        "p": 11.1,
+        "c": 12.2,
+        "g": 7.7,
+        "peso": 375
+      }
     },
     {
       "id": "pasta-melanzane-pomodoro",
@@ -415,7 +506,14 @@
             "1": "Distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà. In alternativa, in padella coperta per 10 minuti."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 145,
+        "p": 4.6,
+        "c": 14.8,
+        "g": 7.5,
+        "peso": 370
+      }
     },
     {
       "id": "pasta-pesto-trapanese",
@@ -450,7 +548,14 @@
       "base": [
         "pasta",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 176,
+        "p": 5.7,
+        "c": 17.7,
+        "g": 9.3,
+        "peso": 310
+      }
     },
     {
       "id": "gnocchi-pomodoro",
@@ -483,7 +588,14 @@
       "base": [
         "gnocchi",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 139,
+        "p": 4.2,
+        "c": 20.0,
+        "g": 4.9,
+        "peso": 315
+      }
     },
     {
       "id": "pasta-lenticchie-rosse",
@@ -517,7 +629,14 @@
       "base": [
         "pasta",
         "lenticchie"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 209,
+        "p": 9.6,
+        "c": 21.3,
+        "g": 9.5,
+        "peso": 320
+      }
     },
     {
       "id": "pasta-ceci",
@@ -551,7 +670,14 @@
       "base": [
         "pasta",
         "ceci"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 198,
+        "p": 8.5,
+        "c": 19.5,
+        "g": 9.3,
+        "peso": 365
+      }
     },
     {
       "id": "pasta-piselli",
@@ -585,7 +711,14 @@
         "pasta",
         "piselli",
         "prosciutto"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 166,
+        "p": 8.7,
+        "c": 14.0,
+        "g": 8.1,
+        "peso": 410
+      }
     },
     {
       "id": "insalata-farro-pollo",
@@ -623,7 +756,14 @@
         "pollo",
         "pomodori",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 131,
+        "p": 9.5,
+        "c": 11.5,
+        "g": 5.2,
+        "peso": 445
+      }
     },
     {
       "id": "pasta-fredda-pollo",
@@ -657,7 +797,14 @@
         "pasta",
         "pollo",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 158,
+        "p": 10.7,
+        "c": 13.7,
+        "g": 7.0,
+        "peso": 375
+      }
     },
     {
       "id": "couscous-zucchine-pollo",
@@ -697,7 +844,14 @@
         "pollo",
         "zucchine",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 129,
+        "p": 9.5,
+        "c": 11.3,
+        "g": 5.2,
+        "peso": 425
+      }
     },
     {
       "id": "pollo-limone-rosmarino",
@@ -729,7 +883,14 @@
       ],
       "base": [
         "pollo"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 170,
+        "p": 24.6,
+        "c": 0.3,
+        "g": 7.9,
+        "peso": 140
+      }
     },
     {
       "id": "straccetti-pollo-pomodorini",
@@ -763,7 +924,14 @@
       "base": [
         "pollo",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 165,
+        "p": 16.2,
+        "c": 3.2,
+        "g": 9.7,
+        "peso": 220
+      }
     },
     {
       "id": "pollo-pizzaiola",
@@ -794,7 +962,14 @@
       "base": [
         "pollo",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 117,
+        "p": 15.9,
+        "c": 1.9,
+        "g": 5.0,
+        "peso": 230
+      }
     },
     {
       "id": "pollo-piastra-verdure",
@@ -828,7 +1003,14 @@
         "pollo",
         "zucchine",
         "melanzane"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 114,
+        "p": 11.4,
+        "c": 1.8,
+        "g": 6.5,
+        "peso": 335
+      }
     },
     {
       "id": "scaloppine-limone",
@@ -859,7 +1041,14 @@
       ],
       "base": [
         "vitello"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 171,
+        "p": 19.3,
+        "c": 4.7,
+        "g": 8.4,
+        "peso": 165
+      }
     },
     {
       "id": "saltimbocca",
@@ -892,7 +1081,14 @@
       "base": [
         "vitello",
         "prosciutto"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 196,
+        "p": 21.1,
+        "c": 2.2,
+        "g": 11.5,
+        "peso": 165
+      }
     },
     {
       "id": "vitello-pizzaiola",
@@ -923,7 +1119,14 @@
       "base": [
         "vitello",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 110,
+        "p": 12.6,
+        "c": 2.2,
+        "g": 5.4,
+        "peso": 265
+      }
     },
     {
       "id": "bocconcini-vitello-zucchine",
@@ -955,7 +1158,14 @@
       "base": [
         "vitello",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 146,
+        "p": 12.6,
+        "c": 3.4,
+        "g": 9.0,
+        "peso": 270
+      }
     },
     {
       "id": "cavallo-piastra-limone",
@@ -985,7 +1195,14 @@
       ],
       "base": [
         "cavallo"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 176,
+        "p": 24.8,
+        "c": 1.0,
+        "g": 8.1,
+        "peso": 140
+      }
     },
     {
       "id": "straccetti-cavallo-rucola",
@@ -1017,7 +1234,14 @@
         "cavallo",
         "rucola",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 157,
+        "p": 14.8,
+        "c": 3.6,
+        "g": 9.2,
+        "peso": 285
+      }
     },
     {
       "id": "hamburger-cavallo-melanzane",
@@ -1050,7 +1274,14 @@
         "cavallo",
         "melanzane",
         "pane"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 179,
+        "p": 11.2,
+        "c": 11.0,
+        "g": 9.9,
+        "peso": 315
+      }
     },
     {
       "id": "frittata-zucchine",
@@ -1087,7 +1318,14 @@
       "base": [
         "uova",
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 135,
+        "p": 9.9,
+        "c": 0.5,
+        "g": 10.3,
+        "peso": 380
+      }
     },
     {
       "id": "uova-pomodoro",
@@ -1122,7 +1360,14 @@
       "base": [
         "uova",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 160,
+        "p": 9.3,
+        "c": 1.8,
+        "g": 12.7,
+        "peso": 330
+      }
     },
     {
       "id": "zucchine-trifolate",
@@ -1154,7 +1399,14 @@
       ],
       "base": [
         "zucchine"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 111,
+        "p": 1.6,
+        "c": 1.8,
+        "g": 10.6,
+        "peso": 140
+      }
     },
     {
       "id": "zucchine-friggitrice",
@@ -1192,7 +1444,14 @@
             "2": "Distribuirla su una teglia con carta forno, senza sovrapporla, e cuocerla in forno ventilato già caldo a 220 °C per 20 minuti, girandola a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 151,
+        "p": 2.1,
+        "c": 2.4,
+        "g": 14.4,
+        "peso": 105
+      }
     },
     {
       "id": "melanzane-friggitrice",
@@ -1231,7 +1490,14 @@
             "2": "Distribuirla su una teglia con carta forno, senza sovrapporla, e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 161,
+        "p": 1.4,
+        "c": 3.7,
+        "g": 14.8,
+        "peso": 105
+      }
     },
     {
       "id": "caponata-veloce",
@@ -1278,7 +1544,14 @@
             "0": "Tagliare la melanzana a cubetti, condirla con un cucchiaio d'olio, distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 82,
+        "p": 1.3,
+        "c": 4.1,
+        "g": 6.3,
+        "peso": 395
+      }
     },
     {
       "id": "insalata-pomodori",
@@ -1308,7 +1581,14 @@
       ],
       "base": [
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 103,
+        "p": 0.9,
+        "c": 3.2,
+        "g": 9.3,
+        "peso": 165
+      }
     },
     {
       "id": "patate-rosmarino",
@@ -1346,7 +1626,14 @@
             "2": "Distribuirle su una teglia con carta forno, in un solo strato, e cuocerle in forno ventilato già caldo a 220 °C per 30–35 minuti, mescolando due volte."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 180,
+        "p": 2.6,
+        "c": 20.6,
+        "g": 9.8,
+        "peso": 155
+      }
     },
     {
       "id": "verdure-grigliate",
@@ -1379,7 +1666,14 @@
       "base": [
         "zucchine",
         "melanzane"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 92,
+        "p": 1.6,
+        "c": 2.9,
+        "g": 7.7,
+        "peso": 205
+      }
     },
     {
       "id": "spinaci-padella",
@@ -1410,7 +1704,14 @@
       ],
       "base": [
         "spinaci"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 110,
+        "p": 2.9,
+        "c": 0.0,
+        "g": 10.5,
+        "peso": 140
+      }
     },
     {
       "id": "fagiolini-limone",
@@ -1439,7 +1740,14 @@
       ],
       "base": [
         "fagiolini"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 109,
+        "p": 2.0,
+        "c": 2.5,
+        "g": 9.6,
+        "peso": 160
+      }
     },
     {
       "id": "pomodori-gratinati",
@@ -1471,7 +1779,14 @@
       ],
       "base": [
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 132,
+        "p": 3.2,
+        "c": 9.2,
+        "g": 8.9,
+        "peso": 210
+      }
     },
     {
       "id": "insalata-finocchi-arance",
@@ -1502,7 +1817,14 @@
       "base": [
         "finocchi",
         "arance"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 74,
+        "p": 0.9,
+        "c": 5.2,
+        "g": 5.2,
+        "peso": 335
+      }
     },
     {
       "id": "pasta-ricotta-spinaci",
@@ -1536,7 +1858,14 @@
         "pasta",
         "ricotta",
         "spinaci"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 178,
+        "p": 7.8,
+        "c": 12.5,
+        "g": 11.0,
+        "peso": 390
+      }
     },
     {
       "id": "pasta-cavallo-pomodorini",
@@ -1565,7 +1894,14 @@
         "pasta",
         "cavallo",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 173,
+        "p": 12.3,
+        "c": 16.0,
+        "g": 6.9,
+        "peso": 325
+      }
     },
     {
       "id": "riso-piselli-prosciutto",
@@ -1596,7 +1932,14 @@
         "riso",
         "piselli",
         "prosciutto"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 175,
+        "p": 7.9,
+        "c": 15.5,
+        "g": 9.0,
+        "peso": 360
+      }
     },
     {
       "id": "carbonara-zucchine",
@@ -1630,7 +1973,14 @@
         "uova",
         "zucchine"
       ],
-      "perche": "Le uova vanno aggiunte a fuoco spento: diventano una crema senza rapprendersi."
+      "perche": "Le uova vanno aggiunte a fuoco spento: diventano una crema senza rapprendersi.",
+      "nutrizione": {
+        "kcal": 179,
+        "p": 8.8,
+        "c": 12.5,
+        "g": 10.6,
+        "peso": 365
+      }
     },
     {
       "id": "gnocchi-ragu-vitello",
@@ -1660,7 +2010,14 @@
         "gnocchi",
         "vitello",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 138,
+        "p": 9.3,
+        "c": 15.4,
+        "g": 4.5,
+        "peso": 410
+      }
     },
     {
       "id": "couscous-cavallo-melanzane",
@@ -1695,7 +2052,14 @@
         "cavallo",
         "melanzane",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 131,
+        "p": 9.2,
+        "c": 11.6,
+        "g": 5.3,
+        "peso": 435
+      }
     },
     {
       "id": "riso-freddo-pollo-verdure",
@@ -1730,7 +2094,14 @@
         "zucchine",
         "pomodori"
       ],
-      "conservazione": "In frigo fino al giorno dopo. Il riso cotto va raffreddato in fretta e messo subito in frigo."
+      "conservazione": "In frigo fino al giorno dopo. Il riso cotto va raffreddato in fretta e messo subito in frigo.",
+      "nutrizione": {
+        "kcal": 122,
+        "p": 8.0,
+        "c": 12.4,
+        "g": 4.7,
+        "peso": 465
+      }
     },
     {
       "id": "insalata-farro-ceci-uova",
@@ -1765,7 +2136,14 @@
         "pomodori",
         "uova"
       ],
-      "conservazione": "In frigo 2 giorni. Le uova si aggiungono al momento."
+      "conservazione": "In frigo 2 giorni. Le uova si aggiungono al momento.",
+      "nutrizione": {
+        "kcal": 148,
+        "p": 6.6,
+        "c": 13.5,
+        "g": 7.3,
+        "peso": 465
+      }
     },
     {
       "id": "pasta-melanzane-vitello",
@@ -1807,7 +2185,14 @@
             "0": "Condire la melanzana a cubetti con un cucchiaio d'olio, distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 133,
+        "p": 8.7,
+        "c": 11.6,
+        "g": 5.7,
+        "peso": 435
+      }
     },
     {
       "id": "spiedini-pollo-zucchine",
@@ -1849,7 +2234,14 @@
             "2": "Disporli su una teglia con carta forno e cuocerli in forno ventilato già caldo a 200 °C per 18–20 minuti, girandoli a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 146,
+        "p": 15.4,
+        "c": 0.9,
+        "g": 8.9,
+        "peso": 240
+      }
     },
     {
       "id": "cotoletta-pollo-friggitrice",
@@ -1889,7 +2281,14 @@
             "2": "Disporle su una teglia con carta forno e cuocerle in forno ventilato già caldo a 200 °C per 18–20 minuti, girandole a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 233,
+        "p": 24.5,
+        "c": 14.7,
+        "g": 8.8,
+        "peso": 170
+      }
     },
     {
       "id": "pollo-patate-friggitrice",
@@ -1929,7 +2328,14 @@
             "2": "Aggiungere il pollo condito con l'olio rimasto, paprika e sale, e cuocere altri 15–18 minuti, mescolando a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 158,
+        "p": 14.3,
+        "c": 11.8,
+        "g": 6.0,
+        "peso": 270
+      }
     },
     {
       "id": "hamburger-pollo",
@@ -1969,7 +2375,14 @@
             "2": "Spennellarlo con l'olio, appoggiarlo su una teglia con carta forno e cuocerlo in forno ventilato già caldo a 200 °C per 18–20 minuti, girandolo a metà."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 189,
+        "p": 24.5,
+        "c": 0.0,
+        "g": 10.1,
+        "peso": 130
+      }
     },
     {
       "id": "uova-spinaci",
@@ -2000,7 +2413,14 @@
       "base": [
         "uova",
         "spinaci"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 153,
+        "p": 9.4,
+        "c": 0.0,
+        "g": 12.6,
+        "peso": 310
+      }
     },
     {
       "id": "omelette-prosciutto-formaggio",
@@ -2031,7 +2451,14 @@
         "uova",
         "prosciutto",
         "formaggio"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 174,
+        "p": 14.4,
+        "c": 0.4,
+        "g": 12.8,
+        "peso": 200
+      }
     },
     {
       "id": "cavallo-pizzaiola",
@@ -2062,7 +2489,14 @@
       "base": [
         "cavallo",
         "passata"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 109,
+        "p": 14.2,
+        "c": 2.6,
+        "g": 4.5,
+        "peso": 265
+      }
     },
     {
       "id": "vitello-piselli",
@@ -2092,7 +2526,14 @@
       "base": [
         "vitello",
         "piselli"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 142,
+        "p": 12.7,
+        "c": 3.7,
+        "g": 7.9,
+        "peso": 310
+      }
     },
     {
       "id": "cavallo-melanzane-pomodorini",
@@ -2123,7 +2564,14 @@
         "cavallo",
         "melanzane",
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 117,
+        "p": 10.8,
+        "c": 3.5,
+        "g": 6.4,
+        "peso": 350
+      }
     },
     {
       "id": "mela-cannella",
@@ -2162,7 +2610,14 @@
             "2": "Disporla in una piccola pirofila e cuocerla in forno ventilato già caldo a 190 °C per 25 minuti, finché è morbida."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 61,
+        "p": 3.3,
+        "c": 11.6,
+        "g": 0.0,
+        "peso": 230
+      }
     },
     {
       "id": "pera-miele-noci",
@@ -2198,7 +2653,14 @@
             "2": "Disporla in una piccola pirofila e cuocerla in forno ventilato già caldo a 190 °C per 25 minuti, finché è morbida."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 111,
+        "p": 1.2,
+        "c": 14.5,
+        "g": 4.7,
+        "peso": 160
+      }
     },
     {
       "id": "crumble-mele",
@@ -2240,7 +2702,14 @@
             "2": "Cuocere in forno ventilato già caldo a 190 °C per 20–25 minuti, finché la superficie è dorata."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 121,
+        "p": 2.4,
+        "c": 19.7,
+        "g": 3.4,
+        "peso": 190
+      }
     },
     {
       "id": "biscotti-avena-banana",
@@ -2280,7 +2749,14 @@
             "2": "Cuocere in forno statico già caldo a 180 °C per 15–18 minuti, finché sono dorati sotto."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 254,
+        "p": 4.8,
+        "c": 44.7,
+        "g": 6.2,
+        "peso": 185
+      }
     },
     {
       "id": "muffin-yogurt-banana",
@@ -2323,7 +2799,14 @@
             "3": "Appoggiare i pirottini su una teglia e cuocere in forno statico già caldo a 180 °C per 20–22 minuti. Sono pronti quando uno stecchino esce asciutto."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 148,
+        "p": 7.4,
+        "c": 22.5,
+        "g": 3.2,
+        "peso": 290
+      }
     },
     {
       "id": "mug-cake-cacao",
@@ -2372,7 +2855,14 @@
             "1": "Cuocere nel microonde a 800 W per 70–90 secondi: è pronta quando la superficie è asciutta."
           }
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 208,
+        "p": 11.7,
+        "c": 19.7,
+        "g": 9.6,
+        "peso": 110
+      }
     },
     {
       "id": "tortino-cioccolato-cuore-morbido",
@@ -2414,7 +2904,71 @@
           },
           "tempo": 10
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 269,
+        "p": 13.8,
+        "c": 12.9,
+        "g": 17.9,
+        "peso": 65
+      }
+    },
+    {
+      "id": "tortina-arancia-avena",
+      "titolo": "Tortina all'arancia intera e avena",
+      "categoria": "dolci",
+      "tempo": 30,
+      "porzioni": 1,
+      "etichette": [
+        "forno",
+        "friggitrice",
+        "portare"
+      ],
+      "ingredienti": [
+        "1 arancia piccola (circa 90 g), con la buccia non trattata",
+        "50 g di farina d'avena (o fiocchi d'avena frullati fini)",
+        "1 uovo",
+        "Dolcificante a piacere (circa 20 g di eritritolo e una punta di stevia)",
+        "Mezzo cucchiaino di lievito per dolci",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 180 °C. Foderare con carta forno uno stampino tondo da 12–14 cm per ogni porzione, oppure usarne uno di silicone.",
+        "Lavare bene l'arancia, togliere le due estremità e gli eventuali semi e tagliarla a pezzi, con la buccia.",
+        "Frullarla nel mixer fino a ottenere una crema liscia. Aggiungere l'uovo, la farina d'avena, il dolcificante, il lievito e il sale e frullare ancora pochi secondi, solo finché è tutto amalgamato.",
+        "Versare nello stampino e cuocere 20–25 minuti, finché è dorata e uno stecchino al centro esce asciutto.",
+        "Lasciarla intiepidire 10 minuti prima di sformarla: da calda si rompe facilmente."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda.",
+        "Va bene anche a colazione: con uno yogurt greco accanto diventa completa."
+      ],
+      "base": [
+        "frutta",
+        "uova",
+        "avena"
+      ],
+      "perche": "Si frulla l'arancia intera, buccia compresa: profumo e dolcezza vengono da lì, quindi basta poco dolcificante.",
+      "consiglio": "La buccia dà un leggero amaro, come nella marmellata d'arance. Se non piace, togliere metà della buccia prima di frullare. L'arancia deve essere non trattata, perché la buccia si mangia.",
+      "conservazione": "In frigo, ben chiusa, 2 giorni. Si congela.",
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 3 minuti. Foderare con carta forno uno stampino tondo da 12–14 cm per ogni porzione, che entri nel cestello, oppure usarne uno di silicone.",
+            "3": "Versare nello stampino e cuocere a 160 °C per 15–18 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando uno stecchino al centro esce asciutto."
+          },
+          "tempo": 25
+        }
+      ],
+      "nutrizione": {
+        "kcal": 171,
+        "p": 6.4,
+        "c": 25.1,
+        "g": 4.9,
+        "peso": 170
+      }
     },
     {
       "id": "banana-caramellata",
@@ -2442,7 +2996,14 @@
       "base": [
         "frutta",
         "yogurt"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 72,
+        "p": 4.6,
+        "c": 13.4,
+        "g": 0.2,
+        "peso": 225
+      }
     },
     {
       "id": "pancake-banana",
@@ -2473,7 +3034,14 @@
         "frutta",
         "uova",
         "yogurt"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 93,
+        "p": 7.0,
+        "c": 9.8,
+        "g": 3.0,
+        "peso": 300
+      }
     },
     {
       "id": "crema-ricotta-cacao",
@@ -2499,7 +3067,14 @@
       ],
       "base": [
         "ricotta"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 161,
+        "p": 8.5,
+        "c": 8.6,
+        "g": 10.5,
+        "peso": 110
+      }
     },
     {
       "id": "yogurt-cacao-frutta",
@@ -2526,7 +3101,14 @@
       "base": [
         "yogurt",
         "frutta"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 55,
+        "p": 6.2,
+        "c": 6.7,
+        "g": 0.4,
+        "peso": 240
+      }
     },
     {
       "id": "crema-ricotta-limone",
@@ -2555,7 +3137,14 @@
         "ricotta",
         "yogurt",
         "fette"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 147,
+        "p": 8.8,
+        "c": 14.7,
+        "g": 6.3,
+        "peso": 155
+      }
     },
     {
       "id": "cheesecake-bicchiere",
@@ -2587,7 +3176,14 @@
         "yogurt",
         "frutta"
       ],
-      "perche": "Il gusto della cheesecake, senza forno e senza panna."
+      "perche": "Il gusto della cheesecake, senza forno e senza panna.",
+      "nutrizione": {
+        "kcal": 114,
+        "p": 6.5,
+        "c": 12.8,
+        "g": 4.3,
+        "peso": 250
+      }
     },
     {
       "id": "gelato-banana",
@@ -2614,7 +3210,14 @@
         "frutta",
         "yogurt"
       ],
-      "perche": "Basta tenere in congelatore qualche banana matura a rondelle."
+      "perche": "Basta tenere in congelatore qualche banana matura a rondelle.",
+      "nutrizione": {
+        "kcal": 71,
+        "p": 2.8,
+        "c": 14.7,
+        "g": 0.2,
+        "peso": 150
+      }
     },
     {
       "id": "frozen-yogurt",
@@ -2644,7 +3247,14 @@
         "frutta"
       ],
       "perche": "Dieci minuti di preparazione; il congelatore fa il resto.",
-      "conservazione": "In congelatore, in un sacchetto chiuso, fino a 2 settimane."
+      "conservazione": "In congelatore, in un sacchetto chiuso, fino a 2 settimane.",
+      "nutrizione": {
+        "kcal": 69,
+        "p": 6.3,
+        "c": 8.1,
+        "g": 1.4,
+        "peso": 265
+      }
     },
     {
       "id": "macedonia",
@@ -2670,7 +3280,14 @@
       ],
       "base": [
         "frutta"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 48,
+        "p": 0.2,
+        "c": 11.2,
+        "g": 0.0,
+        "peso": 320
+      }
     },
     {
       "id": "torta-soffice-agrumi",
@@ -2723,7 +3340,14 @@
           "diametro": 18,
           "tempo": "30 min + 30–35 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 278,
+        "p": 8.9,
+        "c": 20.3,
+        "g": 18.3,
+        "peso": 535
+      }
     },
     {
       "id": "torta-cacao",
@@ -2774,7 +3398,14 @@
           "diametro": 18,
           "tempo": "20 min + 25–30 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 245,
+        "p": 8.4,
+        "c": 17.0,
+        "g": 16.3,
+        "peso": 525
+      }
     },
     {
       "id": "torta-yogurt-mirtilli",
@@ -2827,7 +3458,14 @@
           "diametro": 18,
           "tempo": "20 min + 35–40 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 212,
+        "p": 8.5,
+        "c": 22.9,
+        "g": 10.0,
+        "peso": 645
+      }
     },
     {
       "id": "torta-mele",
@@ -2882,7 +3520,14 @@
           "diametro": 18,
           "tempo": "25 min + 35–40 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 202,
+        "p": 6.5,
+        "c": 23.5,
+        "g": 9.5,
+        "peso": 680
+      }
     },
     {
       "id": "torta-carote",
@@ -2934,7 +3579,14 @@
           "diametro": 18,
           "tempo": "25 min + 35–40 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 274,
+        "p": 8.1,
+        "c": 23.6,
+        "g": 16.4,
+        "peso": 555
+      }
     },
     {
       "id": "torta-marmorizzata",
@@ -2987,7 +3639,14 @@
           "diametro": 18,
           "tempo": "25 min + 30–35 min in friggitrice"
         }
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 255,
+        "p": 8.5,
+        "c": 24.8,
+        "g": 14.1,
+        "peso": 585
+      }
     },
     {
       "id": "pomodori-siciliana",
@@ -3022,7 +3681,14 @@
       ],
       "base": [
         "pomodori"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 102,
+        "p": 0.9,
+        "c": 2.8,
+        "g": 9.3,
+        "peso": 195
+      }
     },
     {
       "id": "pomodori-cetrioli",
@@ -3055,7 +3721,14 @@
       "base": [
         "pomodori",
         "cetrioli"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 101,
+        "p": 0.8,
+        "c": 2.7,
+        "g": 9.4,
+        "peso": 165
+      }
     },
     {
       "id": "pomodori-rucola-parmigiano",
@@ -3088,7 +3761,14 @@
       "base": [
         "pomodori",
         "rucola"
-      ]
+      ],
+      "nutrizione": {
+        "kcal": 138,
+        "p": 3.9,
+        "c": 5.5,
+        "g": 11.1,
+        "peso": 180
+      }
     },
     {
       "id": "caprese-crudo",
@@ -3124,7 +3804,14 @@
         "mozzarella",
         "prosciutto"
       ],
-      "conservazione": "Da portare: mozzarella e pomodori in contenitori separati, condimento al momento."
+      "conservazione": "Da portare: mozzarella e pomodori in contenitori separati, condimento al momento.",
+      "nutrizione": {
+        "kcal": 193,
+        "p": 10.9,
+        "c": 1.8,
+        "g": 15.6,
+        "peso": 345
+      }
     },
     {
       "id": "panzanella-pollo",
@@ -3163,7 +3850,14 @@
         "pane",
         "pomodori"
       ],
-      "conservazione": "Si può preparare la sera prima e tenere in frigo: il giorno dopo è ancora più saporita."
+      "conservazione": "Si può preparare la sera prima e tenere in frigo: il giorno dopo è ancora più saporita.",
+      "nutrizione": {
+        "kcal": 143,
+        "p": 11.6,
+        "c": 9.9,
+        "g": 6.3,
+        "peso": 345
+      }
     },
     {
       "id": "pomodori-ceci-uova",
@@ -3199,7 +3893,14 @@
         "ceci",
         "uova"
       ],
-      "conservazione": "In frigo 1 giorno; le uova si aggiungono al momento."
+      "conservazione": "In frigo 1 giorno; le uova si aggiungono al momento.",
+      "nutrizione": {
+        "kcal": 128,
+        "p": 6.6,
+        "c": 6.6,
+        "g": 8.0,
+        "peso": 460
+      }
     }
   ]
 }

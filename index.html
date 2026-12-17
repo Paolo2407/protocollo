@@ -149,6 +149,9 @@ details.src-list ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;font
 .pgroup .chips{flex-wrap:wrap;overflow:visible}
 .recipe .pasto{background:var(--teal-soft);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
 .recipe .pasto h3{color:var(--teal);font-size:.95rem}
+.recipe .nutri{background:var(--surface-2);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.recipe .nutri h3{font-size:.95rem}
+.recipe .eat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:22px 18px;display:grid;gap:6px;text-align:center}
 .empty b{font-family:var(--f-display);font-size:1.05rem}
 
@@ -626,7 +629,7 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
       <h2 id="h-kcerca">Aggiungi un alimento</h2>
       <input type="search" class="search" id="kcQ" placeholder="Per esempio: pollo petto, riso, yogurt greco" aria-label="Cerca un alimento" autocomplete="off" autocorrect="off" spellcheck="false">
       <div class="list kc-res" id="kcRes" hidden></div>
-      <p class="muted small" id="kcHint">Le voci crude vanno pesate a crudo, quelle cotte a cottura finita.</p>
+      <p class="muted small" id="kcHint">Le voci crude vanno pesate a crudo, quelle cotte a cottura finita. Ci sono anche le ricette dell'app, da pesare a piatto pronto: per esempio «torta di mele».</p>
     </section>
 
     <section class="block" aria-labelledby="h-kpiatto">
@@ -765,7 +768,9 @@ document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=
      procedimento: ["...", ...], perche, variante, conservazione,
      cottura (id di COTTURE: il metodo del procedimento scritto),
      alternative: [{ cottura, passi: { "indice": "testo che sostituisce quel passo" | null per toglierlo },
-       tempo?, diametro? (stampo da usare con questa cottura, in cm) }] }
+       tempo?, diametro? (stampo da usare con questa cottura, in cm) }],
+     nutrizione: { kcal, p, c, g } per 100 g di piatto pronto, peso (g del piatto pronto con le dosi scritte):
+       stima con le tabelle CREA di calorie.json, ingredienti facoltativi esclusi }
    Dosi: le quantità scritte negli ingredienti si ricalcolano per il numero di porzioni o,
    nelle ricette con lo stampo, per il suo diametro (in proporzione alla superficie). */
 const CATS=[
@@ -841,8 +846,22 @@ function scalaTesto(s,f,soloPeso){
 const DOSI=new Map();
 const diamBase=r=>{const m=/(\d+)(?:–\d+)? cm/.exec(r.stampo||'');return m?+m[1]:null;};
 function statoDosi(r){
-  if(!DOSI.has(r.id))DOSI.set(r.id,{n:typeof r.porzioni==='number'?r.porzioni:null,d:diamBase(r),c:r.cottura||null});
+  if(!DOSI.has(r.id))DOSI.set(r.id,{n:typeof r.porzioni==='number'?r.porzioni:null,d:diamBase(r),c:r.cottura||null,eat:100});
   return DOSI.get(r.id);
+}
+/* Valori per 100 g e "Ho mangiato ... g": la ricetta entra nel conto delle calorie come un alimento */
+const RFOOD=r=>r.titolo+' (ricetta)';
+function nutriHTML(r,s){
+  const n=r.nutrizione;if(!n)return '';
+  const fette=/fett/.test(r.porzioni), quante=typeof r.porzioni==='number'?r.porzioni:parseInt(r.porzioni)||1;
+  const pp=Math.round(n.peso/quante/5)*5;
+  return `<div class="nutri"><h3>Valori nutrizionali per 100 g</h3>
+      <p class="num"><b>${fmt(n.kcal,0)} kcal</b> · Proteine ${fmt(n.p)} g · Carboidrati ${fmt(n.c)} g · Grassi ${fmt(n.g)} g</p>
+      <p class="muted small">${fette?'Una fetta':'Una porzione'} pesa circa ${pp} g: ${fmt(Math.round(n.kcal*pp/100),0)} kcal. Stima con le tabelle CREA, senza gli ingredienti facoltativi.</p>
+      <div class="eat"><label class="kc-g">Ho mangiato <input type="number" inputmode="decimal" min="0" step="1" value="${s.eat}" data-eatg aria-label="Grammi mangiati di ${esc(r.titolo)}"> g</label>
+        <span class="small muted num" data-eatk>${fmt(Math.round(n.kcal*s.eat/100),0)} kcal</span>
+        <button type="button" class="btn small" data-eat>Aggiungi alle calorie</button></div>
+    </div>`;
 }
 function cardHTML(r){
   const s=statoDosi(r), d0=diamBase(r), alt=(r.alternative||[]).find(a=>a.cottura===s.c);
@@ -862,6 +881,7 @@ function cardHTML(r){
         ${dosi}${cot}
         <div><h3>Ingredienti</h3>${r.stampo?`<p class="muted small">${esc(d0&&s.d!==d0?r.stampo.replace(/\d+(?:–\d+)? cm/,s.d+' cm'):r.stampo)}</p>`:''}<ul>${(r.ingredienti||[]).map(i=>`<li>${esc(scalaTesto(i,f))}</li>`).join('')}</ul></div>
         ${r.pasto&&r.pasto.length?`<div class="pasto"><h3>Per un pasto completo</h3><ul>${r.pasto.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
+        ${nutriHTML(r,s)}
         <div><h3>Procedimento</h3><ol>${passi.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
         ${r.perche?`<p><strong>Perché funziona.</strong> ${esc(r.perche)}</p>`:''}
         ${r.variante?`<p><strong>Variante.</strong> ${esc(r.variante)}</p>`:''}
@@ -869,7 +889,22 @@ function cardHTML(r){
         ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
       </div>`;
 }
+$('rList').addEventListener('input',e=>{
+  const inp=e.target.closest('[data-eatg]');if(!inp)return;
+  const det=inp.closest('details.recipe'),r=RICETTE.find(x=>x.id===det.dataset.id),s=statoDosi(r);
+  s.eat=Math.max(0,parseFloat(inp.value.replace(',','.'))||0);
+  det.querySelector('[data-eatk]').textContent=fmt(Math.round(r.nutrizione.kcal*s.eat/100),0)+' kcal';
+});
 $('rList').addEventListener('click',e=>{
+  const eat=e.target.closest('[data-eat]');
+  if(eat){
+    const r=RICETTE.find(x=>x.id===eat.closest('details.recipe').dataset.id),g=statoDosi(r).eat;
+    if(!(g>0))return;
+    plate.push({n:RFOOD(r),g});saveC();renderPlate();
+    $('kcSaveMsg').textContent=`Nel conto: ${r.titolo}, ${fmt(g,0)} g (${fmt(Math.round(r.nutrizione.kcal*g/100),0)} kcal). Scegli il pasto e tocca «Salva il pasto».`;
+    location.hash='calorie';setTimeout(()=>$('h-kpiatto').scrollIntoView({block:'start'}),120);
+    return;
+  }
   const b=e.target.closest('[data-a],[data-cot]'), det=b&&b.closest('details.recipe');
   if(!det)return;
   const r=RICETTE.find(x=>x.id===det.dataset.id), s=statoDosi(r), d0=diamBase(r);
@@ -1123,8 +1158,9 @@ $('kcDay').max=dISO(new Date());$('kcDay').min=primoGiorno();$('kcDay').value=dI
 renderPasti();renderReg();
 $('kcToSug').onclick=e=>{e.preventDefault();location.hash='oggi';setTimeout(()=>$('suggerimenti').scrollIntoView({block:'start'}),120);};
 const inlineC=document.getElementById('calorie-inline');
-(inlineC?Promise.resolve(JSON.parse(inlineC.textContent)):fetch('calorie.json').then(r=>r.ok?r.json():{}))
-  .then(d=>{FOOD=(Array.isArray(d.alimenti)?d.alimenti:[]).map(([n,e,p,c,g])=>({n,e,p,c,g,k:norm(n)+(/extra vergine/i.test(n)?' extravergine evo':'')}));
+Promise.all([inlineC?Promise.resolve(JSON.parse(inlineC.textContent)):fetch('calorie.json').then(r=>r.ok?r.json():{}),loadR.catch(()=>({}))])
+  .then(([d,dr])=>{FOOD=(Array.isArray(d.alimenti)?d.alimenti:[]).map(([n,e,p,c,g])=>({n,e,p,c,g,k:norm(n)+(/extra vergine/i.test(n)?' extravergine evo':'')}))
+      .concat((Array.isArray(dr.ricette)?dr.ricette:[]).filter(r=>r.nutrizione).map(r=>{const x=r.nutrizione,n=RFOOD(r);return{n,e:x.kcal,p:x.p,c:x.c,g:x.g,k:norm(n)};}));
     $('kcSrc').textContent=d.fonte||'';renderPlate();kcSearch();})
   .catch(()=>{});
 
