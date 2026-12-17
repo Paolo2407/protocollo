@@ -1,5 +1,5 @@
 {
-  "versione": 23,
+  "versione": 24,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -3646,6 +3646,68 @@
         "c": 24.8,
         "g": 14.1,
         "peso": 585
+      }
+    },
+    {
+      "id": "sbriciolata-ricotta-cioccolato",
+      "titolo": "Sbriciolata al cacao con ricotta e cioccolato",
+      "categoria": "dolci",
+      "tempo": "30 min + 30–35 min di forno",
+      "porzioni": "12 fette",
+      "etichette": [
+        "forno",
+        "friggitrice"
+      ],
+      "stampo": "Stampo tondo a cerniera da 24 cm",
+      "ingredienti": [
+        "300 g di farina 00",
+        "25 g di cacao amaro in polvere",
+        "60 g di eritritolo per la base, più 60 g a velo per il ripieno",
+        "Stevia pura in polvere: una punta di cucchiaino per la base e una per il ripieno",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale",
+        "1 uovo medio",
+        "90 g di olio extravergine dal fruttato leggero",
+        "1 cucchiaino di estratto di vaniglia",
+        "500 g di ricotta vaccina, per il ripieno",
+        "100 g di cioccolato fondente almeno al 70%, per il ripieno"
+      ],
+      "procedimento": [
+        "Mettere la ricotta a sgocciolare in un colino, in frigo, per almeno 30 minuti: così il ripieno resta cremoso e la base sotto non si inzuppa.",
+        "Accendere il forno statico a 180 °C. Foderare fondo e pareti dello stampo con carta forno.",
+        "In una ciotola ampia mescolare farina, cacao, eritritolo, stevia, lievito e sale.",
+        "In una tazza sbattere l'uovo con l'olio e la vaniglia. Versarlo sulle polveri e lavorare con la punta delle dita, sfregando, fino a ottenere briciole grosse e irregolari. Se resta farinoso, aggiungere 1–2 cucchiai di acqua fredda.",
+        "Per il ripieno, lavorare la ricotta con l'eritritolo a velo e la stevia fino a una crema liscia. Tritare grossolanamente il cioccolato e unirlo alla crema.",
+        "Distribuire poco più di metà delle briciole nello stampo e compattarle con il dorso di un cucchiaio, formando un bordo di 2 cm.",
+        "Stendere il ripieno, lasciando libero 1 cm dal bordo, e coprirlo con le briciole rimaste, senza premerle.",
+        "Cuocere 30–35 minuti, finché le briciole in superficie sono asciutte e croccanti.",
+        "Lasciarla raffreddare nello stampo, poi metterla in frigo per almeno 2 ore prima di sformarla e tagliarla in 12 fette: da tiepida il ripieno è ancora morbido e cola."
+      ],
+      "perche": "Il ripieno di ricotta porta proteine e cremosità; il cacao nella base dà gusto di cioccolato senza bisogno di zucchero.",
+      "consiglio": "Al posto del burro c'è l'olio: la base si fa in pochi minuti con le dita, senza aspettare che il burro si ammorbidisca, e resta friabile. Con un dolcificante già pronto di eritritolo e stevia, usarne la quantità che la confezione indica per 100 g di zucchero, sia nella base sia nel ripieno. Una fetta alla volta, e non prima di giocare: l'eritritolo in quantità può gonfiare.",
+      "conservazione": "In frigo, coperta, per 3 giorni. Si congela a fette avvolte una per una.",
+      "base": [
+        "ricotta",
+        "uova"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "1": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare fondo e pareti di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno.",
+            "7": "Cuocere a 160 °C per 25–30 minuti, finché le briciole in superficie sono asciutte e croccanti. Se scuriscono troppo, coprirle con un foglio di alluminio."
+          },
+          "diametro": 18,
+          "tempo": "30 min + 25–30 min in friggitrice"
+        }
+      ],
+      "nutrizione": {
+        "kcal": 303,
+        "p": 9.0,
+        "c": 27.0,
+        "g": 18.1,
+        "peso": 1055
       }
     },
     {
