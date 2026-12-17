@@ -1,6 +1,6 @@
 /* Funzionamento offline: i file dell'app restano salvati sul telefono.
    Con la rete si scarica sempre la versione più recente; senza rete si usa quella salvata. */
-const CACHE = 'sofia-v9';
+const CACHE = 'sofia-v10';
 const FILES = ['./', 'index.html', 'ricette.json', 'calorie.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

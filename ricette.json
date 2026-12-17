@@ -1,5 +1,5 @@
 {
-  "versione": 20,
+  "versione": 21,
   "ricette": [
     {
       "id": "yogurt-frutta-miele",
@@ -406,6 +406,15 @@
         "pasta",
         "melanzane",
         "pomodori"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "1": "Distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà. In alternativa, in padella coperta per 10 minuti."
+          }
+        }
       ]
     },
     {
@@ -1174,6 +1183,15 @@
       ],
       "base": [
         "zucchine"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Distribuirla su una teglia con carta forno, senza sovrapporla, e cuocerla in forno ventilato già caldo a 220 °C per 20 minuti, girandola a metà."
+          }
+        }
       ]
     },
     {
@@ -1204,6 +1222,15 @@
       ],
       "base": [
         "melanzane"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Distribuirla su una teglia con carta forno, senza sovrapporla, e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
+          }
+        }
       ]
     },
     {
@@ -1242,6 +1269,15 @@
       "base": [
         "melanzane",
         "passata"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "0": "Tagliare la melanzana a cubetti, condirla con un cucchiaio d'olio, distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
+          }
+        }
       ]
     },
     {
@@ -1301,6 +1337,15 @@
       ],
       "base": [
         "patate"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Distribuirle su una teglia con carta forno, in un solo strato, e cuocerle in forno ventilato già caldo a 220 °C per 30–35 minuti, mescolando due volte."
+          }
+        }
       ]
     },
     {
@@ -1753,6 +1798,15 @@
         "vitello",
         "melanzane",
         "passata"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "0": "Condire la melanzana a cubetti con un cucchiaio d'olio, distribuirla su una teglia con carta forno e cuocerla in forno ventilato già caldo a 220 °C per 22–25 minuti, mescolando a metà."
+          }
+        }
       ]
     },
     {
@@ -1786,7 +1840,16 @@
         "pollo",
         "zucchine"
       ],
-      "variante": "Sulla piastra: 10–12 minuti, girandoli spesso."
+      "variante": "Sulla piastra: 10–12 minuti, girandoli spesso.",
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Disporli su una teglia con carta forno e cuocerli in forno ventilato già caldo a 200 °C per 18–20 minuti, girandoli a metà."
+          }
+        }
+      ]
     },
     {
       "id": "cotoletta-pollo-friggitrice",
@@ -1817,7 +1880,16 @@
       "base": [
         "pollo"
       ],
-      "perche": "Croccante come una cotoletta fritta, senza frittura e senza uovo."
+      "perche": "Croccante come una cotoletta fritta, senza frittura e senza uovo.",
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Disporle su una teglia con carta forno e cuocerle in forno ventilato già caldo a 200 °C per 18–20 minuti, girandole a metà."
+          }
+        }
+      ]
     },
     {
       "id": "pollo-patate-friggitrice",
@@ -1847,6 +1919,16 @@
       "base": [
         "pollo",
         "patate"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "1": "Distribuirle su una teglia con carta forno e cuocerle in forno ventilato già caldo a 220 °C per 15 minuti.",
+            "2": "Aggiungere il pollo condito con l'olio rimasto, paprika e sale, e cuocere altri 15–18 minuti, mescolando a metà."
+          }
+        }
       ]
     },
     {
@@ -1878,7 +1960,16 @@
       "base": [
         "pollo"
       ],
-      "variante": "Sulla piastra: 5–6 minuti per lato."
+      "variante": "Sulla piastra: 5–6 minuti per lato.",
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Spennellarlo con l'olio, appoggiarlo su una teglia con carta forno e cuocerlo in forno ventilato già caldo a 200 °C per 18–20 minuti, girandolo a metà."
+          }
+        }
+      ]
     },
     {
       "id": "uova-spinaci",
@@ -2062,6 +2153,15 @@
       "base": [
         "frutta",
         "yogurt"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Disporla in una piccola pirofila e cuocerla in forno ventilato già caldo a 190 °C per 25 minuti, finché è morbida."
+          }
+        }
       ]
     },
     {
@@ -2089,6 +2189,15 @@
       ],
       "base": [
         "frutta"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "2": "Disporla in una piccola pirofila e cuocerla in forno ventilato già caldo a 190 °C per 25 minuti, finché è morbida."
+          }
+        }
       ]
     },
     {
@@ -2121,6 +2230,16 @@
         "frutta",
         "avena",
         "yogurt"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "0": "Tagliare la mela a cubetti e metterla in una piccola pirofila da forno, con la cannella.",
+            "2": "Cuocere in forno ventilato già caldo a 190 °C per 20–25 minuti, finché la superficie è dorata."
+          }
+        }
       ]
     },
     {
@@ -2151,7 +2270,17 @@
         "avena"
       ],
       "perche": "Tre ingredienti e niente zucchero aggiunto: la dolcezza viene dalla banana.",
-      "conservazione": "In un barattolo chiuso 3 giorni."
+      "conservazione": "In un barattolo chiuso 3 giorni.",
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "1": "Formare 8 dischetti e appoggiarli su una teglia con carta forno.",
+            "2": "Cuocere in forno statico già caldo a 180 °C per 15–18 minuti, finché sono dorati sotto."
+          }
+        }
+      ]
     },
     {
       "id": "muffin-yogurt-banana",
@@ -2185,7 +2314,16 @@
         "yogurt",
         "avena"
       ],
-      "conservazione": "In frigo 2 giorni."
+      "conservazione": "In frigo 2 giorni.",
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "3": "Appoggiare i pirottini su una teglia e cuocere in forno statico già caldo a 180 °C per 20–22 minuti. Sono pronti quando uno stecchino esce asciutto."
+          }
+        }
+      ]
     },
     {
       "id": "mug-cake-cacao",
@@ -2217,6 +2355,65 @@
       "base": [
         "uova",
         "yogurt"
+      ],
+      "cottura": "friggitrice",
+      "alternative": [
+        {
+          "cottura": "forno",
+          "passi": {
+            "0": "Mescolare tutti gli ingredienti con una forchetta direttamente in una tazza o in un pirottino da forno.",
+            "1": "Cuocere in forno statico già caldo a 180 °C per 15 minuti, finché uno stecchino esce asciutto."
+          }
+        },
+        {
+          "cottura": "microonde",
+          "passi": {
+            "0": "Mescolare tutti gli ingredienti con una forchetta direttamente in una tazza grande adatta al microonde.",
+            "1": "Cuocere nel microonde a 800 W per 70–90 secondi: è pronta quando la superficie è asciutta."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tortino-cioccolato-cuore-morbido",
+      "titolo": "Tortino al cioccolato dal cuore morbido",
+      "categoria": "dolci",
+      "tempo": 3,
+      "porzioni": 1,
+      "etichette": [
+        "veloce",
+        "friggitrice"
+      ],
+      "ingredienti": [
+        "1 uovo",
+        "10 g di cacao amaro (2 cucchiai rasi)",
+        "15 g di cioccolato fondente almeno all'85% (2 quadratini)",
+        "Dolcificante a piacere (eritritolo e stevia)"
+      ],
+      "procedimento": [
+        "In una tazza grande, adatta al microonde, sbattere con una forchetta l'uovo, il cacao e il dolcificante per circa 20 secondi, finché non restano grumi.",
+        "Spingere i quadratini di cioccolato al centro dell'impasto, senza mescolare.",
+        "Cuocere nel microonde a 800 W per 60 secondi esatti: un secondo in più e il cuore si rassoda.",
+        "Lasciar riposare 1 minuto e mangiarlo subito: fuori ha una crosticina, dentro il cioccolato è fuso."
+      ],
+      "pasto": [
+        "Da gustare quando se ne ha voglia, anche come merenda."
+      ],
+      "base": [
+        "uova"
+      ],
+      "perche": "Senza farina e senza zuccheri aggiunti: la struttura la dà l'uovo, il cuore cremoso il cioccolato che si scioglie al centro.",
+      "consiglio": "Al microonde: se è più potente di 800 W, partire da 45–50 secondi e aggiungere 10 secondi alla volta. In friggitrice: ogni modello scalda in modo diverso, quindi la prima volta controllare dopo 6 minuti. Raffreddandosi si indurisce: va preparato al momento.",
+      "cottura": "microonde",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "In un pirottino di ceramica o in una tazza da forno che entri nel cestello, sbattere con una forchetta l'uovo, il cacao e il dolcificante per circa 20 secondi, finché non restano grumi.",
+            "2": "Cuocere in friggitrice ad aria già calda a 170 °C per 6–7 minuti: i bordi devono essere rappresi e il centro tremare ancora."
+          },
+          "tempo": 10
+        }
       ]
     },
     {
@@ -2482,7 +2679,8 @@
       "tempo": "30 min + 35–40 min di forno",
       "porzioni": "10 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo tondo a cerniera da 22 cm",
       "ingredienti": [
@@ -2512,6 +2710,19 @@
       "conservazione": "Sotto una campana di vetro per 2 giorni, oppure in frigo ben chiusa per 4 giorni, togliendola mezz'ora prima. Si congela a fette avvolte una per una.",
       "base": [
         "uova"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "1": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare il fondo di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno e ungere le pareti con un velo d'olio.",
+            "7": "Versare nello stampo e cuocere a 155 °C per 30–35 minuti, senza aprire il cestello nei primi 20. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino esce asciutto.",
+            "8": "Lasciarla 10 minuti nel cestello a friggitrice spenta, poi farla raffreddare del tutto prima di sformarla e tagliarla a fette."
+          },
+          "diametro": 18,
+          "tempo": "30 min + 30–35 min in friggitrice"
+        }
       ]
     },
     {
@@ -2521,7 +2732,8 @@
       "tempo": "20 min + 30–35 min di forno",
       "porzioni": "10 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo tondo a cerniera da 22 cm",
       "ingredienti": [
@@ -2550,6 +2762,18 @@
       "conservazione": "Sotto una campana di vetro per 3 giorni. Si congela a fette avvolte una per una.",
       "base": [
         "uova"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare il fondo di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno e ungere le pareti.",
+            "6": "Versare nello stampo e cuocere a 155 °C per 25–30 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino esce asciutto o con qualche briciola umida."
+          },
+          "diametro": 18,
+          "tempo": "20 min + 25–30 min in friggitrice"
+        }
       ]
     },
     {
@@ -2559,7 +2783,8 @@
       "tempo": "20 min + 40–45 min di forno",
       "porzioni": "10 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo tondo a cerniera da 22 cm",
       "ingredienti": [
@@ -2590,6 +2815,18 @@
         "uova",
         "yogurt",
         "frutta"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare il fondo di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno e ungere le pareti.",
+            "6": "Versare nello stampo e cuocere a 155 °C per 35–40 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino, infilato dove non ci sono mirtilli, esce asciutto."
+          },
+          "diametro": 18,
+          "tempo": "20 min + 35–40 min in friggitrice"
+        }
       ]
     },
     {
@@ -2599,7 +2836,8 @@
       "tempo": "25 min + 40–45 min di forno",
       "porzioni": "10 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo tondo a cerniera da 22 cm",
       "ingredienti": [
@@ -2632,6 +2870,18 @@
         "uova",
         "yogurt",
         "frutta"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare il fondo di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno e ungere le pareti.",
+            "7": "Cuocere a 160 °C per 35–40 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino, infilato al centro, esce asciutto."
+          },
+          "diametro": 18,
+          "tempo": "25 min + 35–40 min in friggitrice"
+        }
       ]
     },
     {
@@ -2641,7 +2891,8 @@
       "tempo": "25 min + 40–45 min di forno",
       "porzioni": "10 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo tondo a cerniera da 22 cm",
       "ingredienti": [
@@ -2671,6 +2922,18 @@
       "conservazione": "Sotto una campana di vetro per 3 giorni, oppure in frigo per 5. Si congela a fette avvolte una per una.",
       "base": [
         "uova"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Foderare il fondo di uno stampo tondo da 18 cm, che entri nel cestello, con carta forno e ungere le pareti.",
+            "6": "Versare nello stampo e cuocere a 160 °C per 35–40 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino esce asciutto."
+          },
+          "diametro": 18,
+          "tempo": "25 min + 35–40 min in friggitrice"
+        }
       ]
     },
     {
@@ -2680,7 +2943,8 @@
       "tempo": "25 min + 35–40 min di forno",
       "porzioni": "12 fette",
       "etichette": [
-        "forno"
+        "forno",
+        "friggitrice"
       ],
       "stampo": "Stampo a ciambella da 22–24 cm",
       "ingredienti": [
@@ -2711,6 +2975,18 @@
       "conservazione": "Sotto una campana di vetro o in un sacchetto per alimenti per 3 giorni. Si congela a fette avvolte una per una.",
       "base": [
         "uova"
+      ],
+      "cottura": "forno",
+      "alternative": [
+        {
+          "cottura": "friggitrice",
+          "passi": {
+            "0": "Accendere la friggitrice ad aria a 160 °C per 5 minuti. Ungere con l'olio uno stampo a ciambella da 18 cm, che entri nel cestello, e spolverarlo con il cucchiaio di farina, eliminando quella in eccesso.",
+            "8": "Cuocere a 155 °C per 30–35 minuti. Se la superficie scurisce troppo, coprirla con un foglio di alluminio. È pronta quando lo stecchino esce asciutto."
+          },
+          "diametro": 18,
+          "tempo": "25 min + 30–35 min in friggitrice"
+        }
       ]
     },
     {

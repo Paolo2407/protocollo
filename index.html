@@ -130,6 +130,8 @@ details.src-list ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;font
 .tag.t{background:var(--blue-soft);color:var(--blue)}
 .recipe .body{padding:0 16px 16px;display:grid;gap:12px;font-size:.93rem}
 .recipe .body ul,.recipe .body ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.recipe .dosi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recipe .dosi b{min-width:3.2em;text-align:center}
 .menu{display:grid;gap:10px}
 .slot{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px}
 .slot .lab{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
@@ -760,13 +762,18 @@ document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=
    Le ricette stanno in ricette.json: { "versione": 1, "ricette": [ ... ] }
    Ogni ricetta: { id, titolo, categoria (id di CATS), tempo (minuti), porzioni,
      quando (es. "3–4 ore prima"), etichette: [id di TAGS], ingredienti: ["100 g pasta", ...],
-     procedimento: ["...", ...], perche, variante, conservazione } */
+     procedimento: ["...", ...], perche, variante, conservazione,
+     cottura (id di COTTURE: il metodo del procedimento scritto),
+     alternative: [{ cottura, passi: { "indice": "testo che sostituisce quel passo" | null per toglierlo },
+       tempo?, diametro? (stampo da usare con questa cottura, in cm) }] }
+   Dosi: le quantità scritte negli ingredienti si ricalcolano per il numero di porzioni o,
+   nelle ricette con lo stampo, per il suo diametro (in proporzione alla superficie). */
 const CATS=[
   {id:'colazioni',n:'Colazioni',nota:'Leggere e veloci. Se al mattino la fame è poca, basta poco: il resto si recupera a metà mattina.'},
   {id:'primi',n:'Primi'},
   {id:'secondi',n:'Secondi'},
   {id:'contorni',n:'Contorni',nota:'Per completare un secondo già pronto, anche il pesce comprato già cotto.'},
-  {id:'dolci',n:'Dolci',nota:'Leggeri e senza latte. Le torte sono le uniche al forno, e senza zucchero: al suo posto eritritolo e stevia. Un dolce non è uno sgarro.'},
+  {id:'dolci',n:'Dolci',nota:'Leggeri e senza latte. Le torte vanno al forno o in friggitrice ad aria, e sono senza zucchero: al suo posto eritritolo e stevia. Un dolce non è uno sgarro.'},
   {id:'portare',n:'Da portare',tag:'portare',nota:'Ricette che si mangiano bene fuori casa, anche fredde o tiepide: colazioni comprese.'}
 ];
 const inCat=(r,id)=>{const c=CATS.find(x=>x.id===id);return c&&c.tag?(r.etichette||[]).includes(c.tag):r.categoria===id;};
@@ -795,20 +802,90 @@ function renderList(){
     $('rList').innerHTML=`<div class="empty"><b>${RICETTE.length?'Nessuna ricetta con questi filtri':'Le ricette stanno arrivando'}</b><p class="muted small">${RICETTE.length?'Prova a togliere un filtro o a cercare un altro ingrediente.':(cat?`Qui troverai le ricette della categoria «${esc(cn)}».`:'Ogni categoria si riempirà con ricette semplici: ingredienti in grammi e pochi passaggi.')}</p></div>`;
     return;
   }
-  $('rList').innerHTML=res.map(r=>{
-    const tl=(r.etichette||[]).map(t=>{const x=TAGS.find(y=>y.id===t);return x?`<span class="tag">${esc(x.n)}</span>`:'';}).join('');
-    return `<details class="recipe" data-id="${esc(r.id)}"><summary><h3>${esc(r.titolo)}</h3><span class="meta num">${r.tempo?esc(r.tempo)+(typeof r.tempo==='number'?' min':''):''}${r.porzioni?' · '+esc(r.porzioni)+(typeof r.porzioni!=='number'?'':r.porzioni==1?' porzione':' porzioni'):''}</span><span class="tags">${tl}</span></summary>
+  $('rList').innerHTML=res.map(r=>`<details class="recipe" data-id="${esc(r.id)}">${cardHTML(r)}</details>`).join('');
+}
+$('q').addEventListener('input',e=>{q=e.target.value;renderList();});
+
+/* Dosi variabili, come nel Ricettacolo, e cotture alternative */
+const COTTURE={forno:'Forno',friggitrice:'Friggitrice ad aria',microonde:'Microonde'};
+const PLUR={uovo:'uova',banana:'banane',mela:'mele',pera:'pere',arancia:'arance',frutto:'frutti',cipollotto:'cipollotti',cipolla:'cipolle',
+  costa:'coste',cucchiaino:'cucchiaini',cucchiaio:'cucchiai',melanzana:'melanzane',zucchina:'zucchine',pizzico:'pizzichi',rametto:'rametti',
+  spicchio:'spicchi',fetta:'fette',pomodoro:'pomodori',biscotto:'biscotti',foglia:'foglie',oliva:'olive',bicchiere:'bicchieri',finocchio:'finocchi',
+  limone:'limoni',quadratino:'quadratini',carota:'carote',patata:'patate',piccola:'piccole',piccolo:'piccoli',matura:'mature',media:'medie',
+  medio:'medi',soda:'sode',secco:'secchi',nera:'nere',verde:'verdi',rossa:'rosse',biscottata:'biscottate',sottile:'sottili'};
+const SING=Object.fromEntries(Object.entries(PLUR).map(([s,p])=>[p,s]));
+const A_META=['cucchiaino','cucchiaio','bicchiere','melanzana','cipolla','limone','arancia','finocchio','spicchio'];
+const NON_DOSI=['ore','ora','minuti','minuto','secondi','cm','W'];
+const arrotonda=v=>v<1?Math.round(v*10)/10:v<20?Math.round(v):v<100?Math.round(v/5)*5:Math.round(v/10)*10;
+const fmtN=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1});
+/* Moltiplica per f le quantità scritte nel testo ("2 uova", "150 g", "mezza cipolla"), accordando nomi e aggettivi.
+   soloPeso: solo grammi e millilitri, per i passi del procedimento (lascia stare tempi e temperature). */
+function scalaTesto(s,f,soloPeso){
+  if(f===1)return s;
+  s=s.replace(/\s*\([^)]*bustina\)/,''); // "(mezza bustina)": con le dosi cambiate vale solo il peso
+  return s.replace(/(\b[Mm]ezz[oa]\b|\d+(?:,\d+)?(?:–\d+(?:,\d+)?)?)(\s+)([A-Za-zÀ-ÿ]+)(\s+e mezz[oa]\b|(?:\s+(?!mezz[oa]\b)[a-zà-ÿ]+){1,2})?/g,(m,qt,sp,nome,agg='')=>{
+    const peso=/^(g|ml|kg)$/.test(nome);
+    if(soloPeso&&!peso||NON_DOSI.includes(nome))return m;
+    const emezzo=/^\s+e mezz/.test(agg)?.5:0; if(emezzo)agg='';
+    const sg=SING[nome]||nome;
+    const tondo=v=>peso?arrotonda(v):A_META.includes(sg)?Math.max(.5,Math.round(v*2)/2):Math.max(1,Math.round(v));
+    const qs=/^mezz/i.test(qt)?[tondo(.5*f)]:qt.split('–').map(x=>tondo((parseFloat(x.replace(',','.'))+emezzo)*f));
+    if(peso)return qs.map(fmtN).join('–')+sp+nome+agg;
+    const max=Math.max(...qs), nn=max>1?(PLUR[sg]||nome):sg;
+    let accorda=true; // gli aggettivi subito dopo il nome ("rossa piccola") seguono il numero; dal primo che non conosce in poi no
+    const aa=agg.replace(/[a-zà-ÿ]+/g,w=>{const ws=SING[w]||w;if(!accorda||!(ws in PLUR)){accorda=false;return w;}return max>1?PLUR[ws]:ws;});
+    if(qs.length===1&&qs[0]===.5){const w=(sg.endsWith('a')?'mezza':'mezzo');return (/^M/.test(qt)?'M'+w.slice(1):w)+sp+nn+aa;}
+    return qs.map(fmtN).join('–')+sp+nn+aa;
+  });
+}
+const DOSI=new Map();
+const diamBase=r=>{const m=/(\d+)(?:–\d+)? cm/.exec(r.stampo||'');return m?+m[1]:null;};
+function statoDosi(r){
+  if(!DOSI.has(r.id))DOSI.set(r.id,{n:typeof r.porzioni==='number'?r.porzioni:null,d:diamBase(r),c:r.cottura||null});
+  return DOSI.get(r.id);
+}
+function cardHTML(r){
+  const s=statoDosi(r), d0=diamBase(r), alt=(r.alternative||[]).find(a=>a.cottura===s.c);
+  const f=d0?(s.d/d0)**2:s.n?s.n/r.porzioni:1;
+  const tempo=alt&&alt.tempo!=null?alt.tempo:r.tempo;
+  const porz=typeof r.porzioni==='number'?s.n:d0&&f!==1?String(r.porzioni).replace(/^\d+/,x=>Math.max(1,Math.round(x*f))):r.porzioni;
+  const passi=(r.procedimento||[]).map((p,i)=>alt&&i in alt.passi?alt.passi[i]:p).filter(p=>p!=null).map(p=>scalaTesto(p,f,true));
+  const tl=(r.etichette||[]).map(t=>{const x=TAGS.find(y=>y.id===t);return x?`<span class="tag">${esc(x.n)}</span>`:'';}).join('');
+  const dosi=d0||s.n?`<div class="dosi"><span class="small muted">${d0?'Stampo':'Porzioni'}</span>
+      <button type="button" class="chip" data-a="meno" aria-label="${d0?'Stampo più piccolo':'Una porzione in meno'}">−</button>
+      <b class="num">${d0?s.d+' cm':s.n}</b>
+      <button type="button" class="chip" data-a="piu" aria-label="${d0?'Stampo più grande':'Una porzione in più'}">+</button>
+      ${f!==1?`<span class="small muted num">dosi × ${f.toLocaleString('it-IT',{maximumFractionDigits:2})}</span>`:''}</div>`:'';
+  const cot=r.alternative&&r.alternative.length?`<div class="seg" role="group" aria-label="Cottura">${[r.cottura,...r.alternative.map(a=>a.cottura)].map(c=>`<button type="button" data-cot="${c}" aria-pressed="${c===s.c}">${COTTURE[c]||c}</button>`).join('')}</div>`:'';
+  return `<summary><h3>${esc(r.titolo)}</h3><span class="meta num">${tempo?esc(tempo)+(typeof tempo==='number'?' min':''):''}${porz?' · '+esc(porz)+(typeof porz!=='number'?'':porz==1?' porzione':' porzioni'):''}</span><span class="tags">${tl}</span></summary>
       <div class="body">
-        <div><h3>Ingredienti</h3>${r.stampo?`<p class="muted small">${esc(r.stampo)}</p>`:''}<ul>${(r.ingredienti||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+        ${dosi}${cot}
+        <div><h3>Ingredienti</h3>${r.stampo?`<p class="muted small">${esc(d0&&s.d!==d0?r.stampo.replace(/\d+(?:–\d+)? cm/,s.d+' cm'):r.stampo)}</p>`:''}<ul>${(r.ingredienti||[]).map(i=>`<li>${esc(scalaTesto(i,f))}</li>`).join('')}</ul></div>
         ${r.pasto&&r.pasto.length?`<div class="pasto"><h3>Per un pasto completo</h3><ul>${r.pasto.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
-        <div><h3>Procedimento</h3><ol>${(r.procedimento||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
+        <div><h3>Procedimento</h3><ol>${passi.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
         ${r.perche?`<p><strong>Perché funziona.</strong> ${esc(r.perche)}</p>`:''}
         ${r.variante?`<p><strong>Variante.</strong> ${esc(r.variante)}</p>`:''}
         ${r.consiglio?`<p><strong>Consiglio.</strong> ${esc(r.consiglio)}</p>`:''}
         ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
-      </div></details>`;}).join('');
+      </div>`;
 }
-$('q').addEventListener('input',e=>{q=e.target.value;renderList();});
+$('rList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a],[data-cot]'), det=b&&b.closest('details.recipe');
+  if(!det)return;
+  const r=RICETTE.find(x=>x.id===det.dataset.id), s=statoDosi(r), d0=diamBase(r);
+  if(b.dataset.cot){
+    s.c=b.dataset.cot;
+    const alt=(r.alternative||[]).find(a=>a.cottura===s.c);
+    if(d0)s.d=alt&&alt.diametro||d0;
+  }else{
+    const su=b.dataset.a==='piu';
+    if(d0)s.d=Math.min(30,Math.max(14,s.d+(su?2:-2)));
+    else s.n=Math.min(8,Math.max(1,s.n+(su?1:-1)));
+  }
+  const sel=b.dataset.cot?`[data-cot="${b.dataset.cot}"]`:`[data-a="${b.dataset.a}"]`;
+  det.innerHTML=cardHTML(r);
+  const nb=det.querySelector(sel);if(nb)nb.focus();
+});
 
 /* ---------- Menù del giorno: colazione, pranzo e cena a caso ---------- */
 const PANTRY=[
