@@ -1,5 +1,5 @@
 {
-  "versione": 2,
+  "versione": 3,
   "piano": [
     {
       "id": "uova2",
@@ -496,6 +496,166 @@
       ],
       "nota": "Con un dolcificante già pronto di eritritolo e stevia, usarne al posto di entrambi la quantità che la confezione indica per 70 g di zucchero. La stevia pura è molto concentrata: una punta in più lascia un retrogusto amaro. Una fetta alla volta, e non prima di giocare: l'eritritolo in quantità può gonfiare.",
       "conservazione": "Sotto una campana di vetro per 2 giorni, oppure in frigo ben chiusa per 4 giorni, togliendola mezz'ora prima. Si congela a fette avvolte una per una."
+    },
+    {
+      "id": "kt-cacao",
+      "titolo": "Torta soffice al cacao",
+      "tempo": "20 min + 30–35 min di forno",
+      "porzioni": "10 fette",
+      "stampo": "Stampo tondo a cerniera da 22 cm",
+      "ingredienti": [
+        "4 uova medie, a temperatura ambiente",
+        "120 g di farina 00",
+        "30 g di cacao amaro in polvere",
+        "70 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "60 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "120 g di acqua calda",
+        "1 cucchiaino di estratto di vaniglia",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 170 °C. Foderare il fondo dello stampo con carta forno e ungere le pareti.",
+        "Sciogliere il cacao nell'acqua calda, mescolando fino a una crema liscia, e lasciarla intiepidire.",
+        "Setacciare insieme farina, lievito e sale.",
+        "Montare le uova intere con l'eritritolo e la stevia a velocità alta per 8–10 minuti, finché il composto è chiaro, gonfio e, sollevando le fruste, lascia una traccia che resta in superficie.",
+        "A velocità bassa versare l'olio a filo, poi la crema di cacao tiepida e la vaniglia.",
+        "Unire le polveri in tre volte con una spatola, dal basso verso l'alto, senza smontare il composto.",
+        "Versare nello stampo e cuocere 30–35 minuti. È pronta quando lo stecchino esce asciutto o con qualche briciola umida.",
+        "Lasciarla 15 minuti nello stampo, poi sformarla e farla raffreddare su una gratella."
+      ],
+      "nota": "Il cacao sciolto nell'acqua calda sprigiona più profumo e rende la mollica più umida. In superficie, al posto dello zucchero a velo, una spolverata di eritritolo a velo.",
+      "conservazione": "Sotto una campana di vetro per 3 giorni. Si congela a fette avvolte una per una."
+    },
+    {
+      "id": "kt-yogurt-mirtilli",
+      "titolo": "Torta allo yogurt greco e mirtilli",
+      "tempo": "20 min + 40–45 min di forno",
+      "porzioni": "10 fette",
+      "stampo": "Stampo tondo a cerniera da 22 cm",
+      "ingredienti": [
+        "3 uova medie, a temperatura ambiente",
+        "170 g di yogurt greco bianco",
+        "180 g di farina 00",
+        "125 g di mirtilli, freschi o surgelati",
+        "60 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "50 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "Scorza grattugiata di 1 limone non trattato",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 170 °C. Foderare il fondo dello stampo con carta forno e ungere le pareti.",
+        "Setacciare insieme farina, lievito e sale, e tenerne da parte un cucchiaio.",
+        "Montare le uova con l'eritritolo e la stevia per 5 minuti, finché sono chiare e spumose.",
+        "A velocità bassa versare l'olio a filo, poi aggiungere lo yogurt e la scorza di limone.",
+        "Unire le polveri in due volte con una spatola, solo finché non si vede più farina asciutta.",
+        "Passare i mirtilli nel cucchiaio di farina tenuto da parte, così non scendono sul fondo, e incorporarli delicatamente. Quelli surgelati vanno usati senza scongelarli.",
+        "Versare nello stampo e cuocere 40–45 minuti. È pronta quando lo stecchino, infilato dove non ci sono mirtilli, esce asciutto.",
+        "Lasciarla 15 minuti nello stampo, poi sformarla e farla raffreddare su una gratella."
+      ],
+      "nota": "Lo yogurt rende la mollica umida anche il giorno dopo. Al posto dei mirtilli vanno bene i lamponi o le fragole a pezzetti.",
+      "conservazione": "In frigo, ben chiusa, per 3 giorni, togliendola mezz'ora prima. Si congela a fette avvolte una per una."
+    },
+    {
+      "id": "kt-mele",
+      "titolo": "Torta di mele e cannella",
+      "tempo": "25 min + 40–45 min di forno",
+      "porzioni": "10 fette",
+      "stampo": "Stampo tondo a cerniera da 22 cm",
+      "ingredienti": [
+        "3 uova medie, a temperatura ambiente",
+        "160 g di farina 00",
+        "2 mele medie (circa 300 g da sbucciate)",
+        "Succo di mezzo limone",
+        "80 g di yogurt greco bianco",
+        "60 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "50 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "1 cucchiaino di cannella in polvere, più un pizzico per la superficie",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 175 °C. Foderare il fondo dello stampo con carta forno e ungere le pareti.",
+        "Sbucciare le mele: tagliarne una a cubetti piccoli e l'altra a fettine sottili, e bagnarle con il succo di limone perché non anneriscano.",
+        "Setacciare insieme farina, lievito, cannella e sale.",
+        "Montare le uova con l'eritritolo e la stevia per 5 minuti, finché sono chiare e spumose.",
+        "A velocità bassa versare l'olio a filo, poi aggiungere lo yogurt.",
+        "Unire le polveri in due volte con una spatola, poi i cubetti di mela.",
+        "Versare nello stampo, livellare e disporre sopra le fettine a raggiera, leggermente sovrapposte. Spolverare con un pizzico di cannella.",
+        "Cuocere 40–45 minuti. È pronta quando lo stecchino, infilato al centro, esce asciutto.",
+        "Lasciarla 15 minuti nello stampo, poi sformarla e farla raffreddare su una gratella."
+      ],
+      "nota": "Le mele con un po' di acidità, come Granny Smith o renette, tengono meglio la forma e danno più gusto. Senza zucchero la superficie si colora poco: è normale.",
+      "conservazione": "Sotto una campana di vetro per 2 giorni, oppure in frigo per 4. Si congela a fette avvolte una per una."
+    },
+    {
+      "id": "kt-carote",
+      "titolo": "Torta di carote, arancia e cannella",
+      "tempo": "25 min + 40–45 min di forno",
+      "porzioni": "10 fette",
+      "stampo": "Stampo tondo a cerniera da 22 cm",
+      "ingredienti": [
+        "3 uova medie, a temperatura ambiente",
+        "200 g di carote, pesate da pulite",
+        "160 g di farina 00",
+        "30 g di mandorle tritate finemente (o farina di mandorle)",
+        "60 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "60 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "Scorza grattugiata di 1 arancia non trattata",
+        "1 cucchiaino di cannella in polvere",
+        "8 g di lievito per dolci (mezza bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 175 °C. Foderare il fondo dello stampo con carta forno e ungere le pareti.",
+        "Grattugiare le carote con la grattugia a fori fini.",
+        "Mescolare in una ciotola farina, mandorle, lievito, cannella e sale.",
+        "Montare le uova con l'eritritolo e la stevia per 5 minuti, finché sono chiare e spumose.",
+        "A velocità bassa versare l'olio a filo, poi aggiungere le carote e la scorza d'arancia.",
+        "Unire le polveri in due volte con una spatola, solo finché non si vede più farina asciutta.",
+        "Versare nello stampo e cuocere 40–45 minuti. È pronta quando lo stecchino esce asciutto.",
+        "Lasciarla 15 minuti nello stampo, poi sformarla e farla raffreddare su una gratella."
+      ],
+      "nota": "Il giorno dopo è ancora più buona: le carote cedono umidità e la mollica diventa morbida e compatta.",
+      "conservazione": "Sotto una campana di vetro per 3 giorni, oppure in frigo per 5. Si congela a fette avvolte una per una."
+    },
+    {
+      "id": "kt-marmorizzata",
+      "titolo": "Ciambella marmorizzata vaniglia e cacao",
+      "tempo": "25 min + 35–40 min di forno",
+      "porzioni": "12 fette",
+      "stampo": "Stampo a ciambella da 22–24 cm",
+      "ingredienti": [
+        "4 uova medie, a temperatura ambiente",
+        "200 g di farina 00, più un cucchiaio per lo stampo",
+        "15 g di cacao amaro in polvere",
+        "70 g di eritritolo a velo",
+        "Stevia pura in polvere: una punta di cucchiaino (circa 0,1 g)",
+        "60 g di olio extravergine dal fruttato leggero, più un velo per lo stampo",
+        "120 g di acqua (90 g per l'impasto e 30 g calda per il cacao)",
+        "1 cucchiaino di estratto di vaniglia",
+        "10 g di lievito per dolci (due terzi di bustina)",
+        "1 pizzico di sale"
+      ],
+      "procedimento": [
+        "Accendere il forno statico a 170 °C. Ungere lo stampo con l'olio e spolverarlo con il cucchiaio di farina, eliminando quella in eccesso.",
+        "Sciogliere il cacao nei 30 g di acqua calda fino a una crema liscia.",
+        "Setacciare insieme farina, lievito e sale.",
+        "Montare le uova intere con l'eritritolo e la stevia a velocità alta per 8–10 minuti, finché il composto è chiaro e gonfio.",
+        "A velocità bassa versare l'olio a filo, poi i 90 g di acqua e la vaniglia.",
+        "Unire le polveri in tre volte con una spatola, dal basso verso l'alto.",
+        "Spostare un terzo dell'impasto in un'altra ciotola e mescolarlo con la crema di cacao.",
+        "Versare nello stampo l'impasto chiaro e quello al cacao a cucchiaiate alternate, poi passare una sola volta uno stecchino a zig-zag per creare le venature.",
+        "Cuocere 35–40 minuti. È pronta quando lo stecchino esce asciutto.",
+        "Lasciarla 15 minuti nello stampo, poi rovesciarla su una gratella e farla raffreddare."
+      ],
+      "nota": "Lo stecchino va passato una volta sola: mescolando di più i due colori si confondono e le venature spariscono.",
+      "conservazione": "Sotto una campana di vetro o in un sacchetto per alimenti per 3 giorni. Si congela a fette avvolte una per una."
     }
   ]
 }
