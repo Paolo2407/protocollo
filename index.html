@@ -246,6 +246,30 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
 .kc-g{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--muted)}
 .kc-g input{width:68px;font:600 1rem var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 8px;text-align:right}
 .kc-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);color:var(--muted);font-size:1.05rem;cursor:pointer}
+.kc-save{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kc-save[hidden]{display:none}
+.kc-save .chips{flex-wrap:wrap;overflow:visible}
+.kc-save h3{font-size:.95rem}
+.kc-date{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.kc-date input{font:600 1rem var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 10px;min-height:40px}
+.kc-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kc-week div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:2px;align-content:start}
+.kc-week small{font-size:.75rem;font-weight:700;color:var(--muted)}
+.kc-week b{font:800 1.5rem/1.1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--teal)}
+.kc-week span{font-size:.78rem;color:var(--muted)}
+.kc-days{display:grid;gap:8px}
+.kc-day{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kc-day>summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 16px;cursor:pointer;font-weight:700;list-style:none;min-height:48px}
+.kc-day>summary::-webkit-details-marker{display:none}
+.kc-day>summary b{font-variant-numeric:tabular-nums;color:var(--teal);white-space:nowrap}
+.kc-day .mac{padding:0 16px 10px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.kc-meal{border-top:1px solid var(--line);padding:10px 16px;display:grid;gap:3px}
+.kc-meal .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.92rem}
+.kc-meal .h span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kc-meal p{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.kc-meal .act{display:flex;gap:18px}
+.kc-meal .act button{border:0;background:none;color:var(--teal);font:600 .82rem var(--f-body);cursor:pointer;padding:4px 0;min-height:34px}
+.kc-meal .act button.del{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -614,7 +638,21 @@ nav.tabbar a[aria-current="page"]{color:var(--teal)}
         </div>
       </div>
       <div class="list" id="kcList" hidden></div>
+      <div class="kc-save" id="kcSave" hidden>
+        <h3>Salva nel registro</h3>
+        <div class="chips" id="kcPasto" role="group" aria-label="Quale pasto"></div>
+        <label class="kc-date">Giorno <input type="date" id="kcDay"></label>
+        <button type="button" class="btn" id="kcSaveBtn">Salva il pasto</button>
+      </div>
+      <p class="muted small" id="kcSaveMsg" role="status"></p>
       <button type="button" class="btn ghost" id="kcClear" hidden>Svuota il conto</button>
+    </section>
+
+    <section class="block" aria-labelledby="h-kreg">
+      <h2 id="h-kreg">Registro dei pasti</h2>
+      <p class="lead">Gli ultimi 21 giorni, con il totale di ogni giorno. I pasti più vecchi di 21 giorni si cancellano da soli. Il registro resta solo su questo telefono.</p>
+      <div class="kc-week" id="kcWeek"></div>
+      <div class="kc-days" id="kcDays"></div>
     </section>
 
     <details class="src-list">
@@ -924,7 +962,7 @@ function renderPlate(focusLast){
   let K=0,P=0,C=0,G=0;
   items.forEach(({it,f})=>{const r=(+it.g||0)/100;K+=f.e*r;P+=f.p*r;C+=f.c*r;G+=f.g*r;});
   $('kcK').textContent=fmt(Math.round(K),0);$('kcP').textContent=fmt(P)+' g';$('kcC').textContent=fmt(C)+' g';$('kcG').textContent=fmt(G)+' g';
-  $('kcList').hidden=$('kcClear').hidden=!items.length;
+  $('kcList').hidden=$('kcClear').hidden=$('kcSave').hidden=!items.length;
   $('kcList').innerHTML=items.map(({it,f},i)=>`<div class="kc-row"><div class="nm">${esc(f.n)}<small data-i="${i}">${fmt(Math.round(f.e*(+it.g||0)/100),0)} kcal</small></div>`+
     `<label class="kc-g"><input type="number" inputmode="decimal" min="0" step="1" value="${it.g}" data-i="${i}" aria-label="Grammi di ${esc(f.n)}">g</label>`+
     `<button type="button" class="kc-x" data-i="${i}" aria-label="Togli ${esc(f.n)}">×</button></div>`).join('');
@@ -938,11 +976,78 @@ function renderPlate(focusLast){
   if(focusLast){const ins=$('kcList').querySelectorAll('input');const l=ins[ins.length-1];if(l){l.focus();l.select();}}
 }
 $('kcQ').oninput=kcSearch;
-$('kcClear').onclick=()=>{plate=[];saveC();renderPlate();};
+$('kcClear').onclick=()=>{plate=[];saveC();renderPlate();$('kcSaveMsg').textContent='';};
+
+/* Registro dei pasti: 21 giorni, solo in localStorage */
+const RKEY='sofia-registro-v1',RGIORNI=21,PASTI=['Colazione','Pranzo','Spuntino','Cena'];
+let reg=[];
+try{reg=JSON.parse(localStorage.getItem(RKEY)||'[]');if(!Array.isArray(reg))reg=[];}catch(e){reg=[];}
+const saveR=()=>{try{localStorage.setItem(RKEY,JSON.stringify(reg));}catch(e){}};
+const dISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dAdd=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;};
+const primoGiorno=()=>dISO(dAdd(new Date(),-(RGIORNI-1)));
+function dLabel(iso){
+  const oggi=dISO(new Date());
+  if(iso===oggi)return 'Oggi';
+  if(iso===dISO(dAdd(new Date(),-1)))return 'Ieri';
+  const [y,m,d]=iso.split('-').map(Number);
+  const t=new Date(y,m-1,d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function pastoDefault(){const h=new Date().getHours();return h<11?'Colazione':h<15?'Pranzo':h<18?'Spuntino':'Cena';}
+let pasto=pastoDefault();
+function renderPasti(){
+  $('kcPasto').innerHTML=PASTI.map(x=>`<button type="button" class="chip" data-p="${x}" aria-pressed="${pasto===x}">${x}</button>`).join('');
+  $('kcPasto').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{pasto=b.dataset.p;renderPasti();});
+}
+function plateTot(){
+  let k=0,p=0,c=0,g=0;
+  const it=plate.map(x=>{const f=fByName(x.n),r=(+x.g||0)/100;k+=f.e*r;p+=f.p*r;c+=f.c*r;g+=f.g*r;return{n:x.n,g:+x.g||0};}).filter(x=>x.g>0);
+  return{it,k,p,c,g};
+}
+$('kcSaveBtn').onclick=()=>{
+  const t=plateTot(),day=$('kcDay').value||dISO(new Date());
+  if(!t.it.length){$('kcSaveMsg').textContent='Prima vanno scritti i grammi di almeno un alimento.';return;}
+  if(day<primoGiorno()||day>dISO(new Date())){$('kcSaveMsg').textContent='Il giorno deve essere tra gli ultimi 21.';return;}
+  reg.push({id:Date.now(),d:day,p:pasto||pastoDefault(),it:t.it,k:Math.round(t.k),pr:+t.p.toFixed(1),c:+t.c.toFixed(1),g:+t.g.toFixed(1)});
+  saveR();
+  $('kcSaveMsg').textContent=`Salvato: ${(pasto||pastoDefault()).toLowerCase()} di ${dLabel(day).toLowerCase()}, ${fmt(Math.round(t.k),0)} kcal. Il conto è di nuovo vuoto.`;
+  plate=[];saveC();renderPlate();renderReg();
+};
+function renderReg(){
+  const da=primoGiorno(),prima=reg.length;
+  reg=reg.filter(m=>m.d>=da);if(reg.length!==prima)saveR();
+  const giorni={};reg.forEach(m=>(giorni[m.d]=giorni[m.d]||[]).push(m));
+  const keys=Object.keys(giorni).sort().reverse();
+  const tot=reg.reduce((a,m)=>a+m.k,0),oggi=(giorni[dISO(new Date())]||[]).reduce((a,m)=>a+m.k,0);
+  $('kcWeek').innerHTML=`<div><small>Oggi</small><b>${fmt(oggi,0)}</b><span>kcal</span></div>`+
+    `<div><small>Ultimi 21 giorni</small><b>${fmt(tot,0)}</b><span>kcal in tutto${keys.length?`, in media ${fmt(Math.round(tot/keys.length),0)} al giorno su ${keys.length===1?'1 giorno registrato':keys.length+' giorni registrati'}`:''}</span></div>`;
+  if(!keys.length){$('kcDays').innerHTML='<p class="muted small">Ancora nessun pasto salvato. Si compone il conto qui sopra, si sceglie il pasto e si tocca «Salva il pasto».</p>';return;}
+  $('kcDays').innerHTML=keys.map((d,i)=>{
+    const ms=giorni[d].sort((a,b)=>PASTI.indexOf(a.p)-PASTI.indexOf(b.p)||a.id-b.id);
+    const s=ms.reduce((a,m)=>({k:a.k+m.k,p:a.p+m.pr,c:a.c+m.c,g:a.g+m.g}),{k:0,p:0,c:0,g:0});
+    return `<details class="kc-day"${i===0?' open':''}><summary><span>${esc(dLabel(d))}</span><b>${fmt(s.k,0)} kcal</b></summary>`+
+      `<p class="mac">Proteine ${fmt(s.p)} g · Carboidrati ${fmt(s.c)} g · Grassi ${fmt(s.g)} g</p>`+
+      ms.map(m=>`<div class="kc-meal"><div class="h">${esc(m.p)}<span>${fmt(m.k,0)} kcal</span></div>`+
+        `<p>${m.it.map(x=>`${esc(x.n)} ${fmt(x.g,0)} g`).join(' · ')}</p>`+
+        `<div class="act"><button type="button" data-u="${m.id}">Rimetti nel conto</button><button type="button" class="del" data-x="${m.id}">Elimina</button></div></div>`).join('')+
+      `</details>`;}).join('');
+  $('kcDays').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{
+    const m=reg.find(x=>x.id===+b.dataset.u);if(!m)return;
+    plate=m.it.filter(x=>fByName(x.n)).map(x=>({n:x.n,g:x.g}));pasto=m.p;saveC();renderPasti();renderPlate();
+    $('kcSaveMsg').textContent='Il pasto è di nuovo nel conto: si possono cambiare i grammi e salvarlo come nuovo.';
+    $('h-kpiatto').scrollIntoView({block:'start',behavior:'smooth'});});
+  $('kcDays').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+    const m=reg.find(x=>x.id===+b.dataset.x);if(!m)return;
+    if(!confirm(`Eliminare ${m.p.toLowerCase()} (${fmt(m.k,0)} kcal) dal registro?`))return;
+    reg=reg.filter(x=>x!==m);saveR();renderReg();});
+}
+$('kcDay').max=dISO(new Date());$('kcDay').min=primoGiorno();$('kcDay').value=dISO(new Date());
+renderPasti();renderReg();
 $('kcToSug').onclick=e=>{e.preventDefault();location.hash='oggi';setTimeout(()=>$('suggerimenti').scrollIntoView({block:'start'}),120);};
 const inlineC=document.getElementById('calorie-inline');
 (inlineC?Promise.resolve(JSON.parse(inlineC.textContent)):fetch('calorie.json').then(r=>r.ok?r.json():{}))
-  .then(d=>{FOOD=(Array.isArray(d.alimenti)?d.alimenti:[]).map(([n,e,p,c,g])=>({n,e,p,c,g,k:norm(n)}));
+  .then(d=>{FOOD=(Array.isArray(d.alimenti)?d.alimenti:[]).map(([n,e,p,c,g])=>({n,e,p,c,g,k:norm(n)+(/extra vergine/i.test(n)?' extravergine evo':'')}));
     $('kcSrc').textContent=d.fonte||'';renderPlate();kcSearch();})
   .catch(()=>{});
 
