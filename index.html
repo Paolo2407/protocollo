@@ -728,13 +728,14 @@ const CATS=[
   {id:'primi',n:'Primi'},
   {id:'secondi',n:'Secondi'},
   {id:'contorni',n:'Contorni',nota:'Per completare un secondo già pronto, anche il pesce comprato già cotto.'},
-  {id:'dolci',n:'Dolci',nota:'Leggeri, senza forno e senza latte. Un dolce non è uno sgarro.'},
+  {id:'dolci',n:'Dolci',nota:'Leggeri e senza latte. Le torte sono le uniche al forno, e senza zucchero: al suo posto eritritolo e stevia. Un dolce non è uno sgarro.'},
   {id:'portare',n:'Da portare',tag:'portare',nota:'Ricette che si mangiano bene fuori casa, anche fredde o tiepide: colazioni comprese.'}
 ];
 const inCat=(r,id)=>{const c=CATS.find(x=>x.id===id);return c&&c.tag?(r.etichette||[]).includes(c.tag):r.categoria===id;};
 const TAGS=[
   {id:'veloce',n:'Pronta in 15 min'},
-  {id:'friggitrice',n:'Friggitrice ad aria'}
+  {id:'friggitrice',n:'Friggitrice ad aria'},
+  {id:'forno',n:'Torte al forno'}
 ];
 let RICETTE=[], cat=null, tags=new Set(), q='';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -758,13 +759,14 @@ function renderList(){
   }
   $('rList').innerHTML=res.map(r=>{
     const tl=(r.etichette||[]).map(t=>{const x=TAGS.find(y=>y.id===t);return x?`<span class="tag">${esc(x.n)}</span>`:'';}).join('');
-    return `<details class="recipe" data-id="${esc(r.id)}"><summary><h3>${esc(r.titolo)}</h3><span class="meta num">${r.tempo?esc(r.tempo)+' min':''}${r.porzioni?' · '+esc(r.porzioni)+(r.porzioni==1?' porzione':' porzioni'):''}</span><span class="tags">${tl}</span></summary>
+    return `<details class="recipe" data-id="${esc(r.id)}"><summary><h3>${esc(r.titolo)}</h3><span class="meta num">${r.tempo?esc(r.tempo)+(typeof r.tempo==='number'?' min':''):''}${r.porzioni?' · '+esc(r.porzioni)+(typeof r.porzioni!=='number'?'':r.porzioni==1?' porzione':' porzioni'):''}</span><span class="tags">${tl}</span></summary>
       <div class="body">
-        <div><h3>Ingredienti</h3><ul>${(r.ingredienti||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+        <div><h3>Ingredienti</h3>${r.stampo?`<p class="muted small">${esc(r.stampo)}</p>`:''}<ul>${(r.ingredienti||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
         ${r.pasto&&r.pasto.length?`<div class="pasto"><h3>Per un pasto completo</h3><ul>${r.pasto.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
         <div><h3>Procedimento</h3><ol>${(r.procedimento||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>
         ${r.perche?`<p><strong>Perché funziona.</strong> ${esc(r.perche)}</p>`:''}
         ${r.variante?`<p><strong>Variante.</strong> ${esc(r.variante)}</p>`:''}
+        ${r.consiglio?`<p><strong>Consiglio.</strong> ${esc(r.consiglio)}</p>`:''}
         ${r.conservazione?`<p class="muted small">${esc(r.conservazione)}</p>`:''}
       </div></details>`;}).join('');
 }
